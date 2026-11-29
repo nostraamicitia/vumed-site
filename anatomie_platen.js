@@ -643,6 +643,25 @@
     { no: 11, lat: "Dens molaris secundus", nl: "tweede kies", px: [103, 532], asked: null, facts: ["Bovenkaak 3 wortels, onderkaak 2."] },
     { no: 12, lat: "Dens molaris tertius", nl: "verstandskies", px: [101, 572], asked: null, facts: ["Breekt laat of niet door; vaak geïmpacteerd.", "Volwassen gebit: 32 tanden (per kwadrant 2-1-2-3)."] },
     ] },
+    { id: 'atlas-axis', vak: 'bouw_en_bewegen', short: 'Atlas en axis', title: 'Atlas (C1) en axis (C2)', view: 'Atlas van boven en onder; axis van voren en achter-boven', W: 617, H: 639,
+      ctx: 'atlas (C1) van boven en van onderen, axis (C2) van voren en van achter-boven', items: [
+    { no: 1, lat: "Fovea dentis", nl: "gewrichtsvlak voor de dens", px: [203, 156], asked: null, facts: ["Aan de binnenzijde van de arcus anterior van de atlas.", "Articuleert met de dens axis (articulatio atlantoaxialis mediana)."] },
+    { no: 2, lat: "Tuberculum anterius atlantis", nl: "voorste knobbel van de atlas", px: [257, 40], asked: null, facts: ["Aanhechting van de m. longus colli en het lig. longitudinale anterius."] },
+    { no: 3, lat: "Arcus anterior atlantis", nl: "voorste boog van de atlas", px: [173, 40], asked: null, facts: ["De atlas heeft geen corpus: alleen een voorste en achterste boog met massae laterales."] },
+    { no: 4, lat: "Processus transversus", nl: "dwarsuitsteeksel", px: [119, 63], asked: null, facts: ["Bij de atlas breed en goed voelbaar achter de angulus mandibulae."] },
+    { no: 5, lat: "Facies articularis superior atlantis", nl: "bovenste gewrichtsvlak van de atlas", px: [88, 209], asked: null, facts: ["Articuleert met de condyli occipitales (articulatio atlantooccipitalis): ja-knikken."] },
+    { no: 6, lat: "Sulcus arteriae vertebralis", nl: "groeve voor de a. vertebralis", px: [107, 257], asked: null, facts: ["Boven op de arcus posterior.", "Hier buigt de a. vertebralis naar mediaal, op weg naar het foramen magnum."] },
+    { no: 7, lat: "Arcus posterior atlantis", nl: "achterste boog van de atlas", px: [300, 238], asked: null, facts: ["Draagt het tuberculum posterius (geen echte proc. spinosus)."] },
+    { no: 8, lat: "Foramen transversarium", nl: "dwarsuitsteekselgat", px: [97, 533], asked: null, facts: ["Alleen bij halswervels.", "Doorgang voor de a. vertebralis (C6–C1) en vv. vertebrales."] },
+    { no: 9, lat: "Arcus anterior atlantis", nl: "voorste boog van de atlas", px: [115, 580], asked: null, facts: ["De atlas heeft geen corpus: alleen een voorste en achterste boog met massae laterales."] },
+    { no: 10, lat: "Facies articularis inferior atlantis", nl: "onderste gewrichtsvlak van de atlas", px: [311, 574], asked: null, facts: ["Articuleert met de axis (articulationes atlantoaxiales laterales): nee-schudden."] },
+    { no: 11, lat: "Processus spinosus axis", nl: "doornuitsteeksel van de axis", px: [384, 535], asked: null, facts: ["Groot en gespleten (bifidus); eerste goed voelbare doornuitsteeksel onder het achterhoofd."] },
+    { no: 12, lat: "Facies articularis superior axis", nl: "bovenste gewrichtsvlak van de axis", px: [364, 401], asked: null, facts: ["Articuleert met de atlas: draaibeweging (nee-schudden)."] },
+    { no: 13, lat: "Dens axis", nl: "tand van de draaier", px: [410, 352], asked: null, facts: ["Het embryonale corpus van de atlas, vergroeid met de axis.", "Wordt op zijn plaats gehouden door het lig. transversum atlantis; densfractuur is gevaarlijk voor het myelum."] },
+    { no: 14, lat: "Corpus axis", nl: "wervellichaam van de axis", px: [373, 261], asked: null, facts: ["Onder de dens; vanaf C2–C3 begint de eerste discus intervertebralis."] },
+    { no: 15, lat: "Facies articularis superior axis", nl: "bovenste gewrichtsvlak van de axis", px: [372, 97], asked: null, facts: ["Articuleert met de atlas: draaibeweging (nee-schudden)."] },
+    { no: 16, lat: "Pediculus arcus vertebrae", nl: "wervelboogvoet", px: [552, 96], asked: null, facts: ["Verbindt het corpus met de wervelboog."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
