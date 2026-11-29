@@ -628,6 +628,21 @@
     { no: 7, lat: "Tuberculum articulare", nl: "gewrichtsknobbel", px: [350, 382], asked: null, facts: ["Voor de fossa mandibularis.", "Bij wijd openen glijdt de kaakkop met discus hierop; schiet hij eroverheen, dan is de kaak geluxeerd."] },
     { no: 8, lat: "Capsula articularis", nl: "gewrichtskapsel", px: [319, 440], asked: null, facts: ["Omsluit het kaakgewricht; vrij los, zodat de kop naar voren kan glijden."] },
     ] },
+    { id: 'gehemelte-gebit', vak: 'hersenen_en_zintuigen', short: 'Gehemelte en gebit', title: 'Hard gehemelte en blijvend gebit', view: 'Boven: bovenkaak van onderen; onder: onderkaak van boven', W: 601, H: 669,
+      ctx: 'hard gehemelte met bovenste tandboog en onderste tandboog (blijvend gebit)', items: [
+    { no: 1, lat: "Fossa incisiva", nl: "snijtandgroeve", px: [103, 78], asked: null, facts: ["Achter de bovenste snijtanden.", "Uitmonding van de canalis incisivus (n. nasopalatinus)."] },
+    { no: 2, lat: "Processus palatinus maxillae", nl: "gehemelte-uitsteeksel van de bovenkaak", px: [103, 136], asked: null, facts: ["Vormt het voorste 2/3 deel van het harde gehemelte."] },
+    { no: 3, lat: "Lamina horizontalis ossis palatini", nl: "horizontale plaat van het gehemeltebeen", px: [103, 219], asked: null, facts: ["Vormt het achterste 1/3 deel van het harde gehemelte."] },
+    { no: 4, lat: "Foramina palatina majus et minus", nl: "grote en kleine gehemelteopening", px: [494, 236], asked: null, facts: ["Doorgang voor de nn. en vasa palatina major en minor."] },
+    { no: 5, lat: "Dens incisivus medialis", nl: "middelste snijtand", px: [173, 344], asked: null, facts: ["Telt 1 wortel. In de bovenkaak heten de tanden hetzelfde."] },
+    { no: 6, lat: "Dens incisivus lateralis", nl: "laterale snijtand", px: [143, 371], asked: null, facts: ["Telt 1 wortel."] },
+    { no: 7, lat: "Dens caninus", nl: "hoektand", px: [143, 401], asked: null, facts: ["Langste wortel van alle tanden."] },
+    { no: 8, lat: "Dens premolaris primus", nl: "eerste premolaar", px: [117, 427], asked: null, facts: ["Bovenkaak meestal 2 wortels, onderkaak 1.", "Onder de 2e premolaar ligt het foramen mentale."] },
+    { no: 9, lat: "Dens premolaris secundus", nl: "tweede premolaar", px: [117, 458], asked: null, facts: ["Meestal 1 wortel."] },
+    { no: 10, lat: "Dens molaris primus", nl: "eerste kies", px: [102, 492], asked: null, facts: ["Bovenkaak 3 wortels, onderkaak 2."] },
+    { no: 11, lat: "Dens molaris secundus", nl: "tweede kies", px: [103, 532], asked: null, facts: ["Bovenkaak 3 wortels, onderkaak 2."] },
+    { no: 12, lat: "Dens molaris tertius", nl: "verstandskies", px: [101, 572], asked: null, facts: ["Breekt laat of niet door; vaak geïmpacteerd.", "Volwassen gebit: 32 tanden (per kwadrant 2-1-2-3)."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
