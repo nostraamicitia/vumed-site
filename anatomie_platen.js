@@ -70,7 +70,7 @@
       facts: ['V. jugularis interna: in de vagina carotica; vormt met de v. subclavia de v. brachiocephalica.', 'V. jugularis externa: over de m. sternocleidomastoideus naar de v. subclavia.', 'V. jugularis anterior: dicht bij de middellijn, verbonden via de arcus venosus juguli.'] },
   ] },
     { id: 'arterien-maag', vak: 'metabole_systemen', short: 'Arteriën maag', title: 'Arteriën van de maag (truncus coeliacus)', view: 'Ventraal', W: 713, H: 627,
-      ctx: 'arteriën van de maag en het stroomgebied van de truncus coeliacus, ventraal aanzicht (nummers 12 en 13 worden niet gevraagd)', items: [
+      ctx: 'arteriën van de maag en het stroomgebied van de truncus coeliacus, ventraal aanzicht', items: [
     { no: 1, lat: "Aorta abdominalis", nl: "buikaorta", px: [248, 74], asked: null, facts: ["Loopt van de hiatus aorticus (T12) tot de bifurcatie (L4, navelhoogte).", "Oneven ventrale takken: truncus coeliacus (T12), a. mesenterica superior (L1), a. mesenterica inferior (L3).", "Klinisch: aneurysma (AAA) meestal infrarenaal."] },
     { no: 2, lat: "Truncus coeliacus", nl: "gemeenschappelijke stam van de bovenbuikslagaders", px: [171, 92], asked: null, facts: ["Eerste oneven ventrale tak van de aorta abdominalis, ter hoogte van T12.", "Splitst in a. gastrica sinistra, a. hepatica communis en a. splenica.", "Voorziet de voordarm: maag, lever, galblaas, milt, deel van pancreas en duodenum."] },
     { no: 3, lat: "A. hepatica sinistra", nl: "linker leverslagader", px: [122, 187], asked: null, facts: ["Voorziet de linker leverkwab.", "Ontspringt meestal uit de a. hepatica propria; als variant uit de a. gastrica sinistra (zoals op deze plaat)."] },
@@ -82,6 +82,8 @@
     { no: 9, lat: "A. hepatica communis", nl: "gemeenschappelijke leverslagader", px: [303, 566], asked: null, facts: ["Tak van de truncus coeliacus, loopt naar rechts.", "Geeft de a. gastroduodenalis af en gaat verder als a. hepatica propria."] },
     { no: 10, lat: "A. gastroomentalis sinistra", nl: "linker maag-netslagader", px: [623, 472], asked: null, facts: ["Tak van de a. splenica.", "Loopt langs de grote curvatuur naar rechts, naar de a. gastroomentalis dextra."] },
     { no: 11, lat: "Aa. gastricae breves", nl: "korte maagslagaders", px: [622, 137], asked: null, facts: ["Takken van de a. splenica, via het lig. gastrosplenicum naar de fundus.", "Voorzien de fundus van de maag."] },
+    { no: 12, lat: "A. splenica (lienalis)", nl: "miltslagader", px: [438, 75], asked: null, facts: ["Grootste tak van de truncus coeliacus; loopt kronkelend naar links langs de bovenrand van de pancreas.", "Geeft pancreastakken, de aa. gastricae breves en de a. gastroomentalis sinistra af."] },
+    { no: 13, lat: "A. gastrica sinistra", nl: "linker maagslagader", px: [330, 74], asked: null, facts: ["Kleinste tak van de truncus coeliacus; loopt naar de cardia en dan langs de kleine curvatuur.", "Anastomoseert met de a. gastrica dextra.", "Geeft oesophageale takken af; bron van bloeding bij een ulcus aan de kleine curvatuur."] },
     ] },
     { id: 'arterien-colon', vak: 'metabole_systemen', short: 'Arteriën colon', title: 'Arteriën van het colon (AMS en AMI)', view: 'Ventraal, colon transversum omhooggeklapt', W: 713, H: 710,
       ctx: 'arteriën van dunne en dikke darm (a. mesenterica superior en inferior), ventraal aanzicht met omhooggeklapt colon transversum', items: [
