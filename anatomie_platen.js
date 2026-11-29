@@ -711,6 +711,29 @@
     { no: 9, lat: "Cartilago cricoidea", nl: "ringkraakbeen", px: [322, 296], asked: null, facts: ["Enige volledig gesloten kraakbeenring van de luchtweg (zegelring, achter hoog).", "Ligt op C6."] },
     { no: 10, lat: "Trachea", nl: "luchtpijp", px: [321, 338], asked: null, facts: ["Begint onder het cricoid (C6) met hoefijzervormige kraakbeenringen."] },
     ] },
+    { id: 'mimische-spieren-voor', vak: 'hersenen_en_zintuigen', short: 'Mimische spieren 1', title: 'Mimische spieren (oppervlakkig)', view: 'Anterolateraal', W: 635, H: 659,
+      ctx: 'oppervlakkige mimische spieren rond oog en mond', items: [
+    { no: 1, lat: "M. frontalis (venter frontalis m. occipitofrontalis)", nl: "voorhoofdsspier", px: [119, 72], asked: null, facts: ["Trekt de wenkbrauwen op en rimpelt het voorhoofd.", "Mimische spier: geïnnerveerd door de n. facialis (VII).", "Uitval: voorhoofd rimpelt niet (perifere facialisparese); bij centrale parese blijft rimpelen mogelijk."] },
+    { no: 2, lat: "M. orbicularis oculi", nl: "kringspier van het oog", px: [93, 200], asked: null, facts: ["Sluit het ooglid (knipperen, dichtknijpen).", "Mimische spier: geïnnerveerd door de n. facialis (VII).", "Uitval: oog sluit niet (lagophthalmus), risico op uitdroging van de cornea."] },
+    { no: 3, lat: "M. orbicularis oris", nl: "kringspier van de mond", px: [93, 326], asked: null, facts: ["Sluit en tuit de lippen.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 4, lat: "M. mentalis", nl: "kinspier", px: [95, 381], asked: null, facts: ["Rimpelt de kinhuid en duwt de onderlip naar voren (pruilen).", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 5, lat: "M. depressor labii inferioris", nl: "onderlipneerdrukker", px: [131, 424], asked: null, facts: ["Trekt de onderlip omlaag.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 6, lat: "M. depressor anguli oris", nl: "mondhoekneerdrukker", px: [184, 449], asked: null, facts: ["Trekt de mondhoek omlaag (verdriet).", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    ] },
+    { id: 'mimische-spieren-zij', vak: 'hersenen_en_zintuigen', short: 'Mimische spieren 2', title: 'Mimische spieren en platysma', view: 'Lateraal', W: 631, H: 695,
+      ctx: 'mimische spieren van opzij, inclusief oorspieren en platysma', items: [
+    { no: 1, lat: "M. occipitalis (venter occipitalis m. occipitofrontalis)", nl: "achterhoofdsspier", px: [550, 225], asked: null, facts: ["Trekt de hoofdhuid naar achteren; via de galea aponeurotica verbonden met de m. frontalis.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 2, lat: "M. auricularis posterior", nl: "achterste oorspier", px: [490, 65], asked: null, facts: ["Rudimentair bij de mens.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 3, lat: "M. auricularis superior", nl: "bovenste oorspier", px: [420, 49], asked: null, facts: ["Rudimentair bij de mens.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 4, lat: "M. auricularis anterior", nl: "voorste oorspier", px: [263, 50], asked: null, facts: ["Rudimentair bij de mens.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 5, lat: "M. levator labii superioris alaeque nasi", nl: "heffer van bovenlip en neusvleugel", px: [91, 247], asked: null, facts: ["Trekt bovenlip en neusvleugel op.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 6, lat: "M. levator labii superioris", nl: "bovenlipheffer", px: [91, 316], asked: null, facts: ["Trekt de bovenlip op.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 7, lat: "M. zygomaticus minor", nl: "kleine jukbeenspier", px: [91, 372], asked: null, facts: ["Trekt de bovenlip op en naar buiten.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 8, lat: "M. zygomaticus major", nl: "grote jukbeenspier", px: [90, 415], asked: null, facts: ["Trekt de mondhoek omhoog en naar buiten (lachen).", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 9, lat: "M. risorius", nl: "lachspier", px: [112, 467], asked: null, facts: ["Trekt de mondhoek zijwaarts.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 10, lat: "M. depressor anguli oris", nl: "mondhoekneerdrukker", px: [139, 504], asked: null, facts: ["Trekt de mondhoek omlaag (verdriet).", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 11, lat: "Platysma", nl: "halshuidspier", px: [158, 547], asked: null, facts: ["Dunne huidspier van onderkaak over de hals tot onder de clavicula; spant de halshuid.", "Mimische spier: geïnnerveerd door de n. facialis (VII). (ramus colli)"] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
