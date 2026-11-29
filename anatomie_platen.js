@@ -734,6 +734,28 @@
     { no: 10, lat: "M. depressor anguli oris", nl: "mondhoekneerdrukker", px: [139, 504], asked: null, facts: ["Trekt de mondhoek omlaag (verdriet).", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
     { no: 11, lat: "Platysma", nl: "halshuidspier", px: [158, 547], asked: null, facts: ["Dunne huidspier van onderkaak over de hals tot onder de clavicula; spant de halshuid.", "Mimische spier: geïnnerveerd door de n. facialis (VII). (ramus colli)"] },
     ] },
+    { id: 'mimische-spieren-diep', vak: 'hersenen_en_zintuigen', short: 'Mimische spieren 3', title: 'Mimische spieren op de schedel', view: 'Anterolateraal', W: 605, H: 598,
+      ctx: 'mimische spieren rond de mond op de schedel, met de m. buccinator', items: [
+    { no: 1, lat: "M. buccinator", nl: "wangspier", px: [350, 475], asked: null, facts: ["Drukt de wang tegen de tanden (kauwen, blazen); doorboord door de ductus parotideus.", "Mimische spier: geïnnerveerd door de n. facialis (VII). Hoort bij de mimische spieren, niet bij de kauwspieren."] },
+    { no: 2, lat: "M. zygomaticus minor", nl: "kleine jukbeenspier", px: [312, 494], asked: null, facts: ["Trekt de bovenlip op en naar buiten.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 3, lat: "M. zygomaticus major", nl: "grote jukbeenspier", px: [270, 515], asked: null, facts: ["Trekt de mondhoek omhoog en naar buiten (lachen).", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 4, lat: "M. depressor anguli oris", nl: "mondhoekneerdrukker", px: [230, 533], asked: null, facts: ["Trekt de mondhoek omlaag.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 5, lat: "M. depressor labii inferioris", nl: "onderlipneerdrukker", px: [174, 533], asked: null, facts: ["Trekt de onderlip omlaag.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 6, lat: "M. mentalis", nl: "kinspier", px: [117, 525], asked: null, facts: ["Rimpelt de kinhuid, duwt de onderlip naar voren.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 7, lat: "M. levator labii superioris alaeque nasi", nl: "heffer van bovenlip en neusvleugel", px: [82, 305], asked: null, facts: ["Trekt bovenlip en neusvleugel op.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    { no: 8, lat: "M. levator labii superioris", nl: "bovenlipheffer", px: [82, 241], asked: null, facts: ["Trekt de bovenlip op.", "Mimische spier: geïnnerveerd door de n. facialis (VII)."] },
+    ] },
+    { id: 'oogspieren-lateraal', vak: 'hersenen_en_zintuigen', short: 'Oogspieren zij', title: 'Uitwendige oogspieren', view: 'Lateraal (rechteroog, laterale orbitawand verwijderd)', W: 643, H: 500,
+      ctx: 'uitwendige oogspieren van opzij in de geopende orbita', items: [
+    { no: 1, lat: "M. levator palpebrae superioris", nl: "ooglidheffer", px: [237, 68], asked: null, facts: ["Heft het bovenste ooglid.", "Innervatie: n. oculomotorius (III); glad deel (m. tarsalis superior) sympathisch. Uitval: ptosis."] },
+    { no: 2, lat: "N. opticus (II)", nl: "oogzenuw", px: [107, 370], asked: null, facts: ["Loopt door de canalis opticus, omgeven door hersenvliezen (en dus liquor)."] },
+    { no: 3, lat: "M. rectus inferior", nl: "onderste rechte oogspier", px: [169, 398], asked: null, facts: ["Kijkt omlaag (vooral in abductie).", "Innervatie: n. oculomotorius (III)."] },
+    { no: 4, lat: "M. obliquus inferior", nl: "onderste schuine oogspier", px: [269, 423], asked: null, facts: ["Kijkt omhoog in adductie; extorsie.", "Innervatie: n. oculomotorius (III). Enige oogspier die niet van de anulus tendineus ontspringt."] },
+    { no: 5, lat: "M. rectus lateralis", nl: "laterale rechte oogspier", px: [547, 345], asked: null, facts: ["Abductie.", "Innervatie: n. abducens (VI). Uitval: oog wijkt naar binnen af, dubbelzien bij opzij kijken."] },
+    { no: 6, lat: "M. rectus superior", nl: "bovenste rechte oogspier", px: [546, 207], asked: null, facts: ["Kijkt omhoog (vooral in abductie).", "Innervatie: n. oculomotorius (III)."] },
+    { no: 7, lat: "M. obliquus superior", nl: "bovenste schuine oogspier", px: [548, 156], asked: null, facts: ["Pees loopt door de trochlea; kijkt omlaag in adductie, intorsie.", "Innervatie: n. trochlearis (IV). Uitval: moeite met trap aflopen/lezen, hoofd scheef."] },
+    { no: 8, lat: "Trochlea", nl: "katrol", px: [548, 113], asked: null, facts: ["Kraakbenige lus aan het os frontale waardoor de pees van de m. obliquus superior omkeert."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
