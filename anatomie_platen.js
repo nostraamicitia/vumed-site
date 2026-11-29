@@ -849,6 +849,20 @@
     { no: 7, lat: "M. palatopharyngeus", nl: "gehemelte-keelspier", px: [380, 92], asked: null, facts: ["Vormt de arcus palatopharyngeus (achterste gehemelteboog).", "Innervatie: n. vagus (X)."] },
     { no: 8, lat: "M. palatoglossus", nl: "gehemelte-tongspier", px: [317, 90], asked: null, facts: ["Vormt de arcus palatoglossus (voorste gehemelteboog); heft de tongbasis.", "Innervatie: n. vagus (X) — de enige tongspier die niet door XII wordt geïnnerveerd."] },
     ] },
+    { id: 'tongspieren-lateraal', vak: 'hersenen_en_zintuigen', short: 'Tongspieren zij', title: 'Tongspieren van opzij', view: 'Lateraal (mandibula deels verwijderd)', W: 633, H: 566,
+      ctx: 'uitwendige tongspieren, mondbodem en keelsnoerders van opzij', items: [
+    { no: 1, lat: "M. hyoglossus", nl: "tongbeen-tongspier", px: [503, 431], asked: null, facts: ["Trekt de tong omlaag.", "Innervatie: n. hypoglossus (XII)."] },
+    { no: 2, lat: "M. stylohyoideus", nl: "griffel-tongbeenspier", px: [552, 362], asked: null, facts: ["Heft het tongbeen naar achteren.", "Innervatie: n. facialis (VII)."] },
+    { no: 3, lat: "M. constrictor pharyngis medius", nl: "middelste keelsnoerder", px: [552, 293], asked: null, facts: ["Ontspringt aan het tongbeen.", "Innervatie: n. vagus (X)."] },
+    { no: 4, lat: "M. constrictor pharyngis superior", nl: "bovenste keelsnoerder", px: [551, 225], asked: null, facts: ["Ontspringt o.a. aan de raphe pterygomandibularis.", "Innervatie: n. vagus (X)."] },
+    { no: 5, lat: "M. styloglossus", nl: "griffel-tongspier", px: [339, 45], asked: null, facts: ["Trekt de tong omhoog en naar achteren.", "Innervatie: n. hypoglossus (XII)."] },
+    { no: 6, lat: "M. palatoglossus", nl: "gehemelte-tongspier", px: [267, 45], asked: null, facts: ["Vormt de voorste gehemelteboog.", "Innervatie: n. vagus (X)."] },
+    { no: 7, lat: "M. genioglossus", nl: "kin-tongspier", px: [73, 433], asked: null, facts: ["Steekt de tong uit.", "Innervatie: n. hypoglossus (XII)."] },
+    { no: 8, lat: "M. mylohyoideus (doorgesneden)", nl: "mondbodemspier", px: [130, 458], asked: null, facts: ["Vormt de spierige mondbodem.", "Innervatie: n. mylohyoideus (V3)."] },
+    { no: 9, lat: "M. geniohyoideus", nl: "kin-tongbeenspier", px: [188, 477], asked: null, facts: ["Trekt het tongbeen naar voren/boven.", "Innervatie: C1."] },
+    { no: 10, lat: "Lus voor de tussenpees van de m. digastricus", nl: "peeslus", px: [300, 482], asked: null, facts: ["Houdt de tussenpees van de m. digastricus tegen het tongbeen."] },
+    { no: 11, lat: "Os hyoideum", nl: "tongbeen", px: [417, 463], asked: null, facts: ["Ligt op C3; aanhechting van supra- en infrahyoïdale spieren."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
