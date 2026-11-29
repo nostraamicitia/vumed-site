@@ -602,6 +602,32 @@
     { no: 10, lat: "Foramen mandibulae", nl: "onderkaakopening", px: [461, 189], asked: null, facts: ["Aan de binnenzijde van de ramus.", "Ingang van de canalis mandibulae voor de n. en vasa alveolaria inferiora (geleidingsverdoving bij de tandarts)."] },
     { no: 11, lat: "Lingula mandibulae", nl: "tongetje van de onderkaak", px: [440, 154], asked: null, facts: ["Benig lipje voor het foramen mandibulae.", "Aanhechting van het lig. sphenomandibulare."] },
     ] },
+    { id: 'mandibula-mediaal', vak: 'hersenen_en_zintuigen', short: 'Mandibula binnen', title: 'Onderkaak: binnenzijde', view: 'Posteromediaal (van achteren-binnen)', W: 639, H: 644,
+      ctx: 'onderkaak van achteren gezien, binnenzijde van de linkerhelft', items: [
+    { no: 1, lat: "Processus condylaris", nl: "gewrichtsuitsteeksel", px: [549, 171], asked: null, facts: ["Caput mandibulae articuleert met de fossa mandibularis van het os temporale."] },
+    { no: 2, lat: "Collum mandibulae", nl: "hals van de onderkaak", px: [534, 212], asked: null, facts: ["Smal deel onder het caput; vaak plaats van een kaakfractuur."] },
+    { no: 3, lat: "Fovea pterygoidea", nl: "groeve voor de m. pterygoideus lateralis", px: [523, 255], asked: null, facts: ["Aanhechting van de m. pterygoideus lateralis (trekt de kaak naar voren, opent de mond)."] },
+    { no: 4, lat: "Foramen mandibulae", nl: "onderkaakopening", px: [530, 328], asked: null, facts: ["Ingang van de canalis mandibulae.", "Doorgang voor de n. alveolaris inferior en vasa alveolaria inferiora."] },
+    { no: 5, lat: "Sulcus mylohyoideus", nl: "mylohyoïdgroeve", px: [509, 391], asked: null, facts: ["Loopt vanaf het foramen mandibulae naar beneden.", "Bevat de n. en vasa mylohyoidea."] },
+    { no: 6, lat: "Fossa submandibularis", nl: "groeve voor de onderkaakspeekselklier", px: [445, 475], asked: null, facts: ["Onder de linea mylohyoidea; hier ligt de glandula submandibularis."] },
+    { no: 7, lat: "Linea mylohyoidea", nl: "mylohyoïdlijn", px: [395, 506], asked: null, facts: ["Aanhechting van de m. mylohyoideus (mondbodem)."] },
+    { no: 8, lat: "Fossa sublingualis", nl: "groeve voor de ondertongspeekselklier", px: [341, 530], asked: null, facts: ["Boven de linea mylohyoidea, vooraan; hier ligt de glandula sublingualis."] },
+    { no: 9, lat: "Spinae mentales", nl: "kinstekels", px: [263, 548], asked: null, facts: ["Aan de binnenzijde van de kin.", "Aanhechting van de m. genioglossus (boven) en m. geniohyoideus (onder)."] },
+    { no: 10, lat: "Lingula mandibulae", nl: "tongetje van de onderkaak", px: [307, 252], asked: null, facts: ["Benig lipje voor het foramen mandibulae; aanhechting van het lig. sphenomandibulare."] },
+    { no: 11, lat: "Incisura mandibulae", nl: "inkeping van de onderkaak", px: [307, 187], asked: null, facts: ["Tussen processus condylaris en processus coronoideus."] },
+    { no: 12, lat: "Processus coronoideus", nl: "kroonuitsteeksel", px: [307, 147], asked: null, facts: ["Aanhechting van de m. temporalis."] },
+    ] },
+    { id: 'kaakgewricht', vak: 'hersenen_en_zintuigen', short: 'Kaakgewricht', title: 'Kaakgewricht (articulatio temporomandibularis)', view: 'Lateraal; gesloten en wijd geopende mond', W: 639, H: 650,
+      ctx: 'kaakgewricht van lateraal met de banden, en in doorsnede bij gesloten en wijd geopende mond', items: [
+    { no: 1, lat: "Capsula articularis", nl: "gewrichtskapsel", px: [424, 53], asked: null, facts: ["Omsluit het kaakgewricht; vrij los, zodat de kop naar voren kan glijden."] },
+    { no: 2, lat: "Lig. laterale (temporomandibulare)", nl: "laterale kaakband", px: [424, 120], asked: null, facts: ["Versterkt het kapsel aan de buitenzijde.", "Voorkomt dat de kaakkop naar achteren/onderen schiet."] },
+    { no: 3, lat: "Lig. sphenomandibulare", nl: "wiggenbeen-onderkaakband", px: [424, 158], asked: null, facts: ["Van de spina ossis sphenoidalis naar de lingula mandibulae.", "Accessoire band aan de binnenzijde."] },
+    { no: 4, lat: "Lig. stylomandibulare", nl: "griffel-onderkaakband", px: [424, 199], asked: null, facts: ["Van de proc. styloideus naar de angulus mandibulae.", "Accessoire band."] },
+    { no: 5, lat: "Fossa mandibularis", nl: "kaakkom", px: [382, 287], asked: null, facts: ["Groeve in het os temporale waarin het caput mandibulae ligt bij gesloten mond."] },
+    { no: 6, lat: "Discus articularis", nl: "gewrichtsschijf", px: [382, 332], asked: null, facts: ["Verdeelt het gewricht in een boven- en onderste holte.", "Boven: glijbeweging naar voren; onder: scharnierbeweging."] },
+    { no: 7, lat: "Tuberculum articulare", nl: "gewrichtsknobbel", px: [350, 382], asked: null, facts: ["Voor de fossa mandibularis.", "Bij wijd openen glijdt de kaakkop met discus hierop; schiet hij eroverheen, dan is de kaak geluxeerd."] },
+    { no: 8, lat: "Capsula articularis", nl: "gewrichtskapsel", px: [319, 440], asked: null, facts: ["Omsluit het kaakgewricht; vrij los, zodat de kop naar voren kan glijden."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
