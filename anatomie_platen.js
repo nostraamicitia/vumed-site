@@ -756,6 +756,28 @@
     { no: 7, lat: "M. obliquus superior", nl: "bovenste schuine oogspier", px: [548, 156], asked: null, facts: ["Pees loopt door de trochlea; kijkt omlaag in adductie, intorsie.", "Innervatie: n. trochlearis (IV). Uitval: moeite met trap aflopen/lezen, hoofd scheef."] },
     { no: 8, lat: "Trochlea", nl: "katrol", px: [548, 113], asked: null, facts: ["Kraakbenige lus aan het os frontale waardoor de pees van de m. obliquus superior omkeert."] },
     ] },
+    { id: 'oogspieren-boven', vak: 'hersenen_en_zintuigen', short: 'Oogspieren boven', title: 'Uitwendige oogspieren van opzij en van boven', view: 'Boven: lateraal; onder: superior', W: 643, H: 683,
+      ctx: 'uitwendige oogspieren van het rechteroog, van opzij en van boven', items: [
+    { no: 1, lat: "M. rectus superior", nl: "bovenste rechte oogspier", px: [228, 63], asked: null, facts: ["Kijkt omhoog (vooral in abductie).", "Innervatie: n. oculomotorius (III)."] },
+    { no: 2, lat: "M. rectus medialis", nl: "mediale rechte oogspier", px: [172, 93], asked: null, facts: ["Adductie.", "Innervatie: n. oculomotorius (III)."] },
+    { no: 3, lat: "M. rectus inferior", nl: "onderste rechte oogspier", px: [178, 282], asked: null, facts: ["Kijkt omlaag (vooral in abductie).", "Innervatie: n. oculomotorius (III)."] },
+    { no: 4, lat: "M. obliquus superior", nl: "bovenste schuine oogspier", px: [121, 449], asked: null, facts: ["Pees door de trochlea; kijkt omlaag in adductie, intorsie.", "Innervatie: n. trochlearis (IV)."] },
+    { no: 5, lat: "M. rectus lateralis", nl: "laterale rechte oogspier", px: [452, 511], asked: null, facts: ["Abductie.", "Innervatie: n. abducens (VI)."] },
+    { no: 6, lat: "M. obliquus inferior", nl: "onderste schuine oogspier", px: [508, 234], asked: null, facts: ["Kijkt omhoog in adductie; extorsie.", "Innervatie: n. oculomotorius (III)."] },
+    { no: 7, lat: "M. rectus lateralis (doorgesneden)", nl: "laterale rechte oogspier", px: [508, 116], asked: null, facts: ["Hier doorgesneden om de m. obliquus inferior te tonen.", "Innervatie: n. abducens (VI)."] },
+    { no: 8, lat: "M. obliquus superior", nl: "bovenste schuine oogspier", px: [507, 73], asked: null, facts: ["Pees door de trochlea; kijkt omlaag in adductie, intorsie.", "Innervatie: n. trochlearis (IV)."] },
+    ] },
+    { id: 'kauwspieren-temporalis', vak: 'hersenen_en_zintuigen', short: 'Kauwspieren 1', title: 'M. temporalis en omgeving', view: 'Anterolateraal', W: 643, H: 645,
+      ctx: 'm. temporalis op de schedel, met de glandula parotidea en de m. buccinator', items: [
+    { no: 1, lat: "M. temporalis", nl: "slaapspier", px: [152, 34], asked: null, facts: ["Kauwspier: sluit de kaak; achterste vezels trekken de kaak naar achteren.", "Innervatie: n. mandibularis (V3); hecht aan de processus coronoideus."] },
+    { no: 2, lat: "Arcus zygomaticus", nl: "jukboog", px: [521, 391], asked: null, facts: ["Proc. zygomaticus van het os temporale + proc. temporalis van het os zygomaticum.", "Oorsprong van de m. masseter."] },
+    { no: 3, lat: "Processus styloideus", nl: "griffelvormig uitsteeksel", px: [484, 430], asked: null, facts: ["Uitsteeksel van het os temporale; aanhechting van drie styloïdspieren."] },
+    { no: 4, lat: "Insertie m. masseter (doorgesneden) / glandula parotidea", nl: "aanhechting van de m. masseter", px: [446, 472], asked: null, facts: ["De m. masseter hecht aan de buitenzijde van ramus en angulus mandibulae.", "Innervatie: n. massetericus (V3)."] },
+    { no: 5, lat: "Ductus parotideus (Stensen)", nl: "afvoergang van de oorspeekselklier", px: [395, 522], asked: null, facts: ["Loopt over de m. masseter, doorboort de m. buccinator en mondt uit tegenover de 2e bovenkies."] },
+    { no: 6, lat: "M. buccinator", nl: "wangspier", px: [341, 554], asked: null, facts: ["Mimische spier (n. facialis), geen kauwspier; houdt het voedsel tussen de kiezen."] },
+    { no: 7, lat: "Foramen mentale", nl: "kinopening", px: [281, 579], asked: null, facts: ["Doorgang voor de n. mentalis (V3)."] },
+    { no: 8, lat: "M. orbicularis oris", nl: "kringspier van de mond", px: [209, 588], asked: null, facts: ["Sluit en tuit de lippen; n. facialis (VII)."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
