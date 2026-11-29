@@ -27,6 +27,7 @@
     'buikorganen-in-situ': ['Vesica urinaria'],
     'bursa-omentalis': ['Ren dexter', 'Splen', 'Glandula suprarenalis sinistra', 'A. phrenica inferior sinistra'],
     'doorsnede-foramen-omentale': ['Splen', 'Ren sinister'],
+    'colon': ['Plicae semilunares coli'],
     'lever': ['Lig. coronarium (pars hepatorenalis)', 'Fissura ligamenti venosi'],
     'jejunum-ileum': ['Tela submucosa', 'Tunica mucosa', 'Tunica serosa', 'Stratum longitudinale', 'Stratum circulare'],
     'sagittaal-buik': ['Vesica urinaria', 'Prostata', 'Vesicula seminalis', 'Excavatio rectovesicalis'],
@@ -163,7 +164,8 @@
     "Colon descendens": 12,
     "Jejunum": 18,
     "Omentum majus": 4,
-    "Appendices omentales": 2
+    "Appendices omentales": 2,
+    "Colon transversum": 6
     },
     "nier-doorsnede": {
     "Cortex renalis": 3,

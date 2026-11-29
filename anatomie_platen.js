@@ -267,7 +267,7 @@
     { no: 11, lat: "Noduli lymphoidei aggregati", nl: "platen van Peyer", px: [148, 619], asked: null, facts: ["Groepen lymfefollikels in de wand, vooral in het ileum (tegenover het mesenterium).", "Onderdeel van het GALT."] },
     ] },
     { id: "colon", vak: "metabole_systemen", short: "Colon", title: "Dikke darm", view: "Ventraal", W: 629, H: 694,
-      ctx: "dikke darm van caecum tot rectum, ventraal aanzicht; nummers 13 en 14 worden niet gevraagd", items: [
+      ctx: "dikke darm van caecum tot rectum, ventraal aanzicht", items: [
     { no: 1, lat: "Omentum majus", nl: "groot net (afgeknipt)", px: [318, 63], asked: null, facts: ["Hangt van de grote curvatuur af en hecht aan het colon transversum."] },
     { no: 2, lat: "Colon transversum", nl: "dwarse dikke darm", px: [318, 97], asked: null, facts: ["Intraperitoneaal, aan het mesocolon transversum."] },
     { no: 3, lat: "Appendices omentales", nl: "vetaanhangsels (appendices epiploicae)", px: [64, 176], asked: null, facts: ["Vetzakjes van het peritoneum aan het colon.", "Kenmerk van het colon (naast taeniae en haustra)."] },
@@ -280,6 +280,8 @@
     { no: 10, lat: "Colon sigmoideum", nl: "sigmoïd", px: [525, 588], asked: null, facts: ["S-vormig, intraperitoneaal.", "Divertikels en volvulus komen hier het meest voor."] },
     { no: 11, lat: "Taenia libera", nl: "vrije lengteband", px: [575, 361], asked: null, facts: ["Eén van de drie taeniae coli (libera, omentalis, mesocolica).", "Ligt vrij aan de voorzijde."] },
     { no: 12, lat: "Colon descendens", nl: "dalende dikke darm", px: [574, 262], asked: null, facts: ["Secundair retroperitoneaal, aan de linkerzijde."] },
+    { no: 13, lat: "Haustra coli", nl: "haustra (uitstulpingen van de colonwand)", px: [357, 366], asked: null, facts: ["Zakvormige uitstulpingen van de colonwand tussen de plicae semilunares.", "Ontstaan doordat de taeniae korter zijn dan de darmwand.", "Kenmerk van het colon (met taeniae en appendices omentales); ontbreken in het rectum."] },
+    { no: 14, lat: "Plicae semilunares coli", nl: "halvemaanvormige plooien", px: [255, 328], asked: null, facts: ["Dwarse plooien aan de binnenzijde van het colon, tussen de haustra.", "Op een buikoverzichtsfoto lopen ze niet over de hele breedte (anders dan de plicae circulares van de dunne darm)."] },
     ] },
     { id: "sagittaal-buik", vak: "metabole_systemen", short: "Sagittaal buik", title: "Mediane doorsnede buik en bekken (man)", view: "Sagittaal, van links gezien", W: 642, H: 704,
       ctx: "mediane sagittale doorsnede van buik en bekken bij een man", items: [
@@ -318,7 +320,7 @@
     { no: 14, lat: "Omentum minus", nl: "klein net", px: [345, 56], asked: null, facts: ["Lig. hepatogastricum + lig. hepatoduodenale; voorwand van de bursa omentalis."] },
     ] },
     { id: "transversaal-L2", vak: "metabole_systemen", short: "Doorsnede L2–L3", title: "Transversale doorsnede buik (L2–L3)", view: "Van onderen gezien (caudaal)", W: 642, H: 575,
-      ctx: "transversale doorsnede van de buik ter hoogte van L2–L3, van caudaal gezien (rechts van de patiënt staat links); nummer 16 wordt niet gevraagd", items: [
+      ctx: "transversale doorsnede van de buik ter hoogte van L2–L3, van caudaal gezien (rechts van de patiënt staat links)", items: [
     { no: 1, lat: "Ileum", nl: "ileum", px: [109, 112], asked: null, facts: ["Intraperitoneaal, vooral rechtsonder."] },
     { no: 2, lat: "Colon ascendens", nl: "opstijgende dikke darm", px: [67, 184], asked: null, facts: ["Secundair retroperitoneaal."] },
     { no: 3, lat: "Sulcus paracolicus dexter", nl: "rechter paracolische goot", px: [67, 339], asked: null, facts: ["Ruimte lateraal van het colon ascendens.", "Route waarlangs vocht/pus zich in de buik verplaatst (bv. naar de rechter fossa iliaca)."] },
@@ -334,6 +336,7 @@
     { no: 13, lat: "Omentum majus", nl: "groot net", px: [473, 60], asked: null, facts: ["Hangt als vetschort over de darmen."] },
     { no: 14, lat: "Appendices omentales", nl: "vetaanhangsels van het colon", px: [369, 43], asked: null, facts: ["Kenmerk van het colon."] },
     { no: 15, lat: "Linea alba", nl: "witte lijn", px: [316, 43], asked: null, facts: ["Peesnaad in de middellijn tussen de mm. recti abdominis."] },
+    { no: 16, lat: "Colon transversum", nl: "dwarse dikke darm", px: [189, 62], asked: null, facts: ["Intraperitoneaal, aan het mesocolon transversum.", "Ligt in deze doorsnede vooraan, direct achter de buikwand en het omentum majus."] },
     ] },
     { id: "nier-doorsnede", vak: "circulatie_en_volumeregulatie", short: "Nier (doorsnede)", title: "Rechter nier, doorgesneden", view: "Frontale doorsnede", W: 642, H: 691,
       ctx: "rechter nier in frontale doorsnede met schors, merg, kelken en bekken", items: [
