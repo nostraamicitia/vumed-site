@@ -1067,6 +1067,47 @@
       ctx: 'larynx van achteren met de m. cricoarytenoideus posterior', items: [
     { no: 1, lat: "M. cricoarytenoideus posterior", nl: "achterste ringkraakbeen-bekerspier", px: [515, 395], asked: null, facts: ["Enige spier die de stemspleet opent (abductie van de stembanden).", "Innervatie: n. laryngeus recurrens; dubbelzijdige uitval geeft benauwdheid (stemspleet blijft dicht)."] },
     ] },
+    { id: 'larynx-spieren-lateraal', vak: 'metabole_systemen', short: 'Larynxspieren', title: 'Intrinsieke larynxspieren', view: 'Links: lateraal (schildkraakbeen deels weg); rechts: superior', W: 640, H: 625,
+      ctx: 'intrinsieke larynxspieren van opzij en de stemplooien van boven', items: [
+    { no: 1, lat: "M. arytenoideus obliquus (pars aryepiglottica)", nl: "schuine bekerspier", px: [344, 70], asked: null, facts: ["Sluit de larynxingang (aditus) bij slikken.", "Innervatie: n. laryngeus recurrens (X)."] },
+    { no: 2, lat: "M. cricoarytenoideus posterior", nl: "achterste ringkraakbeen-bekerspier", px: [77, 257], asked: null, facts: ["Enige opener van de stemspleet.", "Innervatie: n. laryngeus recurrens (X)."] },
+    { no: 3, lat: "M. thyroarytenoideus (pars thyroepiglottica)", nl: "schildkraakbeen-bekerspier, deel naar epiglottis", px: [363, 117], asked: null, facts: ["Vernauwt de larynxingang.", "Innervatie: n. laryngeus recurrens (X)."] },
+    { no: 4, lat: "M. thyroarytenoideus (pars externa)", nl: "schildkraakbeen-bekerspier", px: [363, 170], asked: null, facts: ["Ontspant en verkort de stembanden.", "Innervatie: n. laryngeus recurrens (X)."] },
+    { no: 5, lat: "M. cricoarytenoideus lateralis", nl: "laterale ringkraakbeen-bekerspier", px: [363, 222], asked: null, facts: ["Sluit de stemspleet (adductie).", "Innervatie: n. laryngeus recurrens (X)."] },
+    { no: 6, lat: "M. vocalis", nl: "stembandspier", px: [222, 450], asked: null, facts: ["Mediaal deel van de m. thyroarytenoideus; regelt de spanning van de stemband (fijnregeling toonhoogte).", "Innervatie: n. laryngeus recurrens (X)."] },
+    { no: 7, lat: "Lig. vocale", nl: "stemband", px: [242, 492], asked: null, facts: ["Bovenrand van de conus elasticus; van processus vocalis naar schildkraakbeen."] },
+    { no: 8, lat: "Conus elasticus", nl: "elastische kegel", px: [577, 475], asked: null, facts: ["Elastische membraan van cricoid naar lig. vocale.", "Het voorste deel is het lig. cricothyroideum medianum (coniotomieplaats)."] },
+    { no: 9, lat: "Facies articularis thyroidea", nl: "gewrichtsvlak voor het schildkraakbeen", px: [77, 301], asked: null, facts: ["Op het cricoid; articulatio cricothyroidea: hierom kantelt het schildkraakbeen."] },
+    { no: 10, lat: "Lamina cartilaginis cricoideae", nl: "plaat van het ringkraakbeen", px: [458, 241], asked: null, facts: ["Hoge achterkant van de 'zegelring'; draagt de arytenoïden."] },
+    ] },
+    { id: 'larynx-coronaal', vak: 'metabole_systemen', short: 'Larynx coronaal', title: 'Larynx: frontale doorsnede', view: 'Coronaal (van achteren)', W: 622, H: 579,
+      ctx: 'frontale doorsnede door de larynx met stemplooien, vestibulum en omgeving', items: [
+    { no: 1, lat: "Epiglottis", nl: "strotklepje", px: [106, 84], asked: null, facts: ["Sluit de larynxingang bij het slikken."] },
+    { no: 2, lat: "M. thyrohyoideus", nl: "schildkraakbeen-tongbeenspier", px: [106, 227], asked: null, facts: ["Innervatie: C1 via de n. hypoglossus."] },
+    { no: 3, lat: "Cartilago thyroidea", nl: "schildkraakbeen", px: [106, 299], asked: null, facts: ["Vormt de adamsappel."] },
+    { no: 4, lat: "M. sternothyroideus", nl: "borstbeen-schildkraakbeenspier", px: [106, 373], asked: null, facts: ["Innervatie: ansa cervicalis."] },
+    { no: 5, lat: "Cartilago cricoidea", nl: "ringkraakbeen", px: [107, 403], asked: null, facts: ["Op C6; enige gesloten ring."] },
+    { no: 6, lat: "Glandula thyroidea", nl: "schildklier", px: [106, 464], asked: null, facts: ["Lobben liggen tegen larynx en trachea."] },
+    { no: 7, lat: "N. laryngeus recurrens", nl: "terugkerende strottenhoofdzenuw", px: [106, 508], asked: null, facts: ["Loopt tussen trachea en oesophagus omhoog; letsel geeft heesheid."] },
+    { no: 8, lat: "Cavitas infraglottica", nl: "ruimte onder de stemspleet", px: [529, 457], asked: null, facts: ["Van de stemplooien tot het cricoid; gaat over in de trachea.", "Zwelling hier (bv. pseudokroep) vernauwt de luchtweg sterk."] },
+    { no: 9, lat: "M. vocalis", nl: "stembandspier", px: [529, 352], asked: null, facts: ["Fijnregeling van de stembandspanning.", "Innervatie: n. laryngeus recurrens (X)."] },
+    { no: 10, lat: "Plica vocalis", nl: "stemplooi", px: [528, 306], asked: null, facts: ["Ware stemband; tussen de stemplooien ligt de rima glottidis (smalste deel van de luchtweg bij volwassenen)."] },
+    { no: 11, lat: "Plica vestibularis", nl: "valse stemplooi", px: [529, 264], asked: null, facts: ["Boven de stemplooi; ertussen ligt de ventriculus laryngis."] },
+    { no: 12, lat: "Vestibulum laryngis", nl: "voorhof van de larynx", px: [528, 210], asked: null, facts: ["Van de larynxingang tot de valse stemplooien.", "Gevoel: n. laryngeus superior (ramus internus)."] },
+    { no: 13, lat: "Os hyoideum", nl: "tongbeen", px: [527, 76], asked: null, facts: ["Ligt op C3."] },
+    ] },
+    { id: 'prevertebrale-spieren', vak: 'bouw_en_bewegen', short: 'Prevertebrale spieren', title: 'Prevertebrale spieren en scaleni', view: 'Anterior (organen verwijderd)', W: 622, H: 628,
+      ctx: 'diepe halsspieren voor de wervelkolom, met atlas en axis', items: [
+    { no: 1, lat: "M. longus capitis", nl: "lange hoofdspier", px: [151, 185], asked: null, facts: ["Van de halswervels naar de schedelbasis; buigt het hoofd voorover.", "Innervatie: rami anteriores C1–C3."] },
+    { no: 2, lat: "M. longus colli", nl: "lange halsspier", px: [150, 262], asked: null, facts: ["Ligt direct voor de halswervellichamen; buigt de nek.", "Innervatie: rami anteriores C2–C6."] },
+    { no: 3, lat: "Mm. scaleni (anterior, medius, posterior)", nl: "trapspieren", px: [123, 351], asked: null, facts: ["Van de dwarsuitsteeksels van de halswervels naar rib 1–2; heffen de ribben (hulpademhaling).", "Plexus brachialis en a. subclavia lopen door de scalenusspleet tussen m. scalenus anterior en medius."] },
+    { no: 4, lat: "Atlas (C1)", nl: "atlas, eerste halswervel", px: [527, 92], asked: null, facts: ["Ringvormig, zonder corpus."] },
+    { no: 5, lat: "Axis (C2)", nl: "axis, tweede halswervel", px: [547, 119], asked: null, facts: ["Met de dens."] },
+    ] },
+    { id: 'scaleni-ventraal', vak: 'bouw_en_bewegen', short: 'Scaleni', title: 'Mm. scaleni', view: 'Anterior', W: 631, H: 589,
+      ctx: 'mm. scaleni van voren', items: [
+    { no: 1, lat: "Mm. scaleni (anterior, medius, posterior)", nl: "trapspieren", px: [111, 294], asked: null, facts: ["Van de dwarsuitsteeksels van de halswervels naar rib 1–2; heffen de ribben (hulpademhaling).", "Plexus brachialis en a. subclavia lopen door de scalenusspleet tussen m. scalenus anterior en medius."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
