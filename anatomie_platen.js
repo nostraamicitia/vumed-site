@@ -1037,6 +1037,36 @@
     { no: 13, lat: "Processus mastoideus", nl: "tepeluitsteeksel", px: [570, 264], asked: null, facts: ["Bevat luchthoudende cellulae mastoideae (verbonden met het middenoor).", "Aanhechting van de m. sternocleidomastoideus; de venter posterior van de digastricus ontspringt mediaal ervan."] },
     { no: 14, lat: "M. digastricus (venter posterior)", nl: "tweebuikige spier, achterste buik", px: [521, 301], asked: null, facts: ["Innervatie: n. facialis (VII)."] },
     ] },
+    { id: 'suprahyoidaal-lateraal-2', vak: 'hersenen_en_zintuigen', short: 'Suprahyoïdaal zij 2', title: 'Spieren rond het tongbeen en de schedel van opzij', view: 'Lateraal', W: 646, H: 576,
+      ctx: 'onderkaak en schedel van opzij met supra- en infrahyoïdale spieren en benige oriëntatiepunten', items: [
+    { no: 1, lat: "M. digastricus (venter anterior en posterior)", nl: "tweebuikige spier", px: [502, 336], asked: null, facts: ["Voorste buik: n. mylohyoideus (V3); achterste buik: n. facialis (VII).", "Opent de mond / heft het tongbeen."] },
+    { no: 2, lat: "Processus mastoideus", nl: "tepeluitsteeksel", px: [513, 60], asked: null, facts: ["Aanhechting van de m. sternocleidomastoideus."] },
+    { no: 3, lat: "Meatus acusticus externus", nl: "uitwendige gehoorgang", px: [460, 58], asked: null, facts: ["Leidt naar het trommelvlies."] },
+    { no: 4, lat: "Processus styloideus", nl: "griffelvormig uitsteeksel", px: [409, 58], asked: null, facts: ["Oorsprong van m. stylohyoideus, m. styloglossus en m. stylopharyngeus."] },
+    { no: 5, lat: "Processus coronoideus", nl: "kroonuitsteeksel", px: [340, 58], asked: null, facts: ["Aanhechting van de m. temporalis."] },
+    { no: 6, lat: "Ramus mandibulae", nl: "tak van de onderkaak", px: [214, 58], asked: null, facts: ["Aanhechting van m. masseter en m. pterygoideus medialis."] },
+    { no: 7, lat: "Foramen mentale", nl: "kinopening", px: [93, 295], asked: null, facts: ["Doorgang voor de n. mentalis (V3)."] },
+    { no: 8, lat: "Lus voor de tussenpees van de m. digastricus", nl: "peeslus", px: [189, 492], asked: null, facts: ["Houdt de tussenpees tegen het tongbeen."] },
+    { no: 9, lat: "M. sternohyoideus", nl: "borstbeen-tongbeenspier", px: [214, 522], asked: null, facts: ["Infrahyoïdale spier: ansa cervicalis (C1–C3)."] },
+    { no: 10, lat: "M. omohyoideus", nl: "schouderblad-tongbeenspier", px: [241, 555], asked: null, facts: ["Infrahyoïdale spier: ansa cervicalis (C1–C3)."] },
+    { no: 11, lat: "M. thyrohyoideus", nl: "schildkraakbeen-tongbeenspier", px: [440, 497], asked: null, facts: ["Innervatie: C1 via de n. hypoglossus."] },
+    { no: 12, lat: "M. mylohyoideus", nl: "mondbodemspier", px: [440, 449], asked: null, facts: ["Innervatie: n. mylohyoideus (V3)."] },
+    { no: 13, lat: "M. hyoglossus", nl: "tongbeen-tongspier", px: [439, 403], asked: null, facts: ["Innervatie: n. hypoglossus (XII)."] },
+    { no: 14, lat: "M. stylohyoideus", nl: "griffel-tongbeenspier", px: [468, 366], asked: null, facts: ["Innervatie: n. facialis (VII)."] },
+    ] },
+    { id: 'larynx-schuin', vak: 'metabole_systemen', short: 'Larynx schuin', title: 'Larynx van opzij: kraakbeen, membraan en m. cricothyroideus', view: 'Anterolateraal', W: 646, H: 576,
+      ctx: 'larynx van schuin voren met tongbeen, membrana thyrohyoidea en m. cricothyroideus', items: [
+    { no: 1, lat: "M. cricothyroideus", nl: "ringkraakbeen-schildkraakbeenspier", px: [464, 412], asked: null, facts: ["Kantelt het schildkraakbeen naar voren: spant de stembanden (hoge tonen).", "Enige intrinsieke larynxspier van de n. laryngeus superior (ramus externus)."] },
+    { no: 2, lat: "Lamina cartilaginis thyroideae", nl: "plaat van het schildkraakbeen", px: [493, 309], asked: null, facts: ["Vormt met de andere lamina de adamsappel."] },
+    { no: 3, lat: "Membrana thyrohyoidea", nl: "schildkraakbeen-tongbeenmembraan", px: [492, 166], asked: null, facts: ["Tussen tongbeen en schildkraakbeen."] },
+    { no: 4, lat: "Os hyoideum", nl: "tongbeen", px: [139, 87], asked: null, facts: ["Ligt op C3."] },
+    { no: 5, lat: "Foramen membranae thyrohyoideae", nl: "opening in de membrana thyrohyoidea", px: [139, 166], asked: null, facts: ["Doorgang voor de a. laryngea superior en de ramus internus van de n. laryngeus superior."] },
+    { no: 6, lat: "Cartilago cricoidea", nl: "ringkraakbeen", px: [139, 469], asked: null, facts: ["Op C6; enige gesloten ring."] },
+    ] },
+    { id: 'larynx-dorsaal-spieren', vak: 'metabole_systemen', short: 'Larynx achter', title: 'Larynx van achteren: m. cricoarytenoideus posterior', view: 'Dorsaal', W: 646, H: 576,
+      ctx: 'larynx van achteren met de m. cricoarytenoideus posterior', items: [
+    { no: 1, lat: "M. cricoarytenoideus posterior", nl: "achterste ringkraakbeen-bekerspier", px: [515, 395], asked: null, facts: ["Enige spier die de stemspleet opent (abductie van de stembanden).", "Innervatie: n. laryngeus recurrens; dubbelzijdige uitval geeft benauwdheid (stemspleet blijft dicht)."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
