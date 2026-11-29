@@ -1440,6 +1440,31 @@
     { no: 12, lat: "Plooien van de iris", nl: "irisplooien", px: [563, 219], asked: null, facts: ["Achterzijde van de iris; pigmentepitheel."] },
     { no: 13, lat: "Camera anterior bulbi", nl: "voorste oogkamer", px: [563, 181], asked: null, facts: ["Tussen cornea en iris."] },
     ] },
+    { id: 'oor-overzicht', vak: 'hersenen_en_zintuigen', short: 'Oor overzicht', title: 'Uitwendig, midden- en binnenoor', view: 'Frontale doorsnede', W: 633, H: 563,
+      ctx: 'overzicht van het oor in frontale doorsnede', items: [
+    { no: 1, lat: "Incus", nl: "aambeeld", px: [322, 47], asked: null, facts: ["Middelste gehoorbeentje, tussen malleus en stapes."] },
+    { no: 2, lat: "Caput mallei", nl: "kop van de hamer", px: [208, 41], asked: null, facts: ["Malleus: buitenste gehoorbeentje, vast aan het trommelvlies."] },
+    { no: 3, lat: "Membrana tympanica", nl: "trommelvlies", px: [247, 520], asked: null, facts: ["Scheidt uitwendige gehoorgang en middenoor; de manubrium mallei zit eraan vast.", "Gevoel buitenkant: V3 (n. auriculotemporalis) en X."] },
+    { no: 4, lat: "Fenestra cochleae (rotunda)", nl: "rond venster", px: [370, 520], asked: null, facts: ["Afgesloten door een membraan; geeft drukvereffening van de perilymfe."] },
+    { no: 5, lat: "Tuba auditiva (Eustachii)", nl: "buis van Eustachius", px: [419, 520], asked: null, facts: ["Verbindt middenoor en nasopharynx; drukvereffening.", "Bij kinderen korter en horizontaler: vaker otitis media."] },
+    { no: 6, lat: "Cochlea", nl: "slakkenhuis", px: [539, 521], asked: null, facts: ["Gehoororgaan (orgaan van Corti) in de pars petrosa; 2,5 windingen."] },
+    { no: 7, lat: "N. vestibulocochlearis (VIII)", nl: "gehoor- en evenwichtszenuw", px: [499, 113], asked: null, facts: ["Via de meatus acusticus internus; schwannoom hier = brughoektumor (eenzijdig gehoorverlies)."] },
+    { no: 8, lat: "Ductus semicirculares, ampullae, utriculus en sacculus", nl: "evenwichtsorgaan", px: [392, 47], asked: null, facts: ["Halfcirkelvormige kanalen meten draaiing; utriculus en sacculus lineaire versnelling en zwaartekracht."] },
+    { no: 9, lat: "Stapes in de fenestra vestibuli (ovalis)", nl: "stijgbeugel in het ovale venster", px: [358, 47], asked: null, facts: ["Brengt trillingen over op de perilymfe.", "De m. stapedius (n. facialis) dempt; uitval geeft hyperacusis."] },
+    ] },
+    { id: 'middenoor', vak: 'hersenen_en_zintuigen', short: 'Middenoor', title: 'Middenoor van mediaal met omgeving', view: 'Mediaal (binnenkant van de trommelholte)', W: 633, H: 512,
+      ctx: 'laterale wand van de trommelholte met gehoorbeentjes, n. facialis en processus mastoideus', items: [
+    { no: 1, lat: "Antrum mastoideum", nl: "tepelholte", px: [440, 48], asked: null, facts: ["Verbinding tussen middenoor en cellulae mastoideae; route voor mastoïditis."] },
+    { no: 2, lat: "Incus", nl: "aambeeld", px: [282, 45], asked: null, facts: ["Middelste gehoorbeentje, tussen malleus en stapes."] },
+    { no: 3, lat: "Chorda tympani", nl: "trommelsnaar", px: [213, 75], asked: null, facts: ["Tak van VII; loopt dwars door de trommelholte tussen malleus en incus."] },
+    { no: 4, lat: "M. tensor tympani (met pees, doorgesneden)", nl: "trommelvliesspanner", px: [138, 130], asked: null, facts: ["Spant het trommelvlies en dempt geluid; innervatie V3."] },
+    { no: 5, lat: "Manubrium mallei", nl: "handvat van de hamer", px: [75, 176], asked: null, facts: ["Vast aan het trommelvlies (umbo)."] },
+    { no: 6, lat: "Tuba auditiva (Eustachii)", nl: "buis van Eustachius", px: [82, 325], asked: null, facts: ["Verbindt middenoor en nasopharynx; drukvereffening.", "Bij kinderen korter en horizontaler: vaker otitis media."] },
+    { no: 7, lat: "Membrana tympanica", nl: "trommelvlies", px: [140, 358], asked: null, facts: ["Scheidt uitwendige gehoorgang en middenoor; de manubrium mallei zit eraan vast.", "Gevoel buitenkant: V3 (n. auriculotemporalis) en X."] },
+    { no: 8, lat: "Processus styloideus", nl: "griffelvormig uitsteeksel", px: [304, 456], asked: null, facts: ["Aanhechting van de styloïdspieren."] },
+    { no: 9, lat: "N. facialis (VII)", nl: "aangezichtszenuw", px: [576, 352], asked: null, facts: ["Loopt door de canalis facialis langs de mediale wand van de trommelholte naar het foramen stylomastoideum.", "Kwetsbaar bij middenoorontsteking en -chirurgie."] },
+    { no: 10, lat: "Cellulae mastoideae", nl: "tepelcellen", px: [572, 265], asked: null, facts: ["Luchthoudende holten in de processus mastoideus."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
