@@ -28,7 +28,7 @@
     'bursa-omentalis': ['Ren dexter', 'Splen', 'Glandula suprarenalis sinistra', 'A. phrenica inferior sinistra'],
     'doorsnede-foramen-omentale': ['Splen', 'Ren sinister'],
     'colon': ['Plicae semilunares coli'],
-    'lever': ['Lig. coronarium (pars hepatorenalis)', 'Fissura ligamenti venosi'],
+    'lever': ['Lig. coronarium', 'Lig. coronarium (pars hepatorenalis)', 'Fissura ligamenti venosi'],
     'jejunum-ileum': ['Tela submucosa', 'Tunica mucosa', 'Tunica serosa', 'Stratum longitudinale', 'Stratum circulare'],
     'sagittaal-buik': ['Vesica urinaria', 'Prostata', 'Vesicula seminalis', 'Excavatio rectovesicalis'],
     'transversaal-T12': ['Ren dexter', 'Glandula suprarenalis sinistra', 'Lig. splenorenale', 'Splen', 'M. rectus abdominis'],

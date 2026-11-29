@@ -236,7 +236,8 @@
     { no: 17, lat: "A. hepatica propria", nl: "eigen leverslagader", px: [461, 58], asked: null, facts: ["Loopt in het lig. hepatoduodenale, links van de ductus choledochus en vóór de v. portae.", "Splitst in a. hepatica dextra en sinistra."] },
     ] },
     { id: "lever", vak: "metabole_systemen", short: "Lever", title: "Lever: voor- en onderaanzicht", view: "Boven ventraal, onder visceraal (van onderen)", W: 661, H: 717,
-      ctx: "lever, bovenste figuur ventraal aanzicht, onderste figuur viscerale (onder)zijde; nummer 1 wordt niet gevraagd", items: [
+      ctx: "lever, bovenste figuur ventraal aanzicht, onderste figuur viscerale (onder)zijde", items: [
+    { no: 1, lat: "Lig. coronarium", nl: "kroonband", px: [322, 28], asked: null, facts: ["Peritoneale omslag van de lever naar het diafragma; omsluit de area nuda.", "Loopt zijdelings uit in de ligg. triangularia (dextrum en sinistrum)."] },
     { no: 2, lat: "Lobus hepatis dexter", nl: "rechter leverkwab", px: [315, 318], asked: null, facts: ["Grootste kwab; anatomisch gescheiden van links door het lig. falciforme.", "Functioneel loopt de grens via de lijn galblaas–v. cava inferior (lijn van Cantlie)."] },
     { no: 3, lat: "Vesica biliaris", nl: "galblaas", px: [257, 348], asked: null, facts: ["Ligt in de fossa vesicae biliaris aan de viscerale zijde.", "Slaat gal op en concentreert die."] },
     { no: 4, lat: "Lobus quadratus", nl: "vierkante kwab", px: [321, 366], asked: null, facts: ["Tussen galblaas, lig. teres en porta hepatis aan de viscerale zijde.", "Anatomisch bij de rechterkwab, functioneel bij de linker leverhelft."] },
