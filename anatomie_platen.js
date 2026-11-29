@@ -1108,6 +1108,30 @@
       ctx: 'mm. scaleni van voren', items: [
     { no: 1, lat: "Mm. scaleni (anterior, medius, posterior)", nl: "trapspieren", px: [111, 294], asked: null, facts: ["Van de dwarsuitsteeksels van de halswervels naar rib 1–2; heffen de ribben (hulpademhaling).", "Plexus brachialis en a. subclavia lopen door de scalenusspleet tussen m. scalenus anterior en medius."] },
     ] },
+    { id: 'hoofd-huidzenuwen', vak: 'hersenen_en_zintuigen', short: 'Huidzenuwen hoofd', title: 'Sensibele zenuwen van hoofd en hals', view: 'Lateraal', W: 622, H: 628,
+      ctx: 'sensibele (huid)zenuwen van gezicht, schedel en hals; nummer 6 wordt niet gevraagd', items: [
+    { no: 1, lat: "N. supraorbitalis", nl: "bovenoogkaszenuw", px: [73, 175], asked: null, facts: ["Tak van V1 (n. ophthalmicus); via de incisura supraorbitalis naar voorhoofd en schedeldak."] },
+    { no: 2, lat: "N. infraorbitalis", nl: "onderoogkaszenuw", px: [73, 311], asked: null, facts: ["Eindtak van V2 (n. maxillaris); via het foramen infraorbitale.", "Gevoel van wang, onderooglid, neusvleugel en bovenlip."] },
+    { no: 3, lat: "N. mentalis", nl: "kinzenuw", px: [73, 416], asked: null, facts: ["Eindtak van de n. alveolaris inferior (V3); via het foramen mentale naar kin en onderlip."] },
+    { no: 4, lat: "N. buccalis", nl: "wangzenuw (sensibel)", px: [149, 512], asked: null, facts: ["Tak van V3: gevoel van wanghuid en wangslijmvlies.", "Niet verwarren met de rami buccales van de n. facialis (motorisch)."] },
+    { no: 5, lat: "N. auriculotemporalis", nl: "oor-slaapzenuw", px: [185, 557], asked: null, facts: ["Tak van V3; loopt met de a. temporalis superficialis omhoog.", "Voert parasympathische vezels (IX, via ganglion oticum) naar de glandula parotidea."] },
+    { no: 7, lat: "N. transversus colli (C2–C3)", nl: "dwarse halszenuw", px: [564, 463], asked: null, facts: ["Tak van de plexus cervicalis; gevoel van de voorkant van de hals.", "Komt samen met de andere huidtakken uit bij het punctum nervosum (achterrand m. sternocleidomastoideus)."] },
+    { no: 8, lat: "N. auricularis magnus (C2–C3)", nl: "grote oorzenuw", px: [564, 429], asked: null, facts: ["Plexus cervicalis; gevoel rond oorlel en kaakhoek."] },
+    { no: 9, lat: "N. occipitalis minor (C2)", nl: "kleine achterhoofdszenuw", px: [564, 396], asked: null, facts: ["Plexus cervicalis; gevoel achter het oor."] },
+    { no: 10, lat: "N. occipitalis major (C2)", nl: "grote achterhoofdszenuw", px: [563, 306], asked: null, facts: ["Ramus posterior van C2; gevoel van het achterhoofd.", "Betrokken bij occipitale neuralgie."] },
+    ] },
+    { id: 'parotis-facialis', vak: 'hersenen_en_zintuigen', short: 'Parotis en facialis', title: 'Glandula parotidea en takken van de n. facialis', view: 'Lateraal', W: 641, H: 530,
+      ctx: 'oorspeekselklier met de uitwaaierende takken van de n. facialis', items: [
+    { no: 1, lat: "N. facialis (VII) bij het foramen stylomastoideum", nl: "aangezichtszenuw", px: [83, 282], asked: null, facts: ["Verlaat de schedel via het foramen stylomastoideum en splitst zich in de parotis (plexus intraparotideus).", "Perifere uitval: hele gezichtshelft verlamd (ook het voorhoofd)."] },
+    { no: 2, lat: "Glandula parotidea", nl: "oorspeekselklier", px: [92, 358], asked: null, facts: ["Grootste speekselklier; sereus.", "Parasympathisch via IX (n. petrosus minor, ganglion oticum, n. auriculotemporalis)."] },
+    { no: 3, lat: "Ductus parotideus (Stensen)", nl: "afvoergang van de oorspeekselklier", px: [114, 436], asked: null, facts: ["Over de m. masseter, door de m. buccinator, uitmonding tegenover de 2e bovenkies."] },
+    { no: 4, lat: "Ramus colli", nl: "halstak", px: [486, 445], asked: null, facts: ["Innerveert het platysma.", "Tak van de n. facialis (VII); motorisch voor de mimische spieren."] },
+    { no: 5, lat: "Ramus marginalis mandibulae", nl: "onderkaakrandtak", px: [564, 399], asked: null, facts: ["Mimische spieren van onderlip en kin.", "Tak van de n. facialis (VII); motorisch voor de mimische spieren."] },
+    { no: 6, lat: "A. en v. facialis", nl: "aangezichtsslagader en -ader", px: [564, 332], asked: null, facts: ["De a. facialis is een tak van de a. carotis externa; voelbare pols aan de voorrand van de m. masseter."] },
+    { no: 7, lat: "Rami buccales", nl: "wangtakken", px: [564, 286], asked: null, facts: ["Innerveren o.a. m. buccinator en m. orbicularis oris.", "Tak van de n. facialis (VII); motorisch voor de mimische spieren."] },
+    { no: 8, lat: "Rami zygomatici", nl: "jukbeentakken", px: [564, 155], asked: null, facts: ["Innerveren o.a. de m. orbicularis oculi (oog sluiten).", "Tak van de n. facialis (VII); motorisch voor de mimische spieren."] },
+    { no: 9, lat: "Rami temporales", nl: "slaaptakken", px: [564, 85], asked: null, facts: ["Innerveren m. frontalis en bovenste deel van de m. orbicularis oculi.", "Tak van de n. facialis (VII); motorisch voor de mimische spieren."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
