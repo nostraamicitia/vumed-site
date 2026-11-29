@@ -1307,6 +1307,19 @@
     { no: 11, lat: "Aa. temporales profundae", nl: "diepe slaapslagaders", px: [413, 66], asked: null, facts: ["Naar de m. temporalis."] },
     { no: 12, lat: "A. meningea media", nl: "middelste hersenvliesslagader", px: [545, 118], asked: null, facts: ["Via het foramen spinosum; ruptuur (bv. bij pterionfractuur) geeft een epiduraal hematoom."] },
     ] },
+    { id: 'hals-arterien-lateraal', vak: 'hersenen_en_zintuigen', short: 'Halsarteriën zij', title: 'Arteriën van hoofd en hals', view: 'Lateraal', W: 643, H: 691,
+      ctx: 'de a. carotis en haar takken naar hals en aangezicht, van opzij', items: [
+    { no: 1, lat: "A. meningea media", nl: "middelste hersenvliesslagader", px: [91, 45], asked: null, facts: ["Tak van de a. maxillaris; via het foramen spinosum. Ruptuur → epiduraal hematoom."] },
+    { no: 2, lat: "A. buccalis", nl: "wangslagader", px: [85, 195], asked: null, facts: ["Tak van de a. maxillaris naar de m. buccinator en de wang."] },
+    { no: 3, lat: "A. carotis externa", nl: "uitwendige halsslagader", px: [139, 408], asked: null, facts: ["Geeft de takken voor hals en aangezicht af."] },
+    { no: 4, lat: "A. thyroidea superior", nl: "bovenste schildklierslagader", px: [139, 463], asked: null, facts: ["Eerste tak van de a. carotis externa."] },
+    { no: 5, lat: "A. carotis communis", nl: "gemeenschappelijke halsslagader", px: [139, 510], asked: null, facts: ["Splitst op C4 (bovenrand schildkraakbeen)."] },
+    { no: 6, lat: "A. subclavia", nl: "ondersleutelbeenslagader", px: [503, 599], asked: null, facts: ["Rechts uit de truncus brachiocephalicus, links direct uit de aortaboog."] },
+    { no: 7, lat: "A. carotis interna", nl: "inwendige halsslagader", px: [505, 358], asked: null, facts: ["Geen takken in de hals; door de canalis caroticus naar de hersenen."] },
+    { no: 8, lat: "A. facialis", nl: "aangezichtsslagader", px: [504, 306], asked: null, facts: ["Kronkelt over de onderkaakrand voor de m. masseter."] },
+    { no: 9, lat: "A. maxillaris", nl: "bovenkaakslagader", px: [504, 256], asked: null, facts: ["Eindtak van de a. carotis externa naar het diepe aangezicht."] },
+    { no: 10, lat: "A. temporalis superficialis", nl: "oppervlakkige slaapslagader", px: [503, 213], asked: null, facts: ["Andere eindtak; pols voelbaar voor het oor."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
