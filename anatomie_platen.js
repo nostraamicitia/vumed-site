@@ -1363,6 +1363,32 @@
     { no: 11, lat: "Sinus petrosus superior", nl: "bovenste rotsbeensinus", px: [366, 67], asked: null, facts: ["Van sinus cavernosus naar de sinus transversus/sigmoideus, langs de bovenrand van de pars petrosa."] },
     { no: 12, lat: "Falx cerebri", nl: "hersensikkel", px: [287, 67], asked: null, facts: ["Durale plooi tussen de twee hersenhelften; bevat sinus sagittalis superior en inferior."] },
     ] },
+    { id: 'hersenvliezen-coronaal', vak: 'hersenen_en_zintuigen', short: 'Hersenvliezen', title: 'Hersenvliezen en sinus sagittalis superior', view: 'Frontale doorsnede', W: 623, H: 568,
+      ctx: 'schedeldak en hersenvliezen in frontale doorsnede met de sinus sagittalis superior; nummer 1 wordt niet gevraagd', items: [
+    { no: 2, lat: "Sinus sagittalis superior", nl: "bovenste lengtesinus", px: [106, 188], asked: null, facts: ["In de aanhechting van de falx cerebri aan het schedeldak."] },
+    { no: 3, lat: "Foveola granularis", nl: "putje voor een arachnoïdale granulatie", px: [66, 248], asked: null, facts: ["Indruk in het schedeldak door een granulatio arachnoidea."] },
+    { no: 4, lat: "Lacuna lateralis", nl: "zijlacune", px: [65, 295], asked: null, facts: ["Uitstulping van de sinus sagittalis superior waarin granulaties uitmonden."] },
+    { no: 5, lat: "Sinus sagittalis inferior", nl: "onderste lengtesinus", px: [155, 512], asked: null, facts: ["In de vrije onderrand van de falx cerebri."] },
+    { no: 6, lat: "A. en v. meningea media", nl: "middelste hersenvliesslagader en -ader", px: [556, 194], asked: null, facts: ["Liggen tussen schedel en dura (epiduraal); scheuring geeft een epiduraal hematoom."] },
+    { no: 7, lat: "Pia mater", nl: "zachte hersenvlies", px: [540, 156], asked: null, facts: ["Volgt elke winding en groeve van de hersenen."] },
+    { no: 8, lat: "Spatium subarachnoideum", nl: "subarachnoïdale ruimte", px: [522, 119], asked: null, facts: ["Tussen arachnoidea en pia; bevat liquor en de grote hersenarteriën.", "Bloeding hier (bv. aneurysma-ruptuur): subarachnoïdale bloeding."] },
+    { no: 9, lat: "Arachnoidea mater", nl: "spinnenwebvlies", px: [496, 82], asked: null, facts: ["Ligt tegen de dura aan; overbrugt de groeven."] },
+    { no: 10, lat: "Dura mater (lamina periostealis et meningealis)", nl: "harde hersenvlies", px: [420, 70], asked: null, facts: ["Twee lagen; ertussen liggen de veneuze sinussen."] },
+    { no: 11, lat: "V. cerebri superior (bridging vein)", nl: "overbruggingsader", px: [306, 68], asked: null, facts: ["Loopt van hersenoppervlak door de subdurale ruimte naar de sinus.", "Scheuring (bv. bij ouderen, schudden) geeft een subduraal hematoom."] },
+    { no: 12, lat: "Granulatio arachnoidea", nl: "arachnoïdale granulatie (Pacchioni)", px: [188, 80], asked: null, facts: ["Uitstulping van de arachnoidea in de sinus; hier wordt liquor teruggeresorbeerd."] },
+    ] },
+    { id: 'parotis-lateraal-2', vak: 'hersenen_en_zintuigen', short: 'Parotis 2', title: 'Glandula parotidea met omgeving', view: 'Lateraal', W: 623, H: 602,
+      ctx: 'oorspeekselklier met n. facialis, ductus parotideus en omliggende spieren en vaten', items: [
+    { no: 1, lat: "Glandula parotidea", nl: "oorspeekselklier", px: [140, 26], asked: null, facts: ["Parasympathisch via IX → ganglion oticum → n. auriculotemporalis."] },
+    { no: 2, lat: "N. facialis bij het foramen stylomastoideum", nl: "aangezichtszenuw", px: [75, 317], asked: null, facts: ["Gaat de parotis in en vertakt daar (plexus intraparotideus)."] },
+    { no: 3, lat: "M. sternocleidomastoideus", nl: "borstbeen-sleutelbeen-tepelspier", px: [75, 361], asked: null, facts: ["Innervatie: n. accessorius (XI)."] },
+    { no: 4, lat: "V. jugularis externa", nl: "uitwendige halsader", px: [140, 503], asked: null, facts: ["Loopt over de m. sternocleidomastoideus."] },
+    { no: 5, lat: "Rami temporales", nl: "slaaptakken", px: [332, 26], asked: null, facts: ["Tak van de n. facialis (VII). M. frontalis, bovenste deel m. orbicularis oculi."] },
+    { no: 6, lat: "Ductus parotideus (Stensen)", nl: "afvoergang van de oorspeekselklier", px: [568, 283], asked: null, facts: ["Over de m. masseter, door de m. buccinator."] },
+    { no: 7, lat: "M. masseter", nl: "kauwspier", px: [552, 431], asked: null, facts: ["Innervatie: n. massetericus (V3)."] },
+    { no: 8, lat: "A. en v. facialis", nl: "aangezichtsslagader en -ader", px: [512, 477], asked: null, facts: ["Pols voelbaar aan de voorrand van de m. masseter."] },
+    { no: 9, lat: "Ramus colli", nl: "halstak", px: [465, 516], asked: null, facts: ["Tak van de n. facialis (VII). Innerveert het platysma."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
