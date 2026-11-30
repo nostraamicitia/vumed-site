@@ -2041,6 +2041,25 @@
     { no: 11, lat: "V. jugularis interna", nl: "inwendige halsader", px: [455, 109], asked: null, facts: ["In de vagina carotica."] },
     { no: 12, lat: "Glandula thyroidea", nl: "schildklier", px: [414, 80], asked: null, facts: ["Voor de trachea."] },
     ] },
+    { id: 'longprojectie-organen', vak: 'metabole_systemen', short: 'Longprojectie 2', title: 'Projectie van longen, pleura en buikorganen', view: 'Ventraal (transparant)', W: 641, H: 693,
+      ctx: 'projectie van longen, fissuren en pleuragrenzen op de borstwand, met de bovenste buikorganen', items: [
+    { no: 1, lat: "Trachea", nl: "luchtpijp", px: [442, 71], asked: null, facts: ["Splitst ter hoogte van de angulus sterni (T4/T5) in de hoofdbronchi."] },
+    { no: 2, lat: "Pleura cervicalis (cupula pleurae)", nl: "pleurakoepel", px: [237, 70], asked: null, facts: ["Steekt 2–3 cm boven de clavicula uit: risico op pneumothorax bij een subclaviacatheter."] },
+    { no: 3, lat: "Clavicula", nl: "sleutelbeen", px: [199, 96], asked: null, facts: ["Oriëntatiepunt bij percussie en auscultatie."] },
+    { no: 4, lat: "Costa I en ribkraakbeen", nl: "eerste rib met ribkraakbeen", px: [165, 124], asked: null, facts: ["De 1e rib is grotendeels achter de clavicula verborgen."] },
+    { no: 5, lat: "Fissura horizontalis pulmonis dextri", nl: "horizontale longspleet", px: [79, 260], asked: null, facts: ["Volgt ongeveer de 4e rib."] },
+    { no: 6, lat: "Fissura obliqua pulmonis dextri", nl: "schuine longspleet rechts", px: [111, 441], asked: null, facts: ["Loopt van T3–T4 achter naar de 6e rib voor."] },
+    { no: 7, lat: "Recessus costodiaphragmaticus", nl: "rib-middenrifinham", px: [121, 497], asked: null, facts: ["Laagste deel van de pleuraholte; hier verzamelt pleuravocht zich eerst (punctieplaats)."] },
+    { no: 8, lat: "Vesica biliaris", nl: "galblaas", px: [257, 608], asked: null, facts: ["Projectie bij de rechter ribboog (punt van Murphy)."] },
+    { no: 9, lat: "Hepar", nl: "lever", px: [331, 619], asked: null, facts: ["Ligt grotendeels onder de rechter koepel van het diafragma."] },
+    { no: 10, lat: "Gaster", nl: "maag", px: [403, 620], asked: null, facts: ["Onder de linker diafragmakoepel."] },
+    { no: 11, lat: "Splen", nl: "milt", px: [549, 529], asked: null, facts: ["Ligt achter rib 9–11 links."] },
+    { no: 12, lat: "Fissura obliqua pulmonis sinistri", nl: "schuine longspleet links", px: [549, 475], asked: null, facts: ["Scheidt boven- en onderkwab."] },
+    { no: 13, lat: "Margo sinister cordis", nl: "linker hartrand", px: [580, 372], asked: null, facts: ["Gevormd door de linker kamer."] },
+    { no: 14, lat: "Incisura cardiaca pulmonis sinistri", nl: "hartinkeping van de linker long", px: [581, 272], asked: null, facts: ["Hier ligt het hart direct tegen de borstwand."] },
+    { no: 15, lat: "Arcus aortae", nl: "aortaboog", px: [535, 141], asked: null, facts: ["Ter hoogte van T4."] },
+    { no: 16, lat: "Apex pulmonis", nl: "longtop", px: [484, 114], asked: null, facts: ["Reikt tot boven de clavicula."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
