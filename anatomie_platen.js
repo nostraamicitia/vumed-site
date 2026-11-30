@@ -2011,6 +2011,21 @@
     { no: 6, lat: "Areola mammae", nl: "tepelhof", px: [584, 189], asked: null, facts: ["Gepigmenteerde huid rond de tepel."] },
     { no: 8, lat: "Ligg. suspensoria mammaria (Cooper)", nl: "ophangbanden van de borst", px: [390, 82], asked: null, facts: ["Bindweefselstrengen van huid naar fascia; intrekking door een tumor geeft 'peau d'orange' of huidintrekking."] },
     ] },
+    { id: 'mamma-lymfe', vak: 'metabole_systemen', short: 'Mamma lymfe', title: 'Lymfedrainage van de borst', view: 'Anterolateraal', W: 641, H: 693,
+      ctx: 'lymfeklieren en lymfebanen van de borst naar oksel en borstbeen', items: [
+    { no: 1, lat: "V. jugularis interna", nl: "inwendige halsader", px: [294, 50], asked: null, facts: ["Vormt met de v. subclavia de angulus venosus."] },
+    { no: 2, lat: "Ductus lymphaticus dexter", nl: "rechter lymfegang", px: [276, 83], asked: null, facts: ["Draineert de rechter bovenste lichaamshelft naar de rechter angulus venosus."] },
+    { no: 3, lat: "Nodi lymphoidei axillares apicales (subclaviculares)", nl: "apicale okselklieren", px: [251, 112], asked: null, facts: ["Niveau III (boven/mediaal van de m. pectoralis minor); laatste station van de okselklieren.", "Axillaire klieren ontvangen ~75% van de lymfe van de borst; poortwachter (schildwachtklier) bij borstkanker."] },
+    { no: 4, lat: "Nodi lymphoidei axillares centrales", nl: "centrale okselklieren", px: [218, 131], asked: null, facts: ["Niveau II; vaak voelbaar bij vergroting.", "Axillaire klieren ontvangen ~75% van de lymfe van de borst; poortwachter (schildwachtklier) bij borstkanker."] },
+    { no: 5, lat: "Nodi lymphoidei axillares posteriores (subscapulares)", nl: "achterste okselklieren", px: [174, 143], asked: null, facts: ["Langs de a. subscapularis; niveau I."] },
+    { no: 6, lat: "Nodi lymphoidei axillares laterales (humerales)", nl: "laterale okselklieren", px: [136, 154], asked: null, facts: ["Langs de v. axillaris; draineren de arm."] },
+    { no: 7, lat: "M. pectoralis minor", nl: "kleine borstspier", px: [162, 371], asked: null, facts: ["Oriëntatiepunt voor de niveaus I–III van de okselklieren."] },
+    { no: 8, lat: "Nodi lymphoidei interpectorales (Rotter)", nl: "klieren tussen de borstspieren", px: [176, 400], asked: null, facts: ["Tussen m. pectoralis major en minor."] },
+    { no: 9, lat: "Nodi lymphoidei axillares anteriores (pectorales)", nl: "voorste okselklieren", px: [183, 430], asked: null, facts: ["Langs de onderrand van de m. pectoralis minor; niveau I.", "Axillaire klieren ontvangen ~75% van de lymfe van de borst; poortwachter (schildwachtklier) bij borstkanker."] },
+    { no: 10, lat: "M. pectoralis major", nl: "grote borstspier", px: [190, 459], asked: null, facts: ["De borstklier ligt op zijn fascie."] },
+    { no: 11, lat: "Nodi lymphoidei parasternales", nl: "klieren naast het borstbeen", px: [198, 512], asked: null, facts: ["Langs de a. thoracica interna; drainage van het mediale deel van de borst."] },
+    { no: 12, lat: "Nodi lymphoidei paramammarii", nl: "klieren naast de borst", px: [210, 573], asked: null, facts: ["Aan de onderkant van de borst."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
