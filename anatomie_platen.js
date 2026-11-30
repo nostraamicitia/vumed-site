@@ -1810,7 +1810,7 @@
     ] },
     { id: 'thorax-skelet', vak: 'bouw_en_bewegen', short: 'Thoraxskelet', title: 'Benige thorax', view: 'Ventraal', W: 641, H: 669,
       ctx: "borstkas van voren met ribben, ribkraakbeen, sternum, clavicula en scapula", items: [
-    { no: 1, lat: "Scapula (acromion, processus coracoideus, cavitas glenoidalis)", nl: "schouderblad", px: [94, 94], asked: null, facts: ["De cavitas glenoidalis vormt met de humeruskop het schoudergewricht."] },
+    { no: 1, lat: "Scapula (acromion, processus coracoideus, cavitas glenoidalis)", nl: "schouderblad", px: [73, 139], asked: null, facts: ["De cavitas glenoidalis vormt met de humeruskop het schoudergewricht."] },
     { no: 2, lat: "Clavicula", nl: "sleutelbeen", px: [73, 256], asked: null, facts: ["Enige benige verbinding van arm met romp (sternoclaviculair gewricht).", "Breekt vaak in het middelste derde deel."] },
     { no: 3, lat: "Costae verae (1–7)", nl: "ware ribben", px: [73, 342], asked: null, facts: ["Hechten met eigen ribkraakbeen direct aan het sternum."] },
     { no: 4, lat: "Cartilagines costales", nl: "ribkraakbeen", px: [73, 458], asked: null, facts: ["Maken de borstkas verend; verkalken met de leeftijd."] },
