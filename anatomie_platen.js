@@ -2145,6 +2145,19 @@
     { no: 11, lat: "Lig. arteriosum", nl: "slagaderband", px: [583, 164], asked: null, facts: ["Rest van de ductus arteriosus (Botalli); de linker n. laryngeus recurrens haakt eronder."] },
     { no: 12, lat: "Arcus aortae", nl: "aortaboog", px: [550, 93], asked: null, facts: ["Ter hoogte van T4."] },
     ] },
+    { id: 'ventriculus-dexter', vak: 'circulatie_en_volumeregulatie', short: 'Rechter kamer', title: 'Rechter kamer geopend', view: 'Ventraal', W: 641, H: 661,
+      ctx: 'geopende rechter kamer met tricuspidalisklep, papillairspieren en uitstroombaan; nummers 11 t/m 13 worden niet gevraagd', items: [
+    { no: 1, lat: "Valva atrioventricularis dextra (tricuspidalis)", nl: "tricuspidalisklep", px: [83, 496], asked: null, facts: ["Drie slippen (anterior, septalis, posterior); auscultatie links onderaan het sternum."] },
+    { no: 2, lat: "Chordae tendineae", nl: "peesdraden", px: [88, 531], asked: null, facts: ["Verbinden papillairspieren met de klepslippen."] },
+    { no: 3, lat: "M. papillaris anterior", nl: "voorste papillairspier", px: [85, 567], asked: null, facts: ["Grootste papillairspier van de rechter kamer."] },
+    { no: 4, lat: "Trabeculae carneae", nl: "spierbalkjes", px: [82, 602], asked: null, facts: ["Ruwe binnenwand van de kamer."] },
+    { no: 5, lat: "Trabecula septomarginalis (moderatorband)", nl: "moderatorband", px: [573, 583], asked: null, facts: ["Van septum naar de voorste papillairspier; bevat de rechter bundeltak (snelle geleiding)."] },
+    { no: 6, lat: "Pars muscularis septi interventricularis", nl: "spierdeel van het kamerschot", px: [554, 325], asked: null, facts: ["Het membraneuze deel bovenaan is de plek van de meeste VSD's."] },
+    { no: 7, lat: "Conus arteriosus (infundibulum)", nl: "uitstroombaan", px: [504, 249], asked: null, facts: ["Gladde uitstroombaan naar de truncus pulmonalis."] },
+    { no: 8, lat: "Valva trunci pulmonalis", nl: "pulmonalisklep", px: [470, 188], asked: null, facts: ["Drie halvemaanvormige slippen; auscultatie in de 2e intercostale ruimte links."] },
+    { no: 9, lat: "Truncus pulmonalis", nl: "longslagaderstam", px: [445, 124], asked: null, facts: ["Splitst onder de aortaboog."] },
+    { no: 10, lat: "Aorta", nl: "aorta", px: [363, 71], asked: null, facts: ["Ontspringt uit de linker kamer, achter en rechts van de truncus pulmonalis."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
