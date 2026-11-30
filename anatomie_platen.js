@@ -1782,6 +1782,32 @@
     { no: 13, lat: "Ganglion mesentericum superius", nl: "bovenste mesenteriale ganglion", px: [309, 536], asked: null, facts: ["Prevertebraal ganglion bij de a. mesenterica superior."] },
     { no: 14, lat: "Plexus entericus", nl: "darmzenuwstelsel", px: [406, 473], asked: null, facts: ["Plexus myentericus (Auerbach) en submucosus (Meissner) in de darmwand; hier schakelen de parasympathische vezels."] },
     ] },
+    { id: 'ruggenmerg-arterien', vak: 'hersenen_en_zintuigen', short: 'Arteriën ruggenmerg', title: 'Arteriële bloedvoorziening van het ruggenmerg', view: 'Doorsnede op thoracaal niveau en schema', W: 641, H: 694,
+      ctx: "doorsnede op borsthoogte met de segmentale arteriën en schema van de arteriën van het ruggenmerg", items: [
+    { no: 1, lat: "Aa. spinales posteriores", nl: "achterste ruggenmergslagaders", px: [460, 22], asked: null, facts: ["Twee slagaders langs de achterwortels; verzorgen de achterste 1/3 (achterstrengen)."] },
+    { no: 2, lat: "A. spinalis anterior", nl: "voorste ruggenmergslagader", px: [460, 64], asked: null, facts: ["Eén slagader in de fissura mediana anterior; verzorgt de voorste 2/3 van het ruggenmerg.", "Afsluiting: verlamming en verlies van pijn/temperatuur, maar tastzin en positiezin blijven (achterstrengen)."] },
+    { no: 3, lat: "A. radicularis anterior", nl: "voorste wortelslagader", px: [460, 104], asked: null, facts: ["Volgt de voorwortel naar het ruggenmerg."] },
+    { no: 4, lat: "Ramus dorsalis a. intercostalis posterioris", nl: "rugtak van de achterste tussenribslagader", px: [460, 150], asked: null, facts: ["Geeft de spinale tak af naar het wervelkanaal."] },
+    { no: 5, lat: "A. intercostalis posterior", nl: "achterste tussenribslagader", px: [460, 226], asked: null, facts: ["Segmentale tak van de aorta thoracica."] },
+    { no: 6, lat: "Aorta thoracica (descendens)", nl: "dalende borstaorta", px: [445, 302], asked: null, facts: ["Geeft de aa. intercostales posteriores af."] },
+    { no: 7, lat: "A. medullaris segmentalis", nl: "segmentale mergslagader", px: [214, 487], asked: null, facts: ["Versterkt de spinale arteriën; de grootste is de a. van Adamkiewicz (meestal links, T9–L2)."] },
+    { no: 8, lat: "A. spinalis anterior", nl: "voorste ruggenmergslagader", px: [214, 521], asked: null, facts: ["Eén slagader in de fissura mediana anterior; verzorgt de voorste 2/3 van het ruggenmerg.", "Afsluiting: verlamming en verlies van pijn/temperatuur, maar tastzin en positiezin blijven (achterstrengen)."] },
+    { no: 9, lat: "Plexus arteriosus piae", nl: "pia-arteriële plexus", px: [214, 574], asked: null, facts: ["Vaatnet op het ruggenmergoppervlak (vasocorona)."] },
+    { no: 10, lat: "A. spinalis posterior dextra", nl: "rechter achterste ruggenmergslagader", px: [470, 410], asked: null, facts: ["Verzorgt de rechter achterstreng."] },
+    ] },
+    { id: 'ruggenmerg-venen', vak: 'hersenen_en_zintuigen', short: 'Venen ruggenmerg', title: 'Veneuze afvoer van wervel en ruggenmerg', view: 'Wervel van boven en doorsnede van het ruggenmerg', W: 641, H: 694,
+      ctx: "de veneuze plexussen van wervelkolom en ruggenmerg", items: [
+    { no: 1, lat: "V. basivertebralis", nl: "wervellichaamader", px: [283, 66], asked: null, facts: ["Loopt door het wervellichaam naar de plexus venosus vertebralis internus anterior."] },
+    { no: 2, lat: "Plexus venosus vertebralis internus anterior", nl: "voorste inwendige wervelveneplexus", px: [575, 71], asked: null, facts: ["Klepvrij veneus netwerk in de epidurale ruimte (plexus van Batson).", "Route voor uitzaaiingen (bv. prostaatkanker) naar de wervels."] },
+    { no: 3, lat: "V. intervertebralis", nl: "tussenwervelader", px: [575, 185], asked: null, facts: ["Door het foramen intervertebrale naar de segmentale venen."] },
+    { no: 4, lat: "Plexus venosus vertebralis internus posterior", nl: "achterste inwendige wervelveneplexus", px: [575, 305], asked: null, facts: ["Epiduraal, achter in het wervelkanaal."] },
+    { no: 5, lat: "Plexus venosus vertebralis externus posterior", nl: "achterste uitwendige wervelveneplexus", px: [493, 336], asked: null, facts: ["Rond de wervelbogen."] },
+    { no: 6, lat: "V. basivertebralis", nl: "wervellichaamader", px: [125, 261], asked: null, facts: ["Mondt uit in de inwendige veneplexus."] },
+    { no: 7, lat: "V. medullaris segmentalis anterior", nl: "voorste segmentale mergader", px: [531, 468], asked: null, facts: ["Draineert het ruggenmerg via de wortels."] },
+    { no: 8, lat: "Plexus venosus piae", nl: "pia-veneuze plexus", px: [531, 588], asked: null, facts: ["Veneus netwerk op het ruggenmerg."] },
+    { no: 9, lat: "V. spinalis posterior", nl: "achterste ruggenmergader", px: [410, 654], asked: null, facts: ["Langs de achterkant van het ruggenmerg."] },
+    { no: 10, lat: "V. spinalis anterior", nl: "voorste ruggenmergader", px: [104, 315], asked: null, facts: ["In de fissura mediana anterior."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
