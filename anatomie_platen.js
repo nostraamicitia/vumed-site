@@ -2112,6 +2112,24 @@
     { no: 10, lat: "N. phrenicus sinister (C3–C5)", nl: "linker middenrifzenuw", px: [534, 147], asked: null, facts: ["Sensibel voor het pericard: pericarditispijn straalt uit naar de schouder."] },
     { no: 11, lat: "N. vagus sinister", nl: "linker zwervende zenuw", px: [484, 96], asked: null, facts: ["Loopt achter de longhilus, de n. phrenicus ervoor."] },
     ] },
+    { id: 'atrium-dextrum', vak: 'circulatie_en_volumeregulatie', short: 'Rechter atrium', title: 'Rechter atrium geopend', view: 'Rechts lateraal', W: 641, H: 705,
+      ctx: 'het geopende rechter atrium met de uitmondingen van de holle aders en de sinus coronarius', items: [
+    { no: 1, lat: "V. cava superior", nl: "bovenste holle ader", px: [89, 106], asked: null, facts: ["Mondt uit bovenin het rechter atrium; ernaast ligt de sinusknoop."] },
+    { no: 2, lat: "A. pulmonalis dextra", nl: "rechter longslagader", px: [73, 186], asked: null, facts: ["Loopt achter de aorta ascendens en v. cava superior."] },
+    { no: 3, lat: "V. pulmonalis dextra superior", nl: "rechter bovenste longader", px: [74, 271], asked: null, facts: ["Naar het linker atrium."] },
+    { no: 4, lat: "V. pulmonalis dextra inferior", nl: "rechter onderste longader", px: [72, 444], asked: null, facts: ["Naar het linker atrium."] },
+    { no: 5, lat: "Septum interatriale", nl: "tussenboezemschot", px: [90, 476], asked: null, facts: ["Scheidt de twee atria."] },
+    { no: 6, lat: "Fossa ovalis", nl: "ovale groeve", px: [90, 513], asked: null, facts: ["Rest van het foramen ovale (foetale shunt); open blijven = PFO."] },
+    { no: 7, lat: "V. cava inferior", nl: "onderste holle ader", px: [91, 587], asked: null, facts: ["Mondt onderin het atrium uit."] },
+    { no: 8, lat: "Valvula venae cavae inferioris (Eustachius)", nl: "klepje van de onderste holle ader", px: [241, 604], asked: null, facts: ["Stuurde foetaal het bloed naar het foramen ovale."] },
+    { no: 9, lat: "Ostium sinus coronarii", nl: "opening van de sinus coronarius", px: [305, 604], asked: null, facts: ["Tussen v. cava inferior en tricuspidalisklep; oriëntatiepunt voor de AV-knoop (driehoek van Koch)."] },
+    { no: 10, lat: "Mm. pectinati", nl: "kamspieren", px: [574, 341], asked: null, facts: ["Spierbalkjes in het ruwe voorste deel van het atrium en het hartoortje."] },
+    { no: 11, lat: "Cuspis septalis valvae atrioventricularis dextrae", nl: "septale slip van de tricuspidalisklep", px: [574, 286], asked: null, facts: ["De tricuspidalisklep heeft drie slippen."] },
+    { no: 12, lat: "Crista terminalis", nl: "grenskam", px: [559, 222], asked: null, facts: ["Scheidt het gladde (sinus venarum) van het ruwe deel; aan de bovenkant ligt de sinusknoop."] },
+    { no: 13, lat: "Auricula dextra", nl: "rechter hartoortje", px: [493, 166], asked: null, facts: ["Uitstulping van het atrium met mm. pectinati."] },
+    { no: 14, lat: "Truncus pulmonalis", nl: "longslagaderstam", px: [419, 128], asked: null, facts: ["Vanuit de rechter kamer."] },
+    { no: 15, lat: "Aorta ascendens", nl: "opstijgende aorta", px: [314, 107], asked: null, facts: ["Vanuit de linker kamer."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
