@@ -1808,6 +1808,28 @@
     { no: 9, lat: "V. spinalis posterior", nl: "achterste ruggenmergader", px: [410, 654], asked: null, facts: ["Langs de achterkant van het ruggenmerg."] },
     { no: 10, lat: "V. spinalis anterior", nl: "voorste ruggenmergader", px: [104, 315], asked: null, facts: ["In de fissura mediana anterior."] },
     ] },
+    { id: 'thorax-skelet', vak: 'bouw_en_bewegen', short: 'Thoraxskelet', title: 'Benige thorax', view: 'Ventraal', W: 641, H: 669,
+      ctx: "borstkas van voren met ribben, ribkraakbeen, sternum, clavicula en scapula", items: [
+    { no: 1, lat: "Scapula (acromion, processus coracoideus, cavitas glenoidalis)", nl: "schouderblad", px: [94, 94], asked: null, facts: ["De cavitas glenoidalis vormt met de humeruskop het schoudergewricht."] },
+    { no: 2, lat: "Clavicula", nl: "sleutelbeen", px: [73, 256], asked: null, facts: ["Enige benige verbinding van arm met romp (sternoclaviculair gewricht).", "Breekt vaak in het middelste derde deel."] },
+    { no: 3, lat: "Costae verae (1–7)", nl: "ware ribben", px: [73, 342], asked: null, facts: ["Hechten met eigen ribkraakbeen direct aan het sternum."] },
+    { no: 4, lat: "Cartilagines costales", nl: "ribkraakbeen", px: [73, 458], asked: null, facts: ["Maken de borstkas verend; verkalken met de leeftijd."] },
+    { no: 5, lat: "Costae spuriae (8–10)", nl: "valse ribben", px: [73, 564], asked: null, facts: ["Hechten via het ribkraakbeen van de rib erboven (arcus costalis)."] },
+    { no: 6, lat: "Costae fluctuantes (11–12)", nl: "zwevende ribben", px: [581, 572], asked: null, facts: ["Eindigen vrij in de buikwandmusculatuur."] },
+    { no: 7, lat: "Sternum (manubrium, corpus, processus xiphoideus)", nl: "borstbeen", px: [581, 231], asked: null, facts: ["Angulus sterni (Ludovici) = aanhechting 2e rib, hoogte T4/T5: oriëntatiepunt om ribben te tellen."] },
+    ] },
+    { id: 'ribgewrichten', vak: 'bouw_en_bewegen', short: 'Ribgewrichten', title: 'Gewrichten en banden tussen ribben en wervels', view: 'Lateraal (links)', W: 641, H: 669,
+      ctx: "de verbindingen tussen ribben en borstwervels met hun banden", items: [
+    { no: 1, lat: "Lig. longitudinale anterius", nl: "voorste lengteband", px: [78, 143], asked: null, facts: ["Over de voorkant van de wervellichamen."] },
+    { no: 2, lat: "Fovea costalis inferior", nl: "onderste ribgewrichtsvlak", px: [78, 205], asked: null, facts: ["Voor de kop van de rib die één nummer hoger is dan de wervel."] },
+    { no: 3, lat: "Lig. capitis costae intraarticulare", nl: "band in het ribkopgewricht", px: [78, 282], asked: null, facts: ["Van de ribkopkam naar de discus; verdeelt het gewricht in twee holten."] },
+    { no: 4, lat: "Fovea costalis superior", nl: "bovenste ribgewrichtsvlak", px: [78, 372], asked: null, facts: ["Voor de kop van de rib met hetzelfde nummer als de wervel."] },
+    { no: 5, lat: "Lig. capitis costae radiatum", nl: "stervormige band van de ribkop", px: [78, 501], asked: null, facts: ["Waaiert van de ribkop uit over twee wervellichamen en de discus."] },
+    { no: 6, lat: "Lig. costotransversarium superius", nl: "bovenste rib-dwarsuitsteekselband", px: [572, 331], asked: null, facts: ["Van de ribhals naar het dwarsuitsteeksel erboven."] },
+    { no: 7, lat: "Lig. intertransversarium", nl: "band tussen de dwarsuitsteeksels", px: [572, 207], asked: null, facts: ["Verbindt opeenvolgende processus transversi."] },
+    { no: 8, lat: "Lig. costotransversarium laterale", nl: "laterale rib-dwarsuitsteekselband", px: [572, 138], asked: null, facts: ["Van de punt van het dwarsuitsteeksel naar het tuberculum costae."] },
+    { no: 9, lat: "Fovea costalis processus transversi", nl: "ribgewrichtsvlak op het dwarsuitsteeksel", px: [572, 33], asked: null, facts: ["Articuleert met het tuberculum van de rib met hetzelfde nummer (articulatio costotransversaria)."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
