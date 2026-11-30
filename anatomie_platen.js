@@ -2001,6 +2001,16 @@
     { no: 12, lat: "V. brachiocephalica sinistra", nl: "linker arm-hoofdader", px: [453, 143], asked: null, facts: ["Langer, loopt schuin voor de aortatakken."] },
     { no: 13, lat: "Ductus thoracicus", nl: "borstbuis", px: [453, 39], asked: null, facts: ["Grootste lymfevat; mondt uit in de linker angulus venosus."] },
     ] },
+    { id: 'mamma', vak: 'metabole_systemen', short: 'Mamma', title: 'Borstklier (mamma)', view: 'Anterolateraal (deels geopend)', W: 641, H: 693,
+      ctx: 'borstklier met klierkwabjes, melkgangen en ophangbanden; nummer 7 wordt niet gevraagd', items: [
+    { no: 1, lat: "M. pectoralis major (onder de fascia pectoralis)", nl: "grote borstspier", px: [187, 80], asked: null, facts: ["De borstklier ligt op de fascia pectoralis; tussen beide de retromammaire ruimte."] },
+    { no: 2, lat: "Lobuli glandulae mammariae", nl: "klierkwabjes van de borstklier", px: [214, 552], asked: null, facts: ["15–20 lobben; hier ontstaan de meeste borstkankers (ductaal/lobulair)."] },
+    { no: 3, lat: "Sinus lactiferus", nl: "melkreservoir", px: [471, 552], asked: null, facts: ["Verwijding van de melkgang vlak onder de tepel."] },
+    { no: 4, lat: "Ductus lactiferi", nl: "melkgangen", px: [569, 516], asked: null, facts: ["Elke lob heeft een eigen melkgang die uitmondt op de tepel."] },
+    { no: 5, lat: "Papilla mammaria", nl: "tepel", px: [583, 374], asked: null, facts: ["Ter hoogte van de 4e intercostale ruimte (bij man); dermatoom T4."] },
+    { no: 6, lat: "Areola mammae", nl: "tepelhof", px: [584, 189], asked: null, facts: ["Gepigmenteerde huid rond de tepel."] },
+    { no: 8, lat: "Ligg. suspensoria mammaria (Cooper)", nl: "ophangbanden van de borst", px: [390, 82], asked: null, facts: ["Bindweefselstrengen van huid naar fascia; intrekking door een tumor geeft 'peau d'orange' of huidintrekking."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
