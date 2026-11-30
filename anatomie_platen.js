@@ -2098,6 +2098,20 @@
     { no: 11, lat: "V. jugularis interna sinistra", nl: "linker inwendige halsader", px: [478, 84], asked: null, facts: ["Mondt uit in de v. brachiocephalica."] },
     { no: 12, lat: "V. brachiocephalica sinistra", nl: "linker arm-hoofdader", px: [447, 57], asked: null, facts: ["Loopt schuin voor de aortatakken langs."] },
     ] },
+    { id: 'pericard-zak', vak: 'circulatie_en_volumeregulatie', short: 'Hartzakje', title: 'Hartzakje met het hart verwijderd', view: 'Ventraal', W: 641, H: 705,
+      ctx: 'achterwand van het pericard na verwijderen van het hart, met de pericardsinussen en de omslagplaatsen rond de grote vaten', items: [
+    { no: 1, lat: "V. cava superior", nl: "bovenste holle ader", px: [74, 216], asked: null, facts: ["Gaat het pericard in boven het rechter atrium."] },
+    { no: 2, lat: "Sinus transversus pericardii", nl: "dwarse pericardsinus", px: [75, 264], asked: null, facts: ["Ruimte achter aorta en truncus pulmonalis, vóór de venen.", "Chirurgisch belangrijk: hier kan een klem om aorta en truncus pulmonalis."] },
+    { no: 3, lat: "Vv. pulmonales dextrae", nl: "rechter longaders", px: [75, 381], asked: null, facts: ["Twee per kant; monden uit in het linker atrium."] },
+    { no: 4, lat: "V. cava inferior", nl: "onderste holle ader", px: [75, 493], asked: null, facts: ["Komt direct door het diafragma het pericard in."] },
+    { no: 5, lat: "Sinus obliquus pericardii", nl: "schuine pericardsinus", px: [559, 425], asked: null, facts: ["Blinde zak achter het linker atrium, tussen de longaders."] },
+    { no: 6, lat: "Vv. pulmonales sinistrae", nl: "linker longaders", px: [559, 369], asked: null, facts: ["Monden uit in het linker atrium."] },
+    { no: 7, lat: "Truncus pulmonalis (bifurcatie)", nl: "longslagaderstam (splitsing)", px: [541, 288], asked: null, facts: ["Splitst onder de aortaboog in linker en rechter a. pulmonalis."] },
+    { no: 8, lat: "N. phrenicus sinister en vasa pericardiacophrenica", nl: "linker middenrifzenuw met vaten", px: [540, 257], asked: null, facts: ["Lopen tussen pericard en pleura mediastinalis."] },
+    { no: 9, lat: "Aorta ascendens", nl: "opstijgende aorta", px: [559, 201], asked: null, facts: ["Ligt binnen het pericard; geeft de kransslagaders af."] },
+    { no: 10, lat: "N. phrenicus sinister (C3–C5)", nl: "linker middenrifzenuw", px: [534, 147], asked: null, facts: ["Sensibel voor het pericard: pericarditispijn straalt uit naar de schouder."] },
+    { no: 11, lat: "N. vagus sinister", nl: "linker zwervende zenuw", px: [484, 96], asked: null, facts: ["Loopt achter de longhilus, de n. phrenicus ervoor."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
