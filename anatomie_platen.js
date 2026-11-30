@@ -2130,6 +2130,21 @@
     { no: 14, lat: "Truncus pulmonalis", nl: "longslagaderstam", px: [419, 128], asked: null, facts: ["Vanuit de rechter kamer."] },
     { no: 15, lat: "Aorta ascendens", nl: "opstijgende aorta", px: [314, 107], asked: null, facts: ["Vanuit de linker kamer."] },
     ] },
+    { id: 'linker-hart', vak: 'circulatie_en_volumeregulatie', short: 'Linker hart', title: 'Linker kamer en atrium geopend', view: 'Lateraal (links)', W: 641, H: 661,
+      ctx: 'geopende linker kamer met mitralisklep, linker atrium en de grote vaten', items: [
+    { no: 1, lat: "Auricula sinistra", nl: "linker hartoortje", px: [182, 186], asked: null, facts: ["Plaats van stolselvorming bij atriumfibrilleren."] },
+    { no: 2, lat: "Valva atrioventricularis sinistra (mitralis)", nl: "mitralisklep", px: [133, 237], asked: null, facts: ["Twee slippen (voorste en achterste); auscultatie bij de hartpunt."] },
+    { no: 3, lat: "M. papillaris superoposterior", nl: "papillairspier", px: [97, 288], asked: null, facts: ["Trekt via de chordae tendineae aan de klepslippen: voorkomt doorslaan (prolaps)."] },
+    { no: 4, lat: "Chordae tendineae", nl: "peesdraden", px: [81, 350], asked: null, facts: ["Verbinden papillairspieren met de klepslippen."] },
+    { no: 5, lat: "Sinus coronarius", nl: "kransader-sinus", px: [370, 578], asked: null, facts: ["In de achterste sulcus coronarius; mondt uit in het rechter atrium."] },
+    { no: 6, lat: "V. cava inferior", nl: "onderste holle ader", px: [505, 577], asked: null, facts: ["Naar het rechter atrium."] },
+    { no: 7, lat: "Atrium sinistrum", nl: "linker boezem", px: [584, 393], asked: null, facts: ["Meest achterste hartholte; grenst aan de oesophagus (TEE-echo)."] },
+    { no: 8, lat: "Vv. pulmonales sinistrae", nl: "linker longaders", px: [583, 354], asked: null, facts: ["Monden uit in het linker atrium."] },
+    { no: 9, lat: "A. pulmonalis dextra", nl: "rechter longslagader", px: [584, 251], asked: null, facts: ["Loopt onder de aortaboog door."] },
+    { no: 10, lat: "A. pulmonalis sinistra", nl: "linker longslagader", px: [583, 214], asked: null, facts: ["Verbonden met de aortaboog via het lig. arteriosum."] },
+    { no: 11, lat: "Lig. arteriosum", nl: "slagaderband", px: [583, 164], asked: null, facts: ["Rest van de ductus arteriosus (Botalli); de linker n. laryngeus recurrens haakt eronder."] },
+    { no: 12, lat: "Arcus aortae", nl: "aortaboog", px: [550, 93], asked: null, facts: ["Ter hoogte van T4."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
