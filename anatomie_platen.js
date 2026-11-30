@@ -1924,6 +1924,22 @@
     { no: 12, lat: "Ganglion inferius n. vagi (nodosum)", nl: "onderste vagusganglion", px: [494, 67], asked: null, facts: ["Sensibel ganglion; cellichamen van de viscerale afferenten."] },
     { no: 13, lat: "Ganglion superius n. vagi", nl: "bovenste vagusganglion", px: [494, 36], asked: null, facts: ["Sensibel ganglion in het foramen jugulare."] },
     ] },
+    { id: 'borstwand-arterien', vak: 'metabole_systemen', short: 'Borstwand arteriën', title: 'Arteriën van de borstwand', view: 'Transversale doorsnede (van boven)', W: 641, H: 626,
+      ctx: 'doorsnede door de borstwand met de intercostale arteriën en spierlagen', items: [
+    { no: 1, lat: "Ramus dorsalis a. intercostalis posterioris", nl: "rugtak van de achterste tussenribslagader", px: [427, 44], asked: null, facts: ["Naar rugspieren, huid en via een spinale tak naar het ruggenmerg."] },
+    { no: 2, lat: "A. intercostalis posterior", nl: "achterste tussenribslagader", px: [467, 79], asked: null, facts: ["Tak van de aorta thoracica (vanaf de 3e ruimte); loopt in de sulcus costae."] },
+    { no: 3, lat: "Ramus cutaneus lateralis a. intercostalis posterioris", nl: "laterale huidtak", px: [479, 315], asked: null, facts: ["Loopt mee met de laterale huidtak van de zenuw."] },
+    { no: 4, lat: "Aa. intercostales anteriores", nl: "voorste tussenribslagaders", px: [496, 557], asked: null, facts: ["Takken van de a. thoracica interna; anastomoseren met de achterste: belangrijke collateraal bij coarctatio aortae (ribusuren)."] },
+    { no: 5, lat: "A. epigastrica superior", nl: "bovenste buikwandslagader", px: [463, 594], asked: null, facts: ["Eindtak van de a. thoracica interna naar de m. rectus abdominis."] },
+    { no: 6, lat: "A. thoracica interna", nl: "inwendige borstslagader", px: [430, 385], asked: null, facts: ["Uit de a. subclavia; naast het sternum (LIMA-bypass)."] },
+    { no: 7, lat: "Aorta thoracica", nl: "borstaorta", px: [307, 340], asked: null, facts: ["Links-voor van de wervelkolom; geeft de aa. intercostales posteriores af."] },
+    { no: 8, lat: "Aa. intercostales posteriores dextrae (doorgesneden)", nl: "rechter achterste tussenribslagaders", px: [264, 319], asked: null, facts: ["Langer dan links: kruisen de wervelkolom achter de oesophagus."] },
+    { no: 9, lat: "Truncus sympathicus", nl: "sympathische grensstreng", px: [370, 258], asked: null, facts: ["Op de ribkoppen naast de wervellichamen."] },
+    { no: 10, lat: "Mm. intercostales intimi", nl: "binnenste tussenribspieren", px: [160, 313], asked: null, facts: ["Diepste laag."] },
+    { no: 11, lat: "Mm. intercostales interni", nl: "binnenste tussenribspieren", px: [171, 343], asked: null, facts: ["Geforceerde uitademing."] },
+    { no: 12, lat: "Mm. intercostales externi", nl: "uitwendige tussenribspieren", px: [180, 372], asked: null, facts: ["Inademing."] },
+    { no: 13, lat: "M. obliquus externus abdominis", nl: "uitwendige schuine buikspier", px: [71, 433], asked: null, facts: ["Buitenste laag van de laterale buikwand."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
