@@ -2026,6 +2026,21 @@
     { no: 11, lat: "Nodi lymphoidei parasternales", nl: "klieren naast het borstbeen", px: [198, 512], asked: null, facts: ["Langs de a. thoracica interna; drainage van het mediale deel van de borst."] },
     { no: 12, lat: "Nodi lymphoidei paramammarii", nl: "klieren naast de borst", px: [210, 573], asked: null, facts: ["Aan de onderkant van de borst."] },
     ] },
+    { id: 'longen-pleura', vak: 'metabole_systemen', short: 'Longen en pleura', title: 'Longen en pleura in situ', view: 'Ventraal (borstwand geopend)', W: 641, H: 693,
+      ctx: 'longen met kwabben en fissuren en de pleura in de geopende borstkas', items: [
+    { no: 1, lat: "Pleura parietalis (pars costalis, weggesneden)", nl: "ribvlies", px: [239, 294], asked: null, facts: ["Bekleedt de binnenkant van de borstwand; sterk pijngevoelig (nn. intercostales)."] },
+    { no: 2, lat: "Lobus superior, medius et inferior pulmonis dextri", nl: "kwabben van de rechter long", px: [79, 516], asked: null, facts: ["De rechter long heeft drie kwabben (fissura horizontalis + obliqua)."] },
+    { no: 3, lat: "Fissura obliqua (rechts)", nl: "schuine longspleet", px: [79, 576], asked: null, facts: ["Scheidt onderkwab van midden- en bovenkwab."] },
+    { no: 4, lat: "Pleura parietalis (pars diaphragmatica)", nl: "middenrifvlies", px: [290, 608], asked: null, facts: ["Bedekt de bovenkant van het diafragma."] },
+    { no: 5, lat: "Lingula pulmonis sinistri", nl: "tongetje van de linker long", px: [352, 608], asked: null, facts: ["Deel van de linker bovenkwab; tegenhanger van de rechter middenkwab."] },
+    { no: 6, lat: "Fissura obliqua (links)", nl: "schuine longspleet", px: [575, 570], asked: null, facts: ["De linker long heeft alleen een fissura obliqua."] },
+    { no: 7, lat: "Lobus superior et inferior pulmonis sinistri", nl: "kwabben van de linker long", px: [576, 519], asked: null, facts: ["Twee kwabben."] },
+    { no: 8, lat: "Incisura cardiaca pulmonis sinistri", nl: "hartinkeping van de linker long", px: [575, 178], asked: null, facts: ["Ruimte voor het hart; hier ligt het pericard direct onder de borstwand (pericardpunctie)."] },
+    { no: 9, lat: "A. en v. thoracica interna", nl: "inwendige borstslagader en -ader", px: [539, 154], asked: null, facts: ["Naast het sternum."] },
+    { no: 10, lat: "N. phrenicus", nl: "middenrifzenuw", px: [489, 134], asked: null, facts: ["C3–C5; loopt vóór de longhilus naar het diafragma."] },
+    { no: 11, lat: "V. jugularis interna", nl: "inwendige halsader", px: [455, 109], asked: null, facts: ["In de vagina carotica."] },
+    { no: 12, lat: "Glandula thyroidea", nl: "schildklier", px: [414, 80], asked: null, facts: ["Voor de trachea."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
