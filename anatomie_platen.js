@@ -1830,6 +1830,38 @@
     { no: 8, lat: "Lig. costotransversarium laterale", nl: "laterale rib-dwarsuitsteekselband", px: [572, 138], asked: null, facts: ["Van de punt van het dwarsuitsteeksel naar het tuberculum costae."] },
     { no: 9, lat: "Fovea costalis processus transversi", nl: "ribgewrichtsvlak op het dwarsuitsteeksel", px: [572, 33], asked: null, facts: ["Articuleert met het tuberculum van de rib met hetzelfde nummer (articulatio costotransversaria)."] },
     ] },
+    { id: 'borstwand-ventraal', vak: 'metabole_systemen', short: 'Borstwand voor', title: 'Voorste borstwand', view: 'Ventraal (pectoralis major verwijderd)', W: 641, H: 695,
+      ctx: "voorste borstwand met intercostale spieren, vaten onder de clavicula en a. thoracica interna", items: [
+    { no: 1, lat: "Mm. intercostales externi", nl: "uitwendige tussenribspieren", px: [572, 401], asked: null, facts: ["Vezels schuin naar voren-onder (handen in de broekzakken); heffen de ribben: inademing.", "Vooraan vervangen door de membrana intercostalis externa."] },
+    { no: 2, lat: "V. axillaris", nl: "okselader", px: [572, 166], asked: null, facts: ["Wordt bij de buitenrand van de 1e rib de v. subclavia."] },
+    { no: 3, lat: "A. en v. subclavia", nl: "ondersleutelbeenslagader en -ader", px: [519, 125], asked: null, facts: ["Lopen over de 1e rib; de v. subclavia vóór de m. scalenus anterior, de arterie erachter."] },
+    { no: 4, lat: "V. jugularis interna", nl: "inwendige halsader", px: [467, 90], asked: null, facts: ["Vormt met de v. subclavia de v. brachiocephalica."] },
+    { no: 5, lat: "M. trapezius", nl: "monnikskapspier", px: [185, 120], asked: null, facts: ["Innervatie: n. accessorius (XI)."] },
+    { no: 6, lat: "M. pectoralis minor", nl: "kleine borstspier", px: [104, 381], asked: null, facts: ["Van rib 3–5 naar de processus coracoideus; verdeelt de a. axillaris in drie delen.", "Innervatie: n. pectoralis medialis."] },
+    { no: 7, lat: "Manubrium sterni", nl: "handvat van het borstbeen", px: [114, 447], asked: null, facts: ["Met de incisura jugularis; angulus sterni = aanhechting 2e rib."] },
+    { no: 8, lat: "A. en v. thoracica interna", nl: "inwendige borstslagader en -ader", px: [125, 500], asked: null, facts: ["Loopt 1–2 cm naast het sternum achter de ribkraakbeenderen.", "Gebruikt als bypassgraft (LIMA)."] },
+    { no: 9, lat: "Aa. en vv. epigastricae superiores", nl: "bovenste buikwandslagaders en -aders", px: [136, 562], asked: null, facts: ["Eindtak van de a. thoracica interna; anastomoseren in de m. rectus abdominis met de a. epigastrica inferior."] },
+    ] },
+    { id: 'borstwand-binnen-1', vak: 'metabole_systemen', short: 'Borstwand binnen 1', title: 'Voorste borstwand van binnen (1)', view: 'Dorsaal (van binnen gezien)', W: 641, H: 695,
+      ctx: "binnenzijde van de voorste borstwand met spieren, intercostale vaten en zenuwen; nummer 8 wordt niet gevraagd", items: [
+    { no: 1, lat: "Mm. intercostales interni", nl: "binnenste tussenribspieren", px: [586, 341], asked: null, facts: ["Vezels loodrecht op de externi; trekken de ribben omlaag: geforceerde uitademing."] },
+    { no: 2, lat: "M. transversus thoracis", nl: "dwarse borstspier", px: [586, 462], asked: null, facts: ["Binnenkant van de voorste borstwand; trekt de ribben omlaag.", "Innervatie: nn. intercostales."] },
+    { no: 3, lat: "Diaphragma", nl: "middenrif", px: [586, 548], asked: null, facts: ["Belangrijkste inademingsspier; innervatie n. phrenicus (C3–C5)."] },
+    { no: 4, lat: "Collaterale takken van n., a. en v. intercostalis", nl: "bijtakken van de tussenribzenuw en -vaten", px: [76, 420], asked: null, facts: ["Lopen langs de bovenrand van de rib eronder."] },
+    { no: 5, lat: "Aa. en vv. intercostales anteriores en n. intercostalis", nl: "voorste tussenribvaten en tussenribzenuw", px: [76, 290], asked: null, facts: ["Lopen in de sulcus costae aan de onderrand van de rib (VAN: vene, arterie, nervus van boven naar beneden).", "Daarom prik je een thoraxdrain boven langs de rib."] },
+    { no: 6, lat: "A. en v. thoracica interna", nl: "inwendige borstslagader en -ader", px: [104, 166], asked: null, facts: ["Loopt 1–2 cm naast het sternum achter de ribkraakbeenderen.", "Gebruikt als bypassgraft (LIMA)."] },
+    { no: 7, lat: "A. en v. subclavia", nl: "ondersleutelbeenslagader en -ader", px: [148, 62], asked: null, facts: ["De a. thoracica interna ontspringt aan de onderkant van de a. subclavia."] },
+    ] },
+    { id: 'borstwand-binnen-2', vak: 'metabole_systemen', short: 'Borstwand binnen 2', title: 'Voorste borstwand van binnen (2)', view: 'Dorsaal (van binnen gezien)', W: 641, H: 695,
+      ctx: "binnenzijde van de voorste borstwand met de diepste spierlaag en de grote vaten", items: [
+    { no: 1, lat: "Mm. intercostales intimi", nl: "binnenste tussenribspieren (diepste laag)", px: [579, 272], asked: null, facts: ["Diepste laag; tussen deze en de interni lopen de intercostale vaten en zenuw."] },
+    { no: 2, lat: "M. transversus thoracis", nl: "dwarse borstspier", px: [580, 378], asked: null, facts: ["Binnenkant van de voorste borstwand; trekt de ribben omlaag.", "Innervatie: nn. intercostales."] },
+    { no: 3, lat: "Processus xiphoideus", nl: "zwaardvormig aanhangsel", px: [584, 505], asked: null, facts: ["Onderste deel van het sternum; oriëntatiepunt (T9)."] },
+    { no: 4, lat: "M. transversus abdominis", nl: "dwarse buikspier", px: [74, 593], asked: null, facts: ["Diepste buikwandspier; gaat over in het diafragma-gebied."] },
+    { no: 5, lat: "A. en v. thoracica interna", nl: "inwendige borstslagader en -ader", px: [99, 182], asked: null, facts: ["Loopt 1–2 cm naast het sternum achter de ribkraakbeenderen.", "Gebruikt als bypassgraft (LIMA)."] },
+    { no: 6, lat: "A. carotis communis", nl: "gemeenschappelijke halsslagader", px: [499, 48], asked: null, facts: ["Links direct uit de aortaboog, rechts uit de truncus brachiocephalicus."] },
+    { no: 7, lat: "V. brachiocephalica", nl: "arm-hoofdader", px: [545, 155], asked: null, facts: ["V. jugularis interna + v. subclavia; beide vormen samen de v. cava superior."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
