@@ -1934,7 +1934,7 @@
     { no: 6, lat: "A. thoracica interna", nl: "inwendige borstslagader", px: [430, 385], asked: null, facts: ["Uit de a. subclavia; naast het sternum (LIMA-bypass)."] },
     { no: 7, lat: "Aorta thoracica", nl: "borstaorta", px: [307, 340], asked: null, facts: ["Links-voor van de wervelkolom; geeft de aa. intercostales posteriores af."] },
     { no: 8, lat: "Aa. intercostales posteriores dextrae (doorgesneden)", nl: "rechter achterste tussenribslagaders", px: [264, 319], asked: null, facts: ["Langer dan links: kruisen de wervelkolom achter de oesophagus."] },
-    { no: 9, lat: "Truncus sympathicus", nl: "sympathische grensstreng", px: [370, 258], asked: null, facts: ["Op de ribkoppen naast de wervellichamen."] },
+    { no: 9, lat: "Truncus sympathicus", nl: "sympathische grensstreng", px: [233, 288], asked: null, facts: ["Op de ribkoppen naast de wervellichamen."] },
     { no: 10, lat: "Mm. intercostales intimi", nl: "binnenste tussenribspieren", px: [160, 313], asked: null, facts: ["Diepste laag."] },
     { no: 11, lat: "Mm. intercostales interni", nl: "binnenste tussenribspieren", px: [171, 343], asked: null, facts: ["Geforceerde uitademing."] },
     { no: 12, lat: "Mm. intercostales externi", nl: "uitwendige tussenribspieren", px: [180, 372], asked: null, facts: ["Inademing."] },
