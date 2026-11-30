@@ -2028,7 +2028,7 @@
     ] },
     { id: 'longen-pleura', vak: 'metabole_systemen', short: 'Longen en pleura', title: 'Longen en pleura in situ', view: 'Ventraal (borstwand geopend)', W: 641, H: 693,
       ctx: 'longen met kwabben en fissuren en de pleura in de geopende borstkas', items: [
-    { no: 1, lat: "Pleura parietalis (pars costalis, weggesneden)", nl: "ribvlies", px: [239, 294], asked: null, facts: ["Bekleedt de binnenkant van de borstwand; sterk pijngevoelig (nn. intercostales)."] },
+    { no: 1, lat: "Pleura parietalis (pars costalis, weggesneden)", nl: "ribvlies", px: [80, 174], asked: null, facts: ["Bekleedt de binnenkant van de borstwand; sterk pijngevoelig (nn. intercostales)."] },
     { no: 2, lat: "Lobus superior, medius et inferior pulmonis dextri", nl: "kwabben van de rechter long", px: [79, 516], asked: null, facts: ["De rechter long heeft drie kwabben (fissura horizontalis + obliqua)."] },
     { no: 3, lat: "Fissura obliqua (rechts)", nl: "schuine longspleet", px: [79, 576], asked: null, facts: ["Scheidt onderkwab van midden- en bovenkwab."] },
     { no: 4, lat: "Pleura parietalis (pars diaphragmatica)", nl: "middenrifvlies", px: [290, 608], asked: null, facts: ["Bedekt de bovenkant van het diafragma."] },
