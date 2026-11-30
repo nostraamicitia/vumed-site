@@ -1797,7 +1797,7 @@
     ] },
     { id: 'ruggenmerg-venen', vak: 'hersenen_en_zintuigen', short: 'Venen ruggenmerg', title: 'Veneuze afvoer van wervel en ruggenmerg', view: 'Wervel van boven en doorsnede van het ruggenmerg', W: 641, H: 694,
       ctx: "de veneuze plexussen van wervelkolom en ruggenmerg", items: [
-    { no: 1, lat: "V. basivertebralis", nl: "wervellichaamader", px: [283, 66], asked: null, facts: ["Loopt door het wervellichaam naar de plexus venosus vertebralis internus anterior."] },
+    { no: 1, lat: "V. basivertebralis", nl: "wervellichaamader", px: [284, 103], asked: null, facts: ["Loopt door het wervellichaam naar de plexus venosus vertebralis internus anterior."] },
     { no: 2, lat: "Plexus venosus vertebralis internus anterior", nl: "voorste inwendige wervelveneplexus", px: [575, 71], asked: null, facts: ["Klepvrij veneus netwerk in de epidurale ruimte (plexus van Batson).", "Route voor uitzaaiingen (bv. prostaatkanker) naar de wervels."] },
     { no: 3, lat: "V. intervertebralis", nl: "tussenwervelader", px: [575, 185], asked: null, facts: ["Door het foramen intervertebrale naar de segmentale venen."] },
     { no: 4, lat: "Plexus venosus vertebralis internus posterior", nl: "achterste inwendige wervelveneplexus", px: [575, 305], asked: null, facts: ["Epiduraal, achter in het wervelkanaal."] },
