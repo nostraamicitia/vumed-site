@@ -2778,6 +2778,33 @@
     { no: 6, lat: "Rete testis (in het mediastinum testis)", nl: "rete testis", px: [500, 174], asked: null, facts: ["Netwerk dat de tubuli verzamelt."] },
     { no: 7, lat: "Ductuli efferentes", nl: "afvoerende buisjes", px: [441, 143], asked: null, facts: ["Verbinden het rete testis met de kop van de epididymis."] },
     ] },
+    { id: 'humerus-scapula-dorsaal', vak: 'bouw_en_bewegen', short: 'Humerus en scapula achter', title: 'Humerus en scapula van achteren', view: 'Dorsaal', W: 626, H: 727,
+      ctx: 'botstructuren van schouderblad en opperarm van achteren', items: [
+    { no: 1, lat: "Clavicula (doorgesneden)", nl: "sleutelbeen", px: [453, 37], asked: null, facts: ["Meest gebroken bot bij een val op de uitgestrekte arm; middelste derde."] },
+    { no: 2, lat: "Incisura scapulae", nl: "schouderbladinkeping", px: [192, 41], asked: null, facts: ["Overbrugd door het lig. transversum scapulae superius; n. suprascapularis eronder, vasa erboven."] },
+    { no: 3, lat: "Angulus superior scapulae", nl: "bovenste hoek van de scapula", px: [107, 61], asked: null, facts: ["Aanhechting van de m. levator scapulae."] },
+    { no: 4, lat: "Fossa supraspinata", nl: "fossa supraspinata", px: [109, 115], asked: null, facts: ["Oorsprong van de m. supraspinatus (abductie 0–15°)."] },
+    { no: 5, lat: "Spina scapulae", nl: "schouderbladkam", px: [107, 160], asked: null, facts: ["Loopt door in het acromion; aanhechting trapezius en oorsprong deltoideus."] },
+    { no: 6, lat: "Fossa infraspinata", nl: "fossa infraspinata", px: [110, 205], asked: null, facts: ["Oorsprong van de m. infraspinatus (exorotatie)."] },
+    { no: 7, lat: "Collum scapulae", nl: "schouderbladhals", px: [341, 241], asked: null, facts: ["Draagt de cavitas glenoidalis."] },
+    { no: 8, lat: "Epicondylus medialis", nl: "mediale epicondyl", px: [344, 645], asked: null, facts: ["N. ulnaris loopt erachter ('telefoonbotje')."] },
+    { no: 9, lat: "Capitulum humeri", nl: "capitulum", px: [558, 668], asked: null, facts: ["Articuleert met het caput radii."] },
+    { no: 10, lat: "Fossa olecrani", nl: "olecranongroeve", px: [554, 578], asked: null, facts: ["Vangt het olecranon op bij strekken van de elleboog."] },
+    { no: 11, lat: "Tuberositas deltoidea", nl: "deltaruwheid", px: [534, 361], asked: null, facts: ["Aanhechting van de m. deltoideus; n. radialis loopt erachter in de sulcus."] },
+    { no: 12, lat: "Caput humeri", nl: "kop van de humerus", px: [537, 145], asked: null, facts: ["Articuleert met de kleine cavitas glenoidalis: beweeglijk maar instabiel."] },
+    { no: 13, lat: "Acromion", nl: "acromion", px: [533, 78], asked: null, facts: ["Hoogste punt van de schouder; AC-gewricht met de clavicula."] },
+    ] },
+    { id: 'schouder-banden', vak: 'bouw_en_bewegen', short: 'Schouderbanden', title: 'Banden van het schoudergewricht', view: 'Ventraal', W: 638, H: 685,
+      ctx: 'banden rond het schoudergewricht en het AC-gewricht van voren', items: [
+    { no: 1, lat: "Articulatio acromioclavicularis met lig. acromioclaviculare", nl: "AC-gewricht", px: [166, 84], asked: null, facts: ["Ontwricht bij een val op de schouder (Tossy/Rockwood)."] },
+    { no: 2, lat: "Lig. coracoacromiale", nl: "coraco-acromiaal ligament", px: [87, 210], asked: null, facts: ["Vormt met acromion en processus coracoideus het schouderdak; plek van impingement."] },
+    { no: 3, lat: "Pees van de m. supraspinatus (doorgesneden)", nl: "supraspinatuspees", px: [87, 269], asked: null, facts: ["Meest gescheurde pees van de rotator cuff."] },
+    { no: 4, lat: "Pees van de m. subscapularis (doorgesneden)", nl: "subscapularispees", px: [87, 460], asked: null, facts: ["Enige endorotator van de rotator cuff; aan het tuberculum minus."] },
+    { no: 5, lat: "Pees van het caput longum m. bicipitis brachii", nl: "lange bicepspees", px: [87, 515], asked: null, facts: ["Loopt door de sulcus intertubercularis en het gewricht naar het tuberculum supraglenoidale."] },
+    { no: 6, lat: "Ligg. glenohumeralia (kapsel)", nl: "glenohumerale ligamenten", px: [350, 514], asked: null, facts: ["Versterking van de voorste kapsel; zwakke plek onder: luxatie meestal naar voren-onder."] },
+    { no: 7, lat: "Lig. transversum scapulae superius en incisura scapulae", nl: "bovenste dwarse schouderbladband", px: [568, 248], asked: null, facts: ["N. suprascapularis eronder, a. suprascapularis erboven."] },
+    { no: 8, lat: "Lig. coracoclaviculare (lig. trapezoideum en conoideum)", nl: "coracoclaviculair ligament", px: [570, 163], asked: null, facts: ["Houdt de clavicula omlaag; gescheurd bij een AC-luxatie graad III."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
