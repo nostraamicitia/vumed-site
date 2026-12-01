@@ -2371,6 +2371,25 @@
     { no: 11, lat: "Vesica biliaris", nl: "galblaas", px: [556, 489], asked: null, facts: ["Rechter bovenbuik/epigastrisch (T6–T9); straalt uit naar de rechter scapulapunt."] },
     { no: 12, lat: "Hepar", nl: "lever", px: [556, 526], asked: null, facts: ["Rechter bovenbuik; prikkeling van het kapsel geeft doffe pijn."] },
     ] },
+    { id: 'lieskanaal', vak: 'metabole_systemen', short: 'Lieskanaal', title: 'Lieskanaal en de lagen van de buikwand (schematisch)', view: 'Ventraal-schuin (van binnen naar buiten opengelegd)', W: 625, H: 654,
+      ctx: 'schema van het lieskanaal: de buikwandlagen, de liesbanden, de zaadstreng en de structuren in de onderbuik', items: [
+    { no: 1, lat: "Vasa testicularia en r. genitalis n. genitofemoralis", nl: "testiculaire vaten en genitale tak van de n. genitofemoralis", px: [176, 92], asked: null, facts: ["Gaan via de diepe liesring de zaadstreng in; de genitale tak verzorgt de m. cremaster."] },
+    { no: 2, lat: "Vasa epigastrica inferiora", nl: "onderste epigastrische vaten", px: [176, 132], asked: null, facts: ["Mediaal ervan: directe liesbreuk (driehoek van Hesselbach); lateraal: indirecte liesbreuk via de diepe liesring."] },
+    { no: 3, lat: "Lig. umbilicale mediale", nl: "mediaal navelligament", px: [141, 178], asked: null, facts: ["Bindweefselrest van de a. umbilicalis."] },
+    { no: 4, lat: "M. rectus abdominis", nl: "rechte buikspier", px: [141, 211], asked: null, facts: ["Mediale grens van de driehoek van Hesselbach."] },
+    { no: 5, lat: "Lig. umbilicale medianum (urachus)", nl: "middelste navelligament", px: [86, 244], asked: null, facts: ["Rest van de urachus tussen blaastop en navel; persisteren geeft een urachusfistel of -cyste."] },
+    { no: 6, lat: "Anulus inguinalis superficialis", nl: "oppervlakkige liesring", px: [67, 314], asked: null, facts: ["Spleet in de aponeurose van de m. obliquus externus, boven het tuberculum pubicum."] },
+    { no: 7, lat: "Fibrae intercrurales", nl: "intercrurale vezels", px: [179, 553], asked: null, facts: ["Overbruggen de twee crura van de oppervlakkige liesring en voorkomen dat die verder openscheurt."] },
+    { no: 8, lat: "Lig. inguinale (Poupart)", nl: "liesband", px: [312, 588], asked: null, facts: ["Bodem van het lieskanaal; boven de band zit een liesbreuk, eronder een femorale breuk."] },
+    { no: 9, lat: "M. cremaster", nl: "balheffer", px: [355, 588], asked: null, facts: ["Middelste zaadstrenglaag, afkomstig van de m. obliquus internus."] },
+    { no: 10, lat: "Funiculus spermaticus", nl: "zaadstreng", px: [561, 322], asked: null, facts: ["Bevat ductus deferens, a. testicularis, plexus pampiniformis, lymfevaten en zenuwen."] },
+    { no: 11, lat: "Fascia spermatica interna", nl: "binnenste zaadstrengfascie", px: [562, 287], asked: null, facts: ["Ontstaat uit de fascia transversalis bij de diepe liesring."] },
+    { no: 12, lat: "M. obliquus externus abdominis", nl: "uitwendige schuine buikspier", px: [548, 62], asked: null, facts: ["Aponeurose vormt de voorwand van het lieskanaal en de fascia spermatica externa."] },
+    { no: 13, lat: "M. obliquus internus abdominis", nl: "inwendige schuine buikspier", px: [513, 63], asked: null, facts: ["Vormt het dak van het lieskanaal (samen met de transversus) en geeft de cremaster af."] },
+    { no: 14, lat: "M. transversus abdominis", nl: "dwarse buikspier", px: [460, 62], asked: null, facts: ["Onderste vezels vormen samen met de internus de falx inguinalis."] },
+    { no: 15, lat: "Fascia transversalis", nl: "fascia transversalis", px: [412, 62], asked: null, facts: ["Achterwand van het lieskanaal; zwakke plek bij een directe liesbreuk."] },
+    { no: 16, lat: "Peritoneum parietale", nl: "pariëtaal buikvlies", px: [363, 59], asked: null, facts: ["Een open processus vaginalis is de basis van een congenitale indirecte liesbreuk."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
