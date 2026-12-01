@@ -388,6 +388,48 @@ html.dark .m-mode-ic, html.dark .m-seg, html.dark .m-bar { background: #3A3A3C; 
 html.dark .m-seg button.on { background: #2C2C2E; color: #fff; }
 html.dark .m-mode-d { color: #C7C7CC; }
 html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
+
+/* ── aanwijzen met de muis: structuur licht op ── */
+.layer.hov { opacity: .72; transition: opacity .12s; }
+.layer.pin { opacity: 1; }
+.imgbox.hit { cursor: pointer; }
+
+/* ── Bekijken (atlas) ── */
+body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
+body.mode-verken .exam-main { max-width: 1120px; }
+.ex-nav { display: flex; align-items: center; gap: 10px; margin: 6px 0 16px; }
+.ex-nav select { flex: 1; min-width: 0; font: inherit; font-weight: 800; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #D1D1D6; background: #fff; color: #1C1C1E; cursor: pointer; }
+.ex-arrow { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1.5px solid #D1D1D6; background: #fff; color: #1C1C1E; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.ex-arrow:hover:not(:disabled) { border-color: #1CB0F6; background: #EBF7FF; }
+.ex-arrow:disabled { opacity: .35; cursor: default; }
+.ex-count { font-size: 12.5px; font-weight: 800; color: #8E8E93; white-space: nowrap; }
+.ex-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 820px) { .ex-grid { grid-template-columns: 1fr; } .ex-side { position: static !important; max-height: none !important; } }
+.ex-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 10px 4px 0; font-size: 13px; font-weight: 700; color: #6E6E73; }
+.ex-tools label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.ex-tools input { width: 16px; height: 16px; accent-color: #1CB0F6; }
+.ex-side { position: sticky; top: 64px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 84px); }
+.ex-card { border-radius: 14px; padding: 14px 16px; background: #F7F7FA; font-size: 14px; line-height: 1.5; color: #1C1C1E; }
+.ex-card h3 { font-size: 16.5px; font-weight: 900; line-height: 1.3; display: flex; gap: 9px; align-items: flex-start; }
+.ex-card .ex-nl { color: #6E6E73; font-weight: 700; margin-top: 2px; }
+.ex-card ul { margin: 8px 0 0 18px; } .ex-card li { margin-top: 3px; }
+.ex-card .ex-ctx { color: #6E6E73; font-weight: 600; }
+.ex-card .asked { margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #B07800; }
+.ex-list { list-style: none; overflow: auto; border: 1px solid rgba(60,60,67,.1); border-radius: 14px; padding: 6px; background: #fff; min-height: 0; }
+.ex-list li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 9px; border-radius: 10px; cursor: pointer; font-size: 14px; line-height: 1.35; font-weight: 700; }
+.ex-list li em { display: block; font-style: normal; color: #8E8E93; font-weight: 600; font-size: 12.5px; }
+.ex-list li.hov { background: #EBF7FF; }
+.ex-list li.on { background: #1CB0F6; color: #fff; } .ex-list li.on em { color: rgba(255,255,255,.85); }
+.ex-no { min-width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11.5px; flex-shrink: 0; }
+.ex-tip { position: fixed; pointer-events: none; z-index: 300; background: rgba(28,28,30,.93); color: #fff; padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 800;
+  max-width: 280px; line-height: 1.3; transform: translate(16px, 14px); opacity: 0; transition: opacity .12s; }
+.ex-tip.show { opacity: 1; } .ex-tip em { display: block; font-style: normal; font-weight: 600; opacity: .8; font-size: 12px; }
+.imgbox.ex-nonums .num { opacity: 0; pointer-events: none; }
+.num.ex-on { background: #1CB0F6; border-color: #1CB0F6; color: #fff; }
+.m-modes.four { grid-template-columns: repeat(2, 1fr); }
+html.dark .ex-nav select, html.dark .ex-arrow, html.dark .ex-list { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; }
+html.dark .ex-card { background: #2C2C2E; color: #EBEBF0; }
+html.dark .ex-list li.hov { background: rgba(28,176,246,.15); }
 </style>
 </head>
 <body>
@@ -628,13 +670,71 @@ function paintPlate() {
       else l.classList.add('ask');
     }
     if (q.type === 'pick' && st.done && !st.ok && no === st.sel) l.classList.add('on', 'bad');
+    if (q.type === 'pick' && !st.done && no === st.sel) l.classList.add('pin');   // gekozen structuur blijft zichtbaar
   });
+}
+
+/* ── Raakkaart per plaat: welke structuur ligt onder elke pixel (uit de kleurlagen) ── */
+const HIT = {}, HITC = {};
+function hitMap(plate) {
+  if (HIT[plate.id]) return HIT[plate.id];
+  const load = it => new Promise(res => { const im = new Image(); im.onload = () => res({ no: it.no, im }); im.onerror = () => res(null); im.src = `anatomie/platen/${plate.id}/s${it.no}.webp`; });
+  return HIT[plate.id] = Promise.all(plate.items.map(load)).then(list => {
+    const w = plate.W, h = plate.H, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d', { willReadFrequently: true }), masks = [];
+    list.filter(Boolean).forEach(({ no, im }) => {
+      ctx.clearRect(0, 0, w, h); ctx.drawImage(im, 0, 0, w, h);
+      const d = ctx.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h); let area = 0;
+      for (let i = 0, j = 3; i < m.length; i++, j += 4) if (d[j] > 60) { m[i] = 1; area++; }
+      if (area) masks.push({ no, m, area });
+    });
+    // grote structuren eerst, kleine erover: bij overlap wint de kleinste (bv. een zenuw óp een spier)
+    masks.sort((a, b) => b.area - a.area);
+    const map = new Uint8Array(w * h);
+    masks.forEach(({ no, m }) => { for (let i = 0; i < m.length; i++) if (m[i]) map[i] = no; });
+    return HITC[plate.id] = { w, h, map };
+  });
+}
+// structuur onder de muis; dunne structuren krijgen een paar pixels speling
+function hitAt(plate, box, ev) {
+  const nb = ev.target.closest && ev.target.closest('.num'); if (nb) return +nb.dataset.no;
+  const hm = HITC[plate.id]; if (!hm) return 0;
+  const r = box.getBoundingClientRect();
+  const x = Math.floor((ev.clientX - r.left) / r.width * hm.w), y = Math.floor((ev.clientY - r.top) / r.height * hm.h);
+  for (let rad = 0; rad <= 6; rad++) {
+    for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== rad) continue;
+      const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= hm.w || yy >= hm.h) continue;
+      const v = hm.map[yy * hm.w + xx]; if (v) return v;
+    }
+  }
+  return 0;
+}
+// hover + klik op de plaat koppelen; onHover(no, ev) met no = 0 bij verlaten
+function attachPlatePointer(onHover, onClick) {
+  const box = document.getElementById('imgbox'); if (!box) return;
+  const plate = PLATE; hitMap(plate);
+  let last = -1;
+  box.onmousemove = ev => { const no = hitAt(plate, box, ev); box.classList.toggle('hit', !!no); if (no !== last) { last = no; onHover(no, ev); } else onHover(no, ev, true); };
+  box.onmouseleave = () => { last = -1; box.classList.remove('hit'); onHover(0); };
+  box.onclick = ev => { const no = hitAt(plate, box, ev); if (no) onClick(no); };
+}
+function detachPlatePointer() {
+  const box = document.getElementById('imgbox'); if (!box) return;
+  box.onmousemove = box.onmouseleave = box.onclick = null; box.classList.remove('hit');
+  document.querySelectorAll('.layer.hov').forEach(l => l.classList.remove('hov'));
+}
+function hoverLayers(nos) {
+  document.querySelectorAll('.layer').forEach(l => l.classList.toggle('hov', nos.includes(+l.dataset.layer)));
 }
 
 function wire() {
   const q = Q[cur];
   document.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => choose(+b.dataset.opt));
-  document.querySelectorAll('.num').forEach(b => b.onclick = q.type === 'pick' ? () => choose(+b.dataset.no) : null);
+  document.querySelectorAll('.num').forEach(b => b.onclick = q.type === 'pick' ? ev => { ev.stopPropagation(); choose(+b.dataset.no); } : null);
+  // Wijs aan: over de plaat bewegen laat de structuur oplichten, klikken op het orgaan = antwoord kiezen
+  if (q.type === 'pick' && !(state[cur] || {}).done) attachPlatePointer(no => hoverLayers(no ? [no] : []), no => choose(no));
+  else detachPlatePointer();
   const c = document.getElementById('check'); if (c) c.onclick = check;
   const ai = document.getElementById('q-ai'); if (ai) ai.onclick = ev => { ev.stopPropagation(); openChat(true); };
   const s = document.getElementById('skip'); if (s) s.onclick = () => go(cur + 1);
@@ -928,7 +1028,87 @@ const MODES = [
     icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>' },
   { id: 'snel', name: 'Snelronde', desc: '60 seconden: zoveel mogelijk nummers goed benoemen.',
     icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' },
+  { id: 'verken', name: 'Bekijken', desc: 'Geen vragen: beweeg over de plaat en zie meteen wat elke structuur is.',
+    icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>' },
 ];
+
+/* ── Bekijken: rustig door de platen bladeren, zonder vragen ── */
+const EX = { list: [], i: 0, pin: 0, nums: true };
+function startExplore(list, startId) {
+  clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
+  MODE = 'verken'; EX.list = list; EX.i = Math.max(0, list.findIndex(p => p.id === startId)); EX.pin = 0;
+  document.body.classList.remove('on-menu', 'mode-snel'); document.body.classList.add('mode-verken');
+  document.getElementById('results-overlay').classList.remove('show');
+  renderExplore(); window.scrollTo(0, 0);
+}
+const twinsOf = no => { const it = byNo(no); return it ? ITEMS.filter(o => same(o, it)).map(o => o.no) : []; };
+function exCardHTML() {
+  if (!EX.pin) return `<h3>${PLATE.title}</h3><div class="ex-nl">${PLATE.view}</div>${PLATE.ctx ? `<p class="ex-ctx" style="margin-top:6px">${PLATE.ctx[0].toUpperCase() + PLATE.ctx.slice(1)}.</p>` : ''}
+    <p class="ex-ctx" style="margin-top:6px">Beweeg over een structuur om te zien wat het is; klik voor uitleg.</p>`;
+  const it = byNo(EX.pin);
+  return `<h3><span class="ex-no">${it.no}</span><span>${it.lat}</span></h3><div class="ex-nl">${it.nl[0].toUpperCase() + it.nl.slice(1)}</div>
+    <ul>${it.facts.map(f => `<li>${f}</li>`).join('')}</ul>
+    ${it.asked ? `<div class="asked">★ in ${it.asked} ${it.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}`;
+}
+function renderExplore() {
+  const p = EX.list[EX.i]; setPlate(p.id);
+  const host = document.getElementById('qhost'); delete host.dataset.plate;
+  const arrow = d => `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="${d}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  host.innerHTML = `<div class="ex-wrap">
+    <div class="ex-nav">
+      <button class="ex-arrow" id="ex-prev" ${EX.i ? '' : 'disabled'} title="Vorige plaat (←)">${arrow('M11.5 14L6.5 9L11.5 4')}</button>
+      <select id="ex-sel">${EX.list.map((x, k) => `<option value="${k}" ${k === EX.i ? 'selected' : ''}>${x.title}</option>`).join('')}</select>
+      <span class="ex-count">${EX.i + 1} / ${EX.list.length}</span>
+      <button class="ex-arrow" id="ex-next" ${EX.i < EX.list.length - 1 ? '' : 'disabled'} title="Volgende plaat (→)">${arrow('M6.5 4L11.5 9L6.5 14')}</button>
+    </div>
+    <div class="ex-grid">
+      <div>${plateHTML()}
+        <div class="ex-tools"><label><input type="checkbox" id="ex-nums" ${EX.nums ? 'checked' : ''}> Nummers tonen</label><span>${ITEMS.length} structuren</span></div></div>
+      <div class="ex-side"><div class="ex-card" id="ex-card"></div>
+        <ol class="ex-list" id="ex-list">${ITEMS.map(it => `<li data-no="${it.no}"><span class="ex-no">${it.no}</span><span>${it.lat}<em>${it.nl}</em></span></li>`).join('')}</ol></div>
+    </div></div>`;
+  let tip = document.getElementById('ex-tip');
+  if (!tip) { tip = document.createElement('div'); tip.id = 'ex-tip'; tip.className = 'ex-tip'; document.body.appendChild(tip); }
+  document.getElementById('imgbox').classList.toggle('ex-nonums', !EX.nums);
+  const hover = nos => {
+    hoverLayers(nos);
+    document.querySelectorAll('#ex-list li').forEach(li => li.classList.toggle('hov', nos.includes(+li.dataset.no)));
+  };
+  attachPlatePointer((no, ev) => {
+    hover(no ? twinsOf(no) : []);
+    if (!no) { tip.classList.remove('show'); return; }
+    const it = byNo(no);
+    tip.innerHTML = `${EX.nums ? it.no + '. ' : ''}${it.lat}<em>${it.nl}</em>`;
+    tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; tip.classList.add('show');
+  }, no => exPin(no));
+  document.querySelectorAll('.num').forEach(b => b.onclick = ev => { ev.stopPropagation(); exPin(+b.dataset.no); });
+  document.querySelectorAll('#ex-list li').forEach(li => {
+    li.onmouseenter = () => hover(twinsOf(+li.dataset.no));
+    li.onmouseleave = () => hover([]);
+    li.onclick = () => exPin(+li.dataset.no, true);
+  });
+  document.getElementById('ex-prev').onclick = () => exGo(EX.i - 1);
+  document.getElementById('ex-next').onclick = () => exGo(EX.i + 1);
+  document.getElementById('ex-sel').onchange = e => exGo(+e.target.value);
+  document.getElementById('ex-nums').onchange = e => { EX.nums = e.target.checked; document.getElementById('imgbox').classList.toggle('ex-nonums', !EX.nums); };
+  exPaint();
+}
+function exPaint() {
+  const pins = EX.pin ? twinsOf(EX.pin) : [];
+  document.querySelectorAll('.layer').forEach(l => l.classList.toggle('pin', pins.includes(+l.dataset.layer)));
+  document.querySelectorAll('.num').forEach(b => { b.className = 'num' + (pins.includes(+b.dataset.no) ? ' ex-on' : ''); });
+  document.querySelectorAll('#ex-list li').forEach(li => li.classList.toggle('on', pins.includes(+li.dataset.no)));
+  document.getElementById('ex-card').innerHTML = exCardHTML();
+}
+function exPin(no, fromList) {
+  EX.pin = EX.pin && twinsOf(EX.pin).includes(no) ? 0 : no;
+  exPaint();
+  if (EX.pin && !fromList) { const li = document.querySelector(`#ex-list li[data-no="${no}"]`); if (li) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+function exGo(i) {
+  if (i < 0 || i >= EX.list.length) return;
+  EX.i = i; EX.pin = 0; document.getElementById('ex-tip').classList.remove('show'); renderExplore();
+}
 const TYPES = [{ id: 'mix', name: 'Door elkaar' }, { id: 'mc', name: 'Benoem' }, { id: 'pick', name: 'Wijs aan' }];
 let menu = Object.assign({ mode: 'oefen', type: 'mix', sel: PLATES.map(p => p.id) }, loadJ(MENU_KEY, {}));
 menu.sel = menu.sel.filter(id => PLATES.some(p => p.id === id));
@@ -937,7 +1117,8 @@ if (!menu.sel.length) menu.sel = PLATES.map(p => p.id);
 function showMenu() {
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
   document.getElementById('results-overlay').classList.remove('show');
-  document.body.classList.add('on-menu'); document.body.classList.remove('mode-snel');
+  document.body.classList.add('on-menu'); document.body.classList.remove('mode-snel', 'mode-verken');
+  const tipEl = document.getElementById('ex-tip'); if (tipEl) tipEl.classList.remove('show');
   const col = VAK_COLORS[VAK] || ['#58CC02', '#3A9200'];
   document.documentElement.style.setProperty('--vak', col[0]); document.documentElement.style.setProperty('--vakd', col[1]);
   const best = loadJ(BEST_KEY, {});
@@ -950,7 +1131,8 @@ function showMenu() {
   document.getElementById('m-modes').innerHTML = MODES.map(m => `<button class="m-mode ${menu.mode === m.id ? 'on' : ''}" data-id="${m.id}">
       <span class="m-mode-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
       <span class="m-mode-t">${m.name}${m.id === 'snel' && rec ? `<small>record ${rec}</small>` : ''}</span><span class="m-mode-d">${m.desc}</span></button>`).join('');
-  document.getElementById('m-type-wrap').style.display = menu.mode === 'snel' ? 'none' : '';
+  document.getElementById('m-modes').classList.toggle('four', MODES.length === 4);
+  document.getElementById('m-type-wrap').style.display = menu.mode === 'snel' || menu.mode === 'verken' ? 'none' : '';
   document.getElementById('m-type').innerHTML = TYPES.map(t => `<button class="${menu.type === t.id ? 'on' : ''}" data-id="${t.id}">${t.name}</button>`).join('');
   const allOn = menu.sel.length === PLATES.length;
   document.getElementById('m-all').textContent = allOn ? 'Niets selecteren' : 'Alles selecteren';
@@ -966,7 +1148,8 @@ function showMenu() {
   const n = PLATES.filter(p => menu.sel.includes(p.id)).reduce((a, p) => a + p.items.length, 0);
   const btn = document.getElementById('m-start');
   btn.disabled = !n;
-  btn.textContent = !n ? 'Kies minstens één plaat' : menu.mode === 'snel' ? 'Start snelronde' : menu.mode === 'toets' ? `Start toets (${Math.min(20, n)} vragen)` : `Start (${n} vragen)`;
+  const nSel = PLATES.filter(p => menu.sel.includes(p.id)).length;
+  btn.textContent = !n ? 'Kies minstens één plaat' : menu.mode === 'verken' ? `Bekijk ${nSel} ${nSel === 1 ? 'plaat' : 'platen'}` : menu.mode === 'snel' ? 'Start snelronde' : menu.mode === 'toets' ? `Start toets (${Math.min(20, n)} vragen)` : `Start (${n} vragen)`;
   document.getElementById('m-note').textContent = menu.mode === 'snel' ? 'Klik op een antwoord en hij telt meteen. Je ziet alleen of het goed was.' : '';
   // events
   document.querySelectorAll('.m-mode').forEach(b => b.onclick = () => { menu.mode = b.dataset.id; saveJ(MENU_KEY, menu); showMenu(); });
@@ -976,6 +1159,7 @@ function showMenu() {
   });
   document.getElementById('m-all').onclick = () => { menu.sel = allOn ? [] : PLATES.map(p => p.id); saveJ(MENU_KEY, menu); showMenu(); };
   btn.onclick = () => {
+    if (menu.mode === 'verken') return startExplore(PLATES.filter(p => menu.sel.includes(p.id)));
     const entries = [];
     PLATES.filter(p => menu.sel.includes(p.id)).forEach(p => p.items.forEach(it => entries.push({ plate: p, it })));
     startRun(entries, menu.mode, menu.type);
@@ -994,6 +1178,13 @@ document.getElementById('hdr-back').addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (document.body.classList.contains('on-menu')) return;
+  if (document.body.classList.contains('mode-verken')) {
+    if (e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowLeft') exGo(EX.i - 1);
+    if (e.key === 'ArrowRight') exGo(EX.i + 1);
+    if (e.key === 'Escape' && EX.pin) { EX.pin = 0; exPaint(); }
+    return;
+  }
   if (document.getElementById('results-overlay').classList.contains('show')) return;
   const q = Q[cur], st = state[cur] || {};
   if (e.key === 'Enter') { e.preventDefault(); if (st.done) { clearTimeout(advanceTimer); go(cur + 1); } else check(); }
