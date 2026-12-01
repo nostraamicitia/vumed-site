@@ -2837,6 +2837,21 @@
     { no: 13, lat: "Caput radii", nl: "kop van de radius", px: [554, 499], asked: null, facts: ["Palpabel onder de laterale epicondyl bij pro- en supinatie."] },
     { no: 14, lat: "Collum radii", nl: "hals van de radius", px: [559, 541], asked: null, facts: ["Fractuurplek bij kinderen na een val op de gestrekte arm."] },
     ] },
+    { id: 'elleboog-flexie', vak: 'bouw_en_bewegen', short: 'Elleboog in flexie', title: 'Elleboog in 90° flexie', view: 'Lateraal (boven) en mediaal (onder)', W: 638, H: 685,
+      ctx: 'ellebooggewricht in 90° flexie van de buiten- en binnenkant; nummer 4 staat op beide figuren', items: [
+    { no: 1, lat: "Epicondylus lateralis humeri", nl: "laterale epicondyl", px: [192, 100], asked: null, facts: ["Oorsprong van de extensoren van de pols; tenniselleboog."] },
+    { no: 2, lat: "Capitulum humeri", nl: "capitulum", px: [221, 122], asked: null, facts: ["Articuleert met het caput radii (humeroradiaal gewricht)."] },
+    { no: 3, lat: "Collum radii", nl: "hals van de radius", px: [289, 138], asked: null, facts: ["Breekt bij kinderen na een val op de gestrekte arm."] },
+    { no: 4, lat: "Radius", nl: "spaakbeen", px: [419, 158], asked: null, facts: ["Draait om de ulna bij pro- en supinatie."] },
+    { no: 5, lat: "Ulna (incisura radialis, processus coronoideus, incisura trochlearis, olecranon)", nl: "ellepijp", px: [153, 337], asked: null, facts: ["Vormt het scharnier van de elleboog met de trochlea."] },
+    { no: 6, lat: "Humerus", nl: "opperarmbeen", px: [439, 376], asked: null, facts: ["Distaal verbreed met de twee epicondylen."] },
+    { no: 7, lat: "Caput radii", nl: "kop van de radius", px: [362, 440], asked: null, facts: ["Draait in het lig. anulare radii."] },
+    { no: 8, lat: "Tuberositas radii", nl: "radiusknobbel", px: [292, 459], asked: null, facts: ["Aanhechting van de bicepspees."] },
+    { no: 9, lat: "Processus coronoideus ulnae", nl: "processus coronoideus", px: [505, 635], asked: null, facts: ["Aanhechting van de m. brachialis; breekt mee bij een 'terrible triad'."] },
+    { no: 10, lat: "Incisura trochlearis", nl: "trochleaire inkeping", px: [562, 600], asked: null, facts: ["Omsluit de trochlea humeri."] },
+    { no: 11, lat: "Sulcus nervi ulnaris", nl: "groeve voor de n. ulnaris", px: [568, 530], asked: null, facts: ["N. ulnaris ligt hier direct onder de huid."] },
+    { no: 12, lat: "Epicondylus medialis humeri", nl: "mediale epicondyl", px: [568, 456], asked: null, facts: ["Oorsprong van de flexoren; golferselleboog."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
