@@ -394,6 +394,7 @@ html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
 .layer.pin { opacity: 1; filter: drop-shadow(0 0 2px #1CB0F6) drop-shadow(0 0 4px rgba(28,176,246,.7)); }
 .imgbox.ex-all .layer:not(.hov):not(.pin) { opacity: .3; }
 .imgbox.hit { cursor: pointer; }
+.imgbox.hit.no-click { cursor: default; }
 
 /* ── Bekijken (atlas) ── */
 body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
@@ -719,7 +720,7 @@ function hitAt(plate, box, ev) {
 // hover + klik op de plaat koppelen; onHover(no, ev) met no = 0 bij verlaten
 function attachPlatePointer(onHover, onClick) {
   const box = document.getElementById('imgbox'); if (!box) return;
-  const plate = PLATE; hitMap(plate);
+  const plate = PLATE; hitMap(plate); box.classList.remove('no-click');
   let last = -1;
   box.onmousemove = ev => { const no = hitAt(plate, box, ev); box.classList.toggle('hit', !!no); if (no !== last) { last = no; onHover(no, ev); } else onHover(no, ev, true); };
   box.onmouseleave = () => { last = -1; box.classList.remove('hit'); onHover(0); };
@@ -727,7 +728,7 @@ function attachPlatePointer(onHover, onClick) {
 }
 function detachPlatePointer() {
   const box = document.getElementById('imgbox'); if (!box) return;
-  box.onmousemove = box.onmouseleave = box.onclick = null; box.classList.remove('hit');
+  box.onmousemove = box.onmouseleave = box.onclick = null; box.classList.remove('hit', 'no-click');
   document.querySelectorAll('.layer.hov').forEach(l => l.classList.remove('hov'));
 }
 function hoverLayers(nos) {
@@ -740,6 +741,8 @@ function wire() {
   document.querySelectorAll('.num').forEach(b => b.onclick = q.type === 'pick' ? ev => { ev.stopPropagation(); choose(+b.dataset.no); } : null);
   // Wijs aan: over de plaat bewegen laat de structuur oplichten, klikken op het orgaan = antwoord kiezen
   if (q.type === 'pick' && !(state[cur] || {}).done) attachPlatePointer(no => hoverLayers(no ? [no] : []), no => choose(no));
+  // Benoem: structuren lichten ook op onder de muis, maar klikken doet niets (antwoord kies je rechts)
+  else if (q.type === 'mc') { attachPlatePointer(no => hoverLayers(no ? [no] : []), () => {}); document.getElementById('imgbox').classList.add('no-click'); }
   else detachPlatePointer();
   const c = document.getElementById('check'); if (c) c.onclick = check;
   const ai = document.getElementById('q-ai'); if (ai) ai.onclick = ev => { ev.stopPropagation(); openChat(true); };
