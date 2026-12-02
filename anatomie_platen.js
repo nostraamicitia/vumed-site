@@ -525,7 +525,7 @@
     { no: 11, lat: "Pterion", nl: "pterion", px: [449, 79], asked: null, facts: ["H-vormige kruising van os frontale, os parietale, os temporale en ala major van het os sphenoidale.", "Dunste plek van de schedelzijwand; erachter loopt de a. meningea media: fractuur hier geeft een epiduraal hematoom."] },
     ] },
     { id: 'schedel-mediaal', vak: 'hersenen_en_zintuigen', short: 'Schedel mediaal', title: 'Schedel: mediane doorsnede', view: 'Mediaal, rechterhelft van binnen', W: 615, H: 609,
-      ctx: 'schedel in mediane doorsnede, binnenzijde van de rechterhelft; nummer 14 wordt niet gevraagd', items: [
+      ctx: 'schedel in mediane doorsnede, binnenzijde van de rechterhelft', items: [
     { no: 1, lat: "Os sphenoidale", nl: "wiggenbeen", px: [112, 126], asked: null, facts: ["Met sella turcica (hypofyse) en sinus sphenoidalis.", "Ala major en ala minor vormen delen van de voorste en middelste schedelgroeve."] },
     { no: 2, lat: "Os frontale (sinus frontalis)", nl: "voorhoofdsbeen met voorhoofdsholte", px: [53, 263], asked: null, facts: ["De sinus frontalis draineert via het infundibulum naar de meatus nasi medius."] },
     { no: 3, lat: "Os ethmoidale (lamina perpendicularis)", nl: "zeefbeen (loodrechte plaat)", px: [53, 372], asked: null, facts: ["Vormt het bovenste deel van het benige neustussenschot.", "Sluit onder aan op de vomer."] },
@@ -539,6 +539,7 @@
     { no: 11, lat: "Os temporale", nl: "slaapbeen", px: [543, 161], asked: null, facts: ["Pars squamosa aan de zijwand, pars petrosa in de schedelbasis (met middenoor en binnenoor)."] },
     { no: 12, lat: "Sulci arteriae meningeae mediae", nl: "groeven van de a. meningea media", px: [471, 96], asked: null, facts: ["Groeven aan de binnenzijde van de schedelwand.", "De a. meningea media komt binnen via het foramen spinosum; letsel geeft een epiduraal hematoom."] },
     { no: 13, lat: "Sutura coronalis", nl: "kransnaad", px: [385, 71], asked: null, facts: ["Tussen os frontale en ossa parietalia."] },
+    { no: 14, lat: "Os parietale", nl: "wandbeen", px: [221, 69], asked: null, facts: ["Vormt het grootste deel van het schedeldak; via de sutura sagittalis verbonden met het andere wandbeen."] },
     ] },
     { id: 'neusholte-lateraal', vak: 'hersenen_en_zintuigen', short: 'Neusholte zijwand', title: 'Laterale wand van de neusholte', view: 'Mediaal aanzicht van de laterale neuswand', W: 612, H: 609,
       ctx: 'benige laterale wand van de neusholte (neustussenschot verwijderd)', items: [
@@ -879,7 +880,7 @@
     { no: 12, lat: "A. lingualis", nl: "tongslagader", px: [537, 205], asked: null, facts: ["Tak van de a. carotis externa; loopt mediaal van de m. hyoglossus."] },
     ] },
     { id: 'farynx-dorsaal-choanae', vak: 'metabole_systemen', short: 'Farynx achter 1', title: 'Farynx van achteren geopend: choanae en gehemeltespieren', view: 'Dorsaal', W: 636, H: 566,
-      ctx: 'farynx van achteren geopend, met choanae, zacht gehemelte en spieren; nummers 10 en 11 worden niet gevraagd', items: [
+      ctx: 'farynx van achteren geopend, met choanae, zacht gehemelte en spieren', items: [
     { no: 1, lat: "M. levator veli palatini", nl: "heffer van het zachte gehemelte", px: [526, 193], asked: null, facts: ["Heft het zachte gehemelte en sluit de nasopharynx af bij slikken.", "Innervatie: n. vagus (X) via de plexus pharyngeus."] },
     { no: 2, lat: "Choanae", nl: "achterste neusopeningen", px: [528, 237], asked: null, facts: ["Verbinden de neusholte met de nasopharynx; gescheiden door de vomer."] },
     { no: 3, lat: "M. constrictor pharyngis superior (doorgesneden)", nl: "bovenste keelsnoerder", px: [529, 293], asked: null, facts: ["Ontspringt o.a. aan hamulus en raphe pterygomandibularis; vernauwt de farynx bij slikken.", "Innervatie: n. vagus (X) via de plexus pharyngeus."] },
@@ -889,6 +890,8 @@
     { no: 7, lat: "M. pterygoideus medialis (doorgesneden)", nl: "binnenste vleugelspier", px: [132, 305], asked: null, facts: ["Kauwspier, sluit de kaak.", "Innervatie: n. mandibularis (V3)."] },
     { no: 8, lat: "M. tensor veli palatini", nl: "spanner van het zachte gehemelte", px: [110, 223], asked: null, facts: ["Pees om de hamulus pterygoideus; spant het gehemelte en opent de buis van Eustachius.", "Innervatie: n. mandibularis (V3)."] },
     { no: 9, lat: "M. levator veli palatini (doorgesneden)", nl: "heffer van het zachte gehemelte", px: [108, 185], asked: null, facts: ["Heft het zachte gehemelte en sluit de nasopharynx af bij slikken.", "Innervatie: n. vagus (X) via de plexus pharyngeus."] },
+    { no: 10, lat: "Pars basilaris ossis occipitalis", nl: "clivus", px: [238, 40], asked: null, facts: ["Aanhechting van de farynxwand (raphe pharyngis)."] },
+    { no: 11, lat: "Pars cartilaginea tubae auditivae", nl: "kraakbenige deel van de buis van Eustachius", px: [427, 40], asked: null, facts: ["Opent bij slikken; verbindt middenoor en nasopharynx."] },
     ] },
     { id: 'farynx-dorsaal-gehemelte', vak: 'metabole_systemen', short: 'Farynx achter 2', title: 'Farynx van achteren: zacht gehemelte en buis van Eustachius', view: 'Dorsaal', W: 636, H: 584,
       ctx: 'farynx van achteren geopend, met buis van Eustachius en spieren van het zachte gehemelte', items: [
@@ -902,7 +905,7 @@
     { no: 8, lat: "M. pterygoideus medialis (doorgesneden)", nl: "binnenste vleugelspier", px: [124, 281], asked: null, facts: ["Kauwspier, sluit de kaak.", "Innervatie: n. mandibularis (V3)."] },
     ] },
     { id: 'gehemelte-mondholte', vak: 'metabole_systemen', short: 'Gehemelte mondholte', title: 'Gehemelte en mondholte van voren', view: 'Anterior (mond wijd open)', W: 616, H: 556,
-      ctx: 'mondholte van voren met hard en zacht gehemelte, gehemeltebogen en vaten; nummers 3 en 12 worden niet gevraagd', items: [
+      ctx: 'mondholte van voren met hard en zacht gehemelte, gehemeltebogen en vaten', items: [
     { no: 1, lat: "M. uvulae", nl: "huigspier", px: [80, 419], asked: null, facts: ["Verkort en heft de huig.", "Innervatie: n. vagus (X) via de plexus pharyngeus. Uitval: huig wijkt af naar de gezonde kant."] },
     { no: 2, lat: "M. palatopharyngeus", nl: "gehemelte-keelspier", px: [81, 492], asked: null, facts: ["Vormt de arcus palatopharyngeus; heft farynx en larynx bij slikken.", "Innervatie: n. vagus (X) via de plexus pharyngeus."] },
     { no: 4, lat: "M. constrictor pharyngis superior", nl: "bovenste keelsnoerder", px: [530, 447], asked: null, facts: ["Ontspringt o.a. aan hamulus en raphe pterygomandibularis; vernauwt de farynx bij slikken.", "Innervatie: n. vagus (X) via de plexus pharyngeus."] },
@@ -913,6 +916,8 @@
     { no: 9, lat: "Processus palatinus maxillae", nl: "gehemelte-uitsteeksel van de bovenkaak", px: [530, 152], asked: null, facts: ["Voorste 2/3 deel van het harde gehemelte."] },
     { no: 10, lat: "Papilla incisiva", nl: "snijtandpapil", px: [529, 106], asked: null, facts: ["Slijmvliesverhevenheid boven de fossa incisiva (n. nasopalatinus)."] },
     { no: 11, lat: "Glandulae palatinae", nl: "gehemelteklieren", px: [82, 230], asked: null, facts: ["Slijmklieren onder het slijmvlies van het gehemelte."] },
+    { no: 3, lat: "M. palatoglossus", nl: "palatoglossus", px: [531, 501], asked: null, facts: ["Vormt de voorste gehemelteboog; enige tongspier met de n. vagus."] },
+    { no: 12, lat: "Raphe pterygomandibularis", nl: "pterygomandibulaire naad", px: [81, 353], asked: null, facts: ["Grens tussen m. buccinator en m. constrictor pharyngis superior; oriëntatie bij mandibulaire anesthesie."] },
     ] },
     { id: 'farynx-lateraal', vak: 'metabole_systemen', short: 'Farynx zij', title: 'Farynx van achter-opzij', view: 'Posterolateraal (rechts geopend)', W: 637, H: 598,
       ctx: 'farynx van achter-opzij met keelsnoerders, styloïdspieren en het binnenste van de farynx', items: [
@@ -979,7 +984,7 @@
     { no: 6, lat: "Platysma (doorgesneden)", nl: "halshuidspier", px: [142, 243], asked: null, facts: ["Huidspier van de hals; n. facialis (VII, ramus colli)."] },
     ] },
     { id: 'hals-infrahyoidaal', vak: 'hersenen_en_zintuigen', short: 'Hals infrahyoïdaal', title: 'Halsspieren: infrahyoïdale spieren en vaten', view: 'Anterior (m. sternocleidomastoideus verwijderd)', W: 646, H: 564,
-      ctx: 'hals van voren met infrahyoïdale spieren, schildklier, larynx en grote vaten; nummer 5 wordt niet gevraagd', items: [
+      ctx: 'hals van voren met infrahyoïdale spieren, schildklier, larynx en grote vaten', items: [
     { no: 1, lat: "M. sternohyoideus", nl: "borstbeen-tongbeenspier", px: [120, 287], asked: null, facts: ["Infrahyoïdale spier: ansa cervicalis (C1–C3); trekt larynx/tongbeen omlaag."] },
     { no: 2, lat: "M. omohyoideus (venter superior)", nl: "schouderblad-tongbeenspier, bovenste buik", px: [121, 335], asked: null, facts: ["Infrahyoïdale spier: ansa cervicalis (C1–C3); trekt larynx/tongbeen omlaag.", "Tussenpees vastgehouden door een fasciebrug aan de clavicula."] },
     { no: 3, lat: "M. omohyoideus (venter inferior)", nl: "schouderblad-tongbeenspier, onderste buik", px: [111, 493], asked: null, facts: ["Infrahyoïdale spier: ansa cervicalis (C1–C3); trekt larynx/tongbeen omlaag.", "Ontspringt aan de bovenrand van de scapula."] },
@@ -993,6 +998,7 @@
     { no: 12, lat: "Os hyoideum", nl: "tongbeen", px: [229, 62], asked: null, facts: ["Ligt op C3."] },
     { no: 13, lat: "V. facialis", nl: "aangezichtsader", px: [141, 121], asked: null, facts: ["Mondt uit in de v. jugularis interna.", "Verbindt via de v. angularis met de sinus cavernosus: gevarendriehoek van het gezicht."] },
     { no: 14, lat: "M. thyrohyoideus", nl: "schildkraakbeen-tongbeenspier", px: [118, 219], asked: null, facts: ["Innervatie: C1 via de n. hypoglossus."] },
+    { no: 5, lat: "M. sternohyoideus (doorgesneden)", nl: "sternohyoideus", px: [461, 539], asked: null, facts: ["Infrahyoïdale spier; ansa cervicalis."] },
     ] },
     { id: 'hals-infrahyoidaal-diep', vak: 'hersenen_en_zintuigen', short: 'Hals diep', title: 'Halsspieren: diepe infrahyoïdale laag', view: 'Anterior (m. sternohyoideus doorgesneden)', W: 646, H: 564,
       ctx: 'hals van voren met de diepe infrahyoïdale spieren, larynx en schildklier', items: [
@@ -1022,7 +1028,7 @@
     { no: 7, lat: "Mm. scaleni (anterior, medius, posterior)", nl: "trapspieren", px: [119, 414], asked: null, facts: ["Van de dwarsuitsteeksels van de halswervels naar rib 1–2; hulpademhalingsspieren.", "Plexus brachialis en a. subclavia lopen tussen m. scalenus anterior en medius (scalenusspleet)."] },
     ] },
     { id: 'suprahyoidaal-lateraal', vak: 'hersenen_en_zintuigen', short: 'Suprahyoïdaal zij', title: 'Supra- en infrahyoïdale spieren van opzij', view: 'Lateraal', W: 646, H: 540,
-      ctx: 'hals en onderkaak van opzij met de spieren rond het tongbeen; nummer 6 wordt niet gevraagd', items: [
+      ctx: 'hals en onderkaak van opzij met de spieren rond het tongbeen', items: [
     { no: 1, lat: "M. stylohyoideus", nl: "griffel-tongbeenspier", px: [471, 348], asked: null, facts: ["Innervatie: n. facialis (VII)."] },
     { no: 2, lat: "M. thyrohyoideus", nl: "schildkraakbeen-tongbeenspier", px: [453, 409], asked: null, facts: ["Innervatie: C1 via de n. hypoglossus."] },
     { no: 3, lat: "M. omohyoideus", nl: "schouderblad-tongbeenspier", px: [211, 509], asked: null, facts: ["Infrahyoïdale spier: ansa cervicalis (C1–C3).", "Twee buiken met een tussenpees, vastgehouden aan de clavicula."] },
@@ -1036,6 +1042,7 @@
     { no: 12, lat: "Processus coronoideus", nl: "kroonuitsteeksel", px: [220, 50], asked: null, facts: ["Aanhechting van de m. temporalis."] },
     { no: 13, lat: "Processus mastoideus", nl: "tepeluitsteeksel", px: [570, 264], asked: null, facts: ["Bevat luchthoudende cellulae mastoideae (verbonden met het middenoor).", "Aanhechting van de m. sternocleidomastoideus; de venter posterior van de digastricus ontspringt mediaal ervan."] },
     { no: 14, lat: "M. digastricus (venter posterior)", nl: "tweebuikige spier, achterste buik", px: [521, 301], asked: null, facts: ["Innervatie: n. facialis (VII)."] },
+    { no: 6, lat: "Raphe mylohyoidea", nl: "mylohyoïde naad", px: [136, 419], asked: null, facts: ["Mediane naad waar beide mm. mylohyoidei samenkomen."] },
     ] },
     { id: 'suprahyoidaal-lateraal-2', vak: 'hersenen_en_zintuigen', short: 'Suprahyoïdaal zij 2', title: 'Spieren rond het tongbeen en de schedel van opzij', view: 'Lateraal', W: 646, H: 576,
       ctx: 'onderkaak en schedel van opzij met supra- en infrahyoïdale spieren en benige oriëntatiepunten', items: [
@@ -1109,7 +1116,7 @@
     { no: 1, lat: "Mm. scaleni (anterior, medius, posterior)", nl: "trapspieren", px: [111, 294], asked: null, facts: ["Van de dwarsuitsteeksels van de halswervels naar rib 1–2; heffen de ribben (hulpademhaling).", "Plexus brachialis en a. subclavia lopen door de scalenusspleet tussen m. scalenus anterior en medius."] },
     ] },
     { id: 'hoofd-huidzenuwen', vak: 'hersenen_en_zintuigen', short: 'Huidzenuwen hoofd', title: 'Sensibele zenuwen van hoofd en hals', view: 'Lateraal', W: 622, H: 628,
-      ctx: 'sensibele (huid)zenuwen van gezicht, schedel en hals; nummer 6 wordt niet gevraagd', items: [
+      ctx: 'sensibele (huid)zenuwen van gezicht, schedel en hals', items: [
     { no: 1, lat: "N. supraorbitalis", nl: "bovenoogkaszenuw", px: [73, 175], asked: null, facts: ["Tak van V1 (n. ophthalmicus); via de incisura supraorbitalis naar voorhoofd en schedeldak."] },
     { no: 2, lat: "N. infraorbitalis", nl: "onderoogkaszenuw", px: [73, 311], asked: null, facts: ["Eindtak van V2 (n. maxillaris); via het foramen infraorbitale.", "Gevoel van wang, onderooglid, neusvleugel en bovenlip."] },
     { no: 3, lat: "N. mentalis", nl: "kinzenuw", px: [73, 416], asked: null, facts: ["Eindtak van de n. alveolaris inferior (V3); via het foramen mentale naar kin en onderlip."] },
@@ -1119,6 +1126,7 @@
     { no: 8, lat: "N. auricularis magnus (C2–C3)", nl: "grote oorzenuw", px: [564, 429], asked: null, facts: ["Plexus cervicalis; gevoel rond oorlel en kaakhoek."] },
     { no: 9, lat: "N. occipitalis minor (C2)", nl: "kleine achterhoofdszenuw", px: [564, 396], asked: null, facts: ["Plexus cervicalis; gevoel achter het oor."] },
     { no: 10, lat: "N. occipitalis major (C2)", nl: "grote achterhoofdszenuw", px: [563, 306], asked: null, facts: ["Ramus posterior van C2; gevoel van het achterhoofd.", "Betrokken bij occipitale neuralgie."] },
+    { no: 6, lat: "Nn. supraclaviculares (C3–C4)", nl: "supraclaviculaire zenuwen", px: [564, 496], asked: null, facts: ["Huid van schouder en boven de clavicula; uit de plexus cervicalis."] },
     ] },
     { id: 'parotis-facialis', vak: 'hersenen_en_zintuigen', short: 'Parotis en facialis', title: 'Glandula parotidea en takken van de n. facialis', view: 'Lateraal', W: 641, H: 530,
       ctx: 'oorspeekselklier met de uitwaaierende takken van de n. facialis', items: [
@@ -1133,7 +1141,7 @@
     { no: 9, lat: "Rami temporales", nl: "slaaptakken", px: [564, 85], asked: null, facts: ["Innerveren m. frontalis en bovenste deel van de m. orbicularis oculi.", "Tak van de n. facialis (VII); motorisch voor de mimische spieren."] },
     ] },
     { id: 'orbita-zenuwen-lateraal', vak: 'hersenen_en_zintuigen', short: 'Oogkaszenuwen zij', title: 'Zenuwen van de orbita van opzij', view: 'Lateraal', W: 641, H: 603,
-      ctx: 'zenuwen van de orbita en de trigeminustakken van opzij; nummers 2, 3 en 4 worden niet gevraagd', items: [
+      ctx: 'zenuwen van de orbita en de trigeminustakken van opzij', items: [
     { no: 1, lat: "Ganglion ciliare", nl: "ciliair ganglion", px: [288, 77], asked: null, facts: ["Parasympathisch ganglion achter in de orbita.", "Schakelt vezels van de n. oculomotorius (III) naar m. sphincter pupillae en m. ciliaris (pupilvernauwing, accommodatie)."] },
     { no: 5, lat: "Ganglion pterygopalatinum", nl: "vleugel-gehemelteganglion", px: [374, 459], asked: null, facts: ["Parasympathisch ganglion in de fossa pterygopalatina.", "Ontvangt de n. petrosus major (VII); innerveert traanklier en klieren van neus en gehemelte."] },
     { no: 6, lat: "N. maxillaris (V2)", nl: "bovenkaaktak van de n. trigeminus", px: [424, 459], asked: null, facts: ["Sensibel; verlaat de schedel via het foramen rotundum."] },
@@ -1143,6 +1151,9 @@
     { no: 10, lat: "N. oculomotorius (III)", nl: "oogbewegingszenuw", px: [498, 124], asked: null, facts: ["Innerveert m. rectus superior, inferior, medialis, m. obliquus inferior en m. levator palpebrae; parasympathisch naar de pupil.", "Uitval: oog naar buiten-onder, ptosis, wijde pupil."] },
     { no: 11, lat: "N. ophthalmicus (V1)", nl: "oogtak van de n. trigeminus", px: [404, 124], asked: null, facts: ["Sensibel; via de fissura orbitalis superior; takken n. frontalis, n. lacrimalis, n. nasociliaris."] },
     { no: 12, lat: "N. frontalis", nl: "voorhoofdszenuw", px: [348, 98], asked: null, facts: ["Grootste tak van V1; splitst in n. supraorbitalis en n. supratrochlearis."] },
+    { no: 2, lat: "Nn. ciliares breves", nl: "korte ciliaire zenuwen", px: [181, 101], asked: null, facts: ["Uit het ganglion ciliare; parasympathisch naar pupil en accommodatie."] },
+    { no: 3, lat: "N. infraorbitalis", nl: "n. infraorbitalis", px: [199, 459], asked: null, facts: ["Eindtak van V2; gevoelsverlies wang bij orbitabodemfractuur."] },
+    { no: 4, lat: "R. inferior n. oculomotorii", nl: "onderste tak van de n. oculomotorius", px: [259, 459], asked: null, facts: ["Rectus inferior, rectus medialis, obliquus inferior en parasympathische wortel ganglion ciliare."] },
     ] },
     { id: 'orbita-zenuwen-boven', vak: 'hersenen_en_zintuigen', short: 'Oogkaszenuwen boven', title: 'Zenuwen van de orbita van boven', view: 'Superior (dak van de orbita verwijderd)', W: 631, H: 635,
       ctx: 'orbita van boven geopend met hersenzenuwen en de takken van V1', items: [
@@ -1160,7 +1171,7 @@
     { no: 12, lat: "N. supratrochlearis", nl: "zenuw boven de katrol", px: [85, 131], asked: null, facts: ["Eindtak van de n. frontalis; gevoel mediaal voorhoofd en neuswortel."] },
     ] },
     { id: 'neus-zenuwen', vak: 'hersenen_en_zintuigen', short: 'Neuszenuwen', title: 'Zenuwen van de neusholte', view: 'Laterale neuswand (boven) en neustussenschot (onder)', W: 642, H: 670,
-      ctx: 'zenuwen van de laterale neuswand en het neustussenschot; nummer 10 wordt niet gevraagd', items: [
+      ctx: 'zenuwen van de laterale neuswand en het neustussenschot', items: [
     { no: 1, lat: "Bulbus olfactorius", nl: "reukkolf", px: [275, 46], asked: null, facts: ["Ontvangt de fila olfactoria door de lamina cribrosa."] },
     { no: 2, lat: "Ramus nasalis lateralis n. ethmoidalis anterioris", nl: "laterale neustak van de voorste zeefbeenzenuw", px: [69, 76], asked: null, facts: ["Tak van V1 (via n. nasociliaris); gevoel voorste deel van de neusholte."] },
     { no: 3, lat: "Nn. palatini major et minor", nl: "gehemeltezenuwen", px: [357, 344], asked: null, facts: ["Takken van V2 via het ganglion pterygopalatinum; gevoel hard en zacht gehemelte."] },
@@ -1171,6 +1182,7 @@
     { no: 8, lat: "N. petrosus major", nl: "grote rotsbeenzenuw", px: [484, 136], asked: null, facts: ["Parasympathische tak van de n. facialis (VII) voor traanklier en neusklieren."] },
     { no: 9, lat: "Ganglion pterygopalatinum", nl: "vleugel-gehemelteganglion", px: [464, 87], asked: null, facts: ["Parasympathisch ganglion in de fossa pterygopalatina.", "Ontvangt de n. petrosus major (VII); innerveert traanklier en klieren van neus en gehemelte."] },
     { no: 11, lat: "Tractus olfactorius", nl: "reukbaan", px: [365, 45], asked: null, facts: ["Verbindt de bulbus olfactorius met de reukschors."] },
+    { no: 10, lat: "N. maxillaris (V2)", nl: "n. maxillaris", px: [442, 49], asked: null, facts: ["Takken via het foramen sphenopalatinum naar de neusholte."] },
     ] },
     { id: 'gebit-innervatie', vak: 'hersenen_en_zintuigen', short: 'Innervatie gebit en tong', title: 'Innervatie van tanden en tong', view: 'Schematisch: bovenkaak lateraal, gebit van onderen, tong van boven', W: 597, H: 702,
       ctx: 'sensibele innervatie van boven- en ondertanden en de zenuwen van de tong (gevoel en smaak)', items: [
@@ -1192,7 +1204,7 @@
     { no: 16, lat: "Gebied n. trigeminus (V3)", nl: "gevoel voorste 2/3 van de tong", px: [488, 626], asked: null, facts: ["Algemeen gevoel via de n. lingualis."] },
     ] },
     { id: 'fossa-pterygopalatina', vak: 'hersenen_en_zintuigen', short: 'Fossa pterygopalatina', title: 'Zenuwen en vaten van de fossa pterygopalatina', view: 'Anterior (schedel deels transparant)', W: 627, H: 577,
-      ctx: 'zenuwen (links) en takken van de a. maxillaris (rechts) in en rond de fossa pterygopalatina; nummers 1 t/m 5 worden niet gevraagd', items: [
+      ctx: 'zenuwen (links) en takken van de a. maxillaris (rechts) in en rond de fossa pterygopalatina; nummer 5 wordt niet gevraagd', items: [
     { no: 6, lat: "Nn. alveolares superiores", nl: "bovenste tandzenuwen", px: [78, 390], asked: null, facts: ["Takken van V2 naar de boventanden."] },
     { no: 7, lat: "Nn. palatini major et minor", nl: "gehemeltezenuwen", px: [95, 455], asked: null, facts: ["Via de canalis palatinus naar hard en zacht gehemelte."] },
     { no: 8, lat: "Aa. palatinae major et minor", nl: "gehemelteslagaders", px: [369, 542], asked: null, facts: ["Takken van de a. palatina descendens."] },
@@ -1202,6 +1214,10 @@
     { no: 12, lat: "A. palatina descendens", nl: "dalende gehemelteslagader", px: [550, 278], asked: null, facts: ["Tak van de a. maxillaris; splitst in de aa. palatinae major en minor."] },
     { no: 13, lat: "A. infraorbitalis", nl: "onderoogkasslagader", px: [567, 195], asked: null, facts: ["Tak van de a. maxillaris; loopt met de n. infraorbitalis."] },
     { no: 14, lat: "A. sphenopalatina", nl: "wiggenbeen-gehemelteslagader", px: [460, 93], asked: null, facts: ["Eindtak van de a. maxillaris naar de neusholte; bron van achterste neusbloedingen."] },
+    { no: 1, lat: "N. nasopalatinus", nl: "n. nasopalatinus", px: [332, 90], asked: null, facts: ["Over het septum naar het foramen incisivum; gevoel achter de bovensnijtanden."] },
+    { no: 2, lat: "Canalis pterygoideus (n. canalis pterygoidei)", nl: "canalis pterygoideus", px: [248, 91], asked: null, facts: ["Bevat de n. petrosus major en profundus naar het ganglion pterygopalatinum."] },
+    { no: 3, lat: "N. maxillaris (V2)", nl: "n. maxillaris", px: [174, 93], asked: null, facts: ["Verlaat de schedel via het foramen rotundum."] },
+    { no: 4, lat: "Ganglion pterygopalatinum", nl: "ganglion pterygopalatinum", px: [77, 126], asked: null, facts: ["Parasympathisch schakelstation voor traanklier en neusklieren."] },
     ] },
     { id: 'autonome-ganglia-hoofd', vak: 'hersenen_en_zintuigen', short: 'Parasympathische ganglia', title: 'Parasympathische ganglia van het hoofd', view: 'Mediaal (rechterhelft van binnen)', W: 642, H: 702,
       ctx: 'de vier parasympathische ganglia van het hoofd met hun aanvoerende zenuwen', items: [
@@ -1236,7 +1252,7 @@
     { no: 15, lat: "Nucleus salivatorius inferior", nl: "onderste speekselkern", px: [431, 80], asked: null, facts: ["Parasympathische kern van IX in de medulla oblongata."] },
     ] },
     { id: 'hals-lateraal-diep', vak: 'hersenen_en_zintuigen', short: 'Hals zij diep', title: 'Hals van opzij: vaten, zenuwen en spieren', view: 'Lateraal (m. sternocleidomastoideus verwijderd)', W: 637, H: 650,
-      ctx: 'diepe laag van de hals van opzij met de vagina carotica, plexus brachialis en zenuwen van de achterste halsdriehoek; nummer 1 wordt niet gevraagd', items: [
+      ctx: 'diepe laag van de hals van opzij met de vagina carotica, plexus brachialis en zenuwen van de achterste halsdriehoek', items: [
     { no: 2, lat: "A. carotis communis", nl: "gemeenschappelijke halsslagader", px: [96, 289], asked: null, facts: ["Splitst ter hoogte van C4 in a. carotis interna en externa; carotis-sinus bij de splitsing."] },
     { no: 3, lat: "Ansa cervicalis (radix superior en inferior)", nl: "halslus", px: [96, 336], asked: null, facts: ["Lus van C1–C3; innerveert de infrahyoïdale spieren (behalve m. thyrohyoideus)."] },
     { no: 4, lat: "N. vagus (X)", nl: "zwervende zenuw", px: [95, 431], asked: null, facts: ["Loopt in de vagina carotica tussen a. carotis en v. jugularis interna."] },
@@ -1250,6 +1266,7 @@
     { no: 12, lat: "V. jugularis interna", nl: "inwendige halsader", px: [506, 261], asked: null, facts: ["Lateraal in de vagina carotica; mondt uit in de v. brachiocephalica."] },
     { no: 13, lat: "N. occipitalis minor (C2)", nl: "kleine achterhoofdszenuw", px: [527, 214], asked: null, facts: ["Huidtak van de plexus cervicalis."] },
     { no: 14, lat: "N. auricularis magnus (C2–C3)", nl: "grote oorzenuw", px: [537, 175], asked: null, facts: ["Huidtak van de plexus cervicalis rond oor en kaakhoek."] },
+    { no: 1, lat: "N. hypoglossus (n. XII)", nl: "twaalfde hersenzenuw", px: [153, 57], asked: null, facts: ["Tongmotoriek; bij uitval wijkt de tong uit naar de aangedane kant."] },
     ] },
     { id: 'hals-ventraal-vaten', vak: 'hersenen_en_zintuigen', short: 'Hals voor vaten', title: 'Hals van voren: vaten en spieren', view: 'Anterior', W: 637, H: 562,
       ctx: 'hals van voren met de grote halsvaten, schildklier en oppervlakkige spieren', items: [
@@ -1350,7 +1367,7 @@
     { no: 11, lat: "A. inferior posterior cerebelli", nl: "achterste onderste kleine-hersenslagader", px: [63, 576], asked: null, facts: ["Tak van de a. vertebralis (PICA); infarct geeft het syndroom van Wallenberg."] },
     ] },
     { id: 'sinus-durae-sagittaal', vak: 'hersenen_en_zintuigen', short: 'Durale sinussen', title: 'Sinus durae matris', view: 'Mediane doorsnede', W: 632, H: 665,
-      ctx: 'de veneuze sinussen van de dura mater in mediane doorsnede; nummer 7 wordt niet gevraagd', items: [
+      ctx: 'de veneuze sinussen van de dura mater in mediane doorsnede', items: [
     { no: 1, lat: "Sinus sagittalis inferior", nl: "onderste lengtesinus", px: [74, 199], asked: null, facts: ["In de onderrand van de falx cerebri; mondt uit in de sinus rectus."] },
     { no: 2, lat: "Sinus intercavernosi anterior et posterior", nl: "sinussen tussen de cavernosi", px: [74, 292], asked: null, facts: ["Verbinden de twee sinus cavernosi rond de hypofyse."] },
     { no: 3, lat: "Sinus petrosus inferior", nl: "onderste rotsbeensinus", px: [157, 618], asked: null, facts: ["Van sinus cavernosus naar de v. jugularis interna (via het foramen jugulare)."] },
@@ -1362,9 +1379,10 @@
     { no: 10, lat: "V. magna cerebri (Galeni)", nl: "grote hersenader", px: [412, 67], asked: null, facts: ["Draineert de diepe hersenvenen naar de sinus rectus."] },
     { no: 11, lat: "Sinus petrosus superior", nl: "bovenste rotsbeensinus", px: [366, 67], asked: null, facts: ["Van sinus cavernosus naar de sinus transversus/sigmoideus, langs de bovenrand van de pars petrosa."] },
     { no: 12, lat: "Falx cerebri", nl: "hersensikkel", px: [287, 67], asked: null, facts: ["Durale plooi tussen de twee hersenhelften; bevat sinus sagittalis superior en inferior."] },
+    { no: 7, lat: "Confluens sinuum", nl: "samenvloeiing van de sinussen", px: [516, 618], asked: null, facts: ["Bij de protuberantia occipitalis interna."] },
     ] },
     { id: 'hersenvliezen-coronaal', vak: 'hersenen_en_zintuigen', short: 'Hersenvliezen', title: 'Hersenvliezen en sinus sagittalis superior', view: 'Frontale doorsnede', W: 623, H: 568,
-      ctx: 'schedeldak en hersenvliezen in frontale doorsnede met de sinus sagittalis superior; nummer 1 wordt niet gevraagd', items: [
+      ctx: 'schedeldak en hersenvliezen in frontale doorsnede met de sinus sagittalis superior', items: [
     { no: 2, lat: "Sinus sagittalis superior", nl: "bovenste lengtesinus", px: [106, 188], asked: null, facts: ["In de aanhechting van de falx cerebri aan het schedeldak."] },
     { no: 3, lat: "Foveola granularis", nl: "putje voor een arachnoïdale granulatie", px: [66, 248], asked: null, facts: ["Indruk in het schedeldak door een granulatio arachnoidea."] },
     { no: 4, lat: "Lacuna lateralis", nl: "zijlacune", px: [65, 295], asked: null, facts: ["Uitstulping van de sinus sagittalis superior waarin granulaties uitmonden."] },
@@ -1376,6 +1394,7 @@
     { no: 10, lat: "Dura mater (lamina periostealis et meningealis)", nl: "harde hersenvlies", px: [420, 70], asked: null, facts: ["Twee lagen; ertussen liggen de veneuze sinussen."] },
     { no: 11, lat: "V. cerebri superior (bridging vein)", nl: "overbruggingsader", px: [306, 68], asked: null, facts: ["Loopt van hersenoppervlak door de subdurale ruimte naar de sinus.", "Scheuring (bv. bij ouderen, schudden) geeft een subduraal hematoom."] },
     { no: 12, lat: "Granulatio arachnoidea", nl: "arachnoïdale granulatie (Pacchioni)", px: [188, 80], asked: null, facts: ["Uitstulping van de arachnoidea in de sinus; hier wordt liquor teruggeresorbeerd."] },
+    { no: 1, lat: "Vv. diploicae", nl: "diploëvenen", px: [145, 138], asked: null, facts: ["In de spongiosa van het schedeldak; verbinden met de sinussen."] },
     ] },
     { id: 'parotis-lateraal-2', vak: 'hersenen_en_zintuigen', short: 'Parotis 2', title: 'Glandula parotidea met omgeving', view: 'Lateraal', W: 623, H: 602,
       ctx: 'oorspeekselklier met n. facialis, ductus parotideus en omliggende spieren en vaten', items: [
@@ -1466,7 +1485,7 @@
     { no: 10, lat: "Cellulae mastoideae", nl: "tepelcellen", px: [572, 265], asked: null, facts: ["Luchthoudende holten in de processus mastoideus."] },
     ] },
     { id: 'neusholte-bijholten', vak: 'metabole_systemen', short: 'Neusholte en bijholten', title: 'Laterale neuswand met bijholten en nasopharynx', view: 'Mediaal (mediane doorsnede)', W: 633, H: 560,
-      ctx: 'laterale wand van de neusholte met neusschelpen, bijholten, gehemelte en nasopharynx; nummer 10 wordt niet gevraagd', items: [
+      ctx: 'laterale wand van de neusholte met neusschelpen, bijholten, gehemelte en nasopharynx', items: [
     { no: 1, lat: "Sinus frontalis", nl: "voorhoofdsholte", px: [110, 70], asked: null, facts: ["Draineert via het infundibulum naar de meatus nasi medius."] },
     { no: 2, lat: "Concha nasalis media", nl: "middelste neusschelp", px: [110, 121], asked: null, facts: ["Deel van het os ethmoidale."] },
     { no: 3, lat: "Meatus nasi medius", nl: "middelste neusgang", px: [76, 221], asked: null, facts: ["Ontvangt sinus frontalis, maxillaris en voorste ethmoïdcellen (hiatus semilunaris)."] },
@@ -1479,6 +1498,7 @@
     { no: 11, lat: "Hypophysis", nl: "hypofyse", px: [513, 45], asked: null, facts: ["Ligt in de sella turcica, boven de sinus sphenoidalis (transsfenoïdale chirurgie)."] },
     { no: 12, lat: "Sinus sphenoidalis", nl: "wiggenbeenholte", px: [372, 45], asked: null, facts: ["Mondt uit in de recessus sphenoethmoidalis."] },
     { no: 13, lat: "Concha nasalis superior", nl: "bovenste neusschelp", px: [269, 45], asked: null, facts: ["Deel van het os ethmoidale; erboven het reukslijmvlies."] },
+    { no: 10, lat: "Tonsilla pharyngea", nl: "neusamandel", px: [547, 513], asked: null, facts: ["Vergroot (adenoïd) bij kinderen: mondademen en otitis media."] },
     ] },
     { id: 'speekselklieren', vak: 'metabole_systemen', short: 'Speekselklieren', title: 'De drie grote speekselklieren', view: 'Lateraal (mandibula deels verwijderd)', W: 643, H: 597,
       ctx: 'glandula parotidea, submandibularis en sublingualis met hun afvoergangen', items: [
@@ -1843,7 +1863,7 @@
     { no: 9, lat: "Aa. en vv. epigastricae superiores", nl: "bovenste buikwandslagaders en -aders", px: [136, 562], asked: null, facts: ["Eindtak van de a. thoracica interna; anastomoseren in de m. rectus abdominis met de a. epigastrica inferior."] },
     ] },
     { id: 'borstwand-binnen-1', vak: 'metabole_systemen', short: 'Borstwand binnen 1', title: 'Voorste borstwand van binnen (1)', view: 'Dorsaal (van binnen gezien)', W: 641, H: 695,
-      ctx: "binnenzijde van de voorste borstwand met spieren, intercostale vaten en zenuwen; nummer 8 wordt niet gevraagd", items: [
+      ctx: "binnenzijde van de voorste borstwand met spieren, intercostale vaten en zenuwen", items: [
     { no: 1, lat: "Mm. intercostales interni", nl: "binnenste tussenribspieren", px: [586, 341], asked: null, facts: ["Vezels loodrecht op de externi; trekken de ribben omlaag: geforceerde uitademing."] },
     { no: 2, lat: "M. transversus thoracis", nl: "dwarse borstspier", px: [586, 462], asked: null, facts: ["Binnenkant van de voorste borstwand; trekt de ribben omlaag.", "Innervatie: nn. intercostales."] },
     { no: 3, lat: "Diaphragma", nl: "middenrif", px: [586, 548], asked: null, facts: ["Belangrijkste inademingsspier; innervatie n. phrenicus (C3–C5)."] },
@@ -1851,6 +1871,7 @@
     { no: 5, lat: "Aa. en vv. intercostales anteriores en n. intercostalis", nl: "voorste tussenribvaten en tussenribzenuw", px: [76, 310], asked: null, facts: ["Lopen in de sulcus costae aan de onderrand van de rib (VAN: vene, arterie, nervus van boven naar beneden).", "Daarom prik je een thoraxdrain boven langs de rib."] },
     { no: 6, lat: "A. en v. thoracica interna", nl: "inwendige borstslagader en -ader", px: [104, 186], asked: null, facts: ["Loopt 1–2 cm naast het sternum achter de ribkraakbeenderen.", "Gebruikt als bypassgraft (LIMA)."] },
     { no: 7, lat: "A. en v. subclavia", nl: "ondersleutelbeenslagader en -ader", px: [148, 82], asked: null, facts: ["De a. thoracica interna ontspringt aan de onderkant van de a. subclavia."] },
+    { no: 8, lat: "M. scalenus anterior", nl: "voorste trapspier", px: [460, 81], asked: null, facts: ["A. subclavia loopt erachter, v. subclavia ervoor."] },
     ] },
     { id: 'borstwand-binnen-2', vak: 'metabole_systemen', short: 'Borstwand binnen 2', title: 'Voorste borstwand van binnen (2)', view: 'Dorsaal (van binnen gezien)', W: 641, H: 695,
       ctx: "binnenzijde van de voorste borstwand met de diepste spierlaag en de grote vaten", items: [
@@ -1863,12 +1884,13 @@
     { no: 7, lat: "V. brachiocephalica", nl: "arm-hoofdader", px: [545, 155], asked: null, facts: ["V. jugularis interna + v. subclavia; beide vormen samen de v. cava superior."] },
     ] },
     { id: 'serratus-anterior', vak: 'metabole_systemen', short: 'Serratus anterior', title: 'M. serratus anterior en laterale borstwand', view: 'Lateraal (rechts)', W: 641, H: 695,
-      ctx: "laterale borstwand met m. serratus anterior en n. thoracicus longus; nummer 6 wordt niet gevraagd", items: [
+      ctx: "laterale borstwand met m. serratus anterior en n. thoracicus longus", items: [
     { no: 1, lat: "M. serratus anterior", nl: "voorste zaagspier", px: [508, 477], asked: null, facts: ["Van rib 1–8/9 naar de mediale rand van de scapula; trekt de scapula naar voren en draait haar (arm boven horizontaal heffen).", "Uitval: scapula alata (vleugelschouder)."] },
     { no: 2, lat: "Mm. intercostales externi", nl: "uitwendige tussenribspieren", px: [71, 229], asked: null, facts: ["Heffen de ribben: inademing."] },
     { no: 3, lat: "A. en v. subclavia", nl: "ondersleutelbeenslagader en -ader", px: [129, 89], asked: null, facts: ["Lopen over de 1e rib."] },
     { no: 4, lat: "Plexus brachialis (trunci)", nl: "armzenuwvlecht", px: [153, 48], asked: null, facts: ["C5–T1; komt tussen de scaleni door."] },
     { no: 5, lat: "N. thoracicus longus (C5–C7)", nl: "lange borstzenuw", px: [413, 59], asked: null, facts: ["Loopt op de buitenkant van de m. serratus anterior naar beneden; kwetsbaar bij okselchirurgie."] },
+    { no: 6, lat: "M. subscapularis", nl: "subscapularis", px: [570, 279], asked: null, facts: ["Rotator cuff: endorotatie."] },
     ] },
     { id: 'oesophagus-spierlagen', vak: 'metabole_systemen', short: 'Oesophagus spierlagen', title: 'Spierlagen van farynx en oesophagus', view: 'Dorsaal en lateraal (rechts)', W: 641, H: 695,
       ctx: "overgang farynx–slokdarm met de spierlagen van de oesophagus", items: [
@@ -1941,7 +1963,7 @@
     { no: 13, lat: "M. obliquus externus abdominis", nl: "uitwendige schuine buikspier", px: [71, 433], asked: null, facts: ["Buitenste laag van de laterale buikwand."] },
     ] },
     { id: 'hart-in-situ', vak: 'circulatie_en_volumeregulatie', short: 'Hart in situ', title: 'Hart en grote vaten in situ', view: 'Ventraal (borstwand en pericard geopend)', W: 641, H: 656,
-      ctx: "hart in het mediastinum met de grote vaten, pericard en pleura; nummers 15 t/m 17 worden niet gevraagd", items: [
+      ctx: "hart in het mediastinum met de grote vaten, pericard en pleura", items: [
     { no: 1, lat: "V. jugularis interna dextra", nl: "rechter inwendige halsader", px: [136, 38], asked: null, facts: ["Plaats voor een centrale lijn."] },
     { no: 2, lat: "V. brachiocephalica dextra", nl: "rechter arm-hoofdader", px: [121, 81], asked: null, facts: ["Korter en verticaler dan de linker."] },
     { no: 3, lat: "A. en v. subclavia", nl: "ondersleutelbeenslagader en -ader", px: [84, 123], asked: null, facts: ["Over de 1e rib."] },
@@ -1956,6 +1978,9 @@
     { no: 12, lat: "Truncus pulmonalis", nl: "longslagaderstam", px: [564, 128], asked: null, facts: ["Vanuit de rechter kamer; splitst onder de aortaboog."] },
     { no: 13, lat: "V. jugularis interna sinistra", nl: "linker inwendige halsader", px: [511, 88], asked: null, facts: ["Mondt uit in de v. brachiocephalica sinistra."] },
     { no: 14, lat: "A. carotis communis sinistra", nl: "linker gemeenschappelijke halsslagader", px: [511, 51], asked: null, facts: ["Direct uit de aortaboog."] },
+    { no: 15, lat: "Arcus aortae", nl: "aortaboog", px: [377, 31], asked: null, facts: ["Op de hoogte van T4; geeft de truncus brachiocephalicus, a. carotis communis sinistra en a. subclavia sinistra af."] },
+    { no: 16, lat: "V. brachiocephalica sinistra", nl: "linker armhoofdader", px: [339, 30], asked: null, facts: ["Kruist voor de aortatakken naar rechts; langer dan de rechter."] },
+    { no: 17, lat: "Truncus brachiocephalicus", nl: "armhoofdslagader", px: [295, 30], asked: null, facts: ["Eerste tak van de aortaboog; splitst in a. subclavia en a. carotis communis dextra."] },
     ] },
     { id: 'kransvaten', vak: 'circulatie_en_volumeregulatie', short: 'Kransvaten', title: 'Kransslagaders en hartaders', view: 'Boven: voorvlak; onder: onderzijde (facies diaphragmatica)', W: 641, H: 680,
       ctx: "de kransslagaders en hartaders aan voor- en onderzijde van het hart", items: [
@@ -2002,7 +2027,7 @@
     { no: 13, lat: "Ductus thoracicus", nl: "borstbuis", px: [453, 39], asked: null, facts: ["Grootste lymfevat; mondt uit in de linker angulus venosus."] },
     ] },
     { id: 'mamma', vak: 'metabole_systemen', short: 'Mamma', title: 'Borstklier (mamma)', view: 'Anterolateraal (deels geopend)', W: 641, H: 693,
-      ctx: 'borstklier met klierkwabjes, melkgangen en ophangbanden; nummer 7 wordt niet gevraagd', items: [
+      ctx: 'borstklier met klierkwabjes, melkgangen en ophangbanden', items: [
     { no: 1, lat: "M. pectoralis major (onder de fascia pectoralis)", nl: "grote borstspier", px: [187, 80], asked: null, facts: ["De borstklier ligt op de fascia pectoralis; tussen beide de retromammaire ruimte."] },
     { no: 2, lat: "Lobuli glandulae mammariae", nl: "klierkwabjes van de borstklier", px: [214, 552], asked: null, facts: ["15–20 lobben; hier ontstaan de meeste borstkankers (ductaal/lobulair)."] },
     { no: 3, lat: "Sinus lactiferus", nl: "melkreservoir", px: [471, 552], asked: null, facts: ["Verwijding van de melkgang vlak onder de tepel."] },
@@ -2010,6 +2035,7 @@
     { no: 5, lat: "Papilla mammaria", nl: "tepel", px: [583, 374], asked: null, facts: ["Ter hoogte van de 4e intercostale ruimte (bij man); dermatoom T4."] },
     { no: 6, lat: "Areola mammae", nl: "tepelhof", px: [584, 189], asked: null, facts: ["Gepigmenteerde huid rond de tepel."] },
     { no: 8, lat: "Ligg. suspensoria mammaria (Cooper)", nl: "ophangbanden van de borst", px: [390, 82], asked: null, facts: ["Bindweefselstrengen van huid naar fascia; intrekking door een tumor geeft 'peau d'orange' of huidintrekking."] },
+    { no: 7, lat: "Glandulae areolares (Montgomery)", nl: "klieren van Montgomery", px: [481, 81], asked: null, facts: ["Talgkliertjes in de areola; vergroten in de zwangerschap."] },
     ] },
     { id: 'mamma-lymfe', vak: 'metabole_systemen', short: 'Mamma lymfe', title: 'Lymfedrainage van de borst', view: 'Anterolateraal', W: 641, H: 693,
       ctx: 'lymfeklieren en lymfebanen van de borst naar oksel en borstbeen', items: [
@@ -2146,7 +2172,7 @@
     { no: 12, lat: "Arcus aortae", nl: "aortaboog", px: [550, 93], asked: null, facts: ["Ter hoogte van T4."] },
     ] },
     { id: 'ventriculus-dexter', vak: 'circulatie_en_volumeregulatie', short: 'Rechter kamer', title: 'Rechter kamer geopend', view: 'Ventraal', W: 641, H: 661,
-      ctx: 'geopende rechter kamer met tricuspidalisklep, papillairspieren en uitstroombaan; nummers 11 t/m 13 worden niet gevraagd', items: [
+      ctx: 'geopende rechter kamer met tricuspidalisklep, papillairspieren en uitstroombaan', items: [
     { no: 1, lat: "Valva atrioventricularis dextra (tricuspidalis)", nl: "tricuspidalisklep", px: [83, 496], asked: null, facts: ["Drie slippen (anterior, septalis, posterior); auscultatie links onderaan het sternum."] },
     { no: 2, lat: "Chordae tendineae", nl: "peesdraden", px: [88, 531], asked: null, facts: ["Verbinden papillairspieren met de klepslippen."] },
     { no: 3, lat: "M. papillaris anterior", nl: "voorste papillairspier", px: [85, 567], asked: null, facts: ["Grootste papillairspier van de rechter kamer."] },
@@ -2157,6 +2183,9 @@
     { no: 8, lat: "Valva trunci pulmonalis", nl: "pulmonalisklep", px: [470, 188], asked: null, facts: ["Drie halvemaanvormige slippen; auscultatie in de 2e intercostale ruimte links."] },
     { no: 9, lat: "Truncus pulmonalis", nl: "longslagaderstam", px: [445, 124], asked: null, facts: ["Splitst onder de aortaboog."] },
     { no: 10, lat: "Aorta", nl: "aorta", px: [363, 71], asked: null, facts: ["Ontspringt uit de linker kamer, achter en rechts van de truncus pulmonalis."] },
+    { no: 11, lat: "V. cava superior", nl: "bovenste holle ader", px: [74, 141], asked: null, facts: ["Mondt uit in het rechter atrium."] },
+    { no: 12, lat: "Auricula dextra", nl: "rechter hartoortje", px: [73, 265], asked: null, facts: ["Bevat mm. pectinati."] },
+    { no: 13, lat: "Atrium dextrum", nl: "rechter boezem", px: [71, 309], asked: null, facts: ["Ontvangt het veneuze bloed van het lichaam."] },
     ] },
     { id: 'septum-links', vak: 'circulatie_en_volumeregulatie', short: 'Hartschot van links', title: 'Kamerschot en linker hart van links', view: 'Lateraal (links, wand geopend)', W: 641, H: 661,
       ctx: 'hart van links geopend: kamerschot, aortaklep, linker atrium met de klep van het foramen ovale en de grote vaten', items: [
@@ -2313,7 +2342,7 @@
     { no: 4, lat: "Ductus thoracicus (doorgesneden)", nl: "borstbuis", px: [572, 271], asked: null, facts: ["Gaat samen met de aorta (en v. azygos) door de hiatus aorticus."] },
     ] },
     { id: 'plexus-autonoom-buik', vak: 'metabole_systemen', short: 'Autonome plexus buik', title: 'Autonome zenuwplexus van de buik', view: 'Ventraal (buikorganen verwijderd)', W: 649, H: 699,
-      ctx: 'prevertebrale ganglia en plexus rond de aorta abdominalis met de splanchnische zenuwen; nummer 11 wordt niet gevraagd', items: [
+      ctx: 'prevertebrale ganglia en plexus rond de aorta abdominalis met de splanchnische zenuwen', items: [
     { no: 1, lat: "Nn. splanchnici major et minor dextri", nl: "rechter grote en kleine splanchnische zenuw", px: [98, 160], asked: null, facts: ["Preganglionair sympathisch (major T5–T9, minor T10–T11); doorboren de crura en schakelen om in de prevertebrale ganglia."] },
     { no: 2, lat: "Truncus sympathicus dexter", nl: "rechter grensstreng", px: [98, 273], asked: null, facts: ["Ligt langs de wervellichamen, mediaal van de m. psoas."] },
     { no: 3, lat: "Nn. splanchnici lumbales (L2–L3)", nl: "lumbale splanchnische zenuwen", px: [98, 357], asked: null, facts: ["Sympathisch naar de plexus mesentericus inferior en hypogastricus superior."] },
@@ -2324,6 +2353,7 @@
     { no: 8, lat: "Ganglion et plexus mesentericus superior", nl: "bovenste mesenteriale ganglion en plexus", px: [537, 217], asked: null, facts: ["Rond de a. mesenterica superior (L1): dunne darm tot 2/3 colon transversum."] },
     { no: 9, lat: "Ganglia coeliaca", nl: "coeliacale ganglia", px: [537, 141], asked: null, facts: ["Grootste prevertebrale ganglia; coeliacusblokkade bij pijn door pancreascarcinoom."] },
     { no: 10, lat: "Trunci vagales anterior et posterior", nl: "voorste en achterste vagusstam", px: [536, 94], asked: null, facts: ["Parasympathisch tot ongeveer 2/3 van het colon transversum (punt van Cannon-Böhm)."] },
+    { no: 11, lat: "Ductus thoracicus", nl: "borstbuis", px: [98, 64], asked: null, facts: ["Begint bij de cisterna chyli; mondt uit in de linker veneuze angulus."] },
     ] },
     { id: 'autonoom-schema-darm', vak: 'metabole_systemen', short: 'Schema autonome darm', title: 'Schema: sympathische, parasympathische en afferente banen van de darm', view: 'Schema', W: 649, H: 699,
       ctx: 'schema van ruggenmerg, grensstreng en prevertebrale ganglia met de banen naar de darmwand', items: [
@@ -3102,7 +3132,7 @@
     { no: 8, lat: "Aponeurosis palmaris (doorgesneden)", nl: "palmaire aponeurose", px: [444, 564], asked: null, facts: ["Verdikking geeft de contractuur van Dupuytren."] },
     ] },
     { id: 'onderarm-voor-1', vak: 'bouw_en_bewegen', short: 'Onderarm voor 1', title: 'Onderarm van voren: oppervlakkige flexoren', view: 'Palmair', W: 642, H: 692,
-      ctx: 'oppervlakkige flexoren van de onderarm; nummers 11 en 12 worden niet gevraagd', items: [
+      ctx: 'oppervlakkige flexoren van de onderarm', items: [
     { no: 1, lat: "M. palmaris longus", nl: "lange handpalmspier", px: [231, 237], asked: null, facts: ["Ontbreekt bij ~15%; pees gebruikt als transplantaat."] },
     { no: 2, lat: "Radius", nl: "spaakbeen", px: [230, 374], asked: null, facts: ["Draait om de ulna bij pro- en supinatie."] },
     { no: 3, lat: "Processus styloideus radii", nl: "griffeluitsteeksel van de radius", px: [206, 490], asked: null, facts: ["Distaler dan dat van de ulna."] },
@@ -3113,6 +3143,8 @@
     { no: 8, lat: "M. flexor carpi ulnaris", nl: "ulnaire polsbuiger", px: [486, 269], asked: null, facts: ["Enige oppervlakkige flexor met n. ulnaris; hecht via het pisiforme."] },
     { no: 9, lat: "Gemeenschappelijke flexorpees", nl: "gemeenschappelijke flexorpees", px: [486, 118], asked: null, facts: ["Ontspringt van de mediale epicondyl; golferselleboog."] },
     { no: 10, lat: "Epicondylus medialis humeri", nl: "mediale epicondyl", px: [486, 67], asked: null, facts: ["N. ulnaris loopt erachter."] },
+    { no: 11, lat: "Epicondylus lateralis humeri", nl: "laterale epicondyl", px: [230, 90], asked: null, facts: ["Oorsprong van de extensoren; tenniselleboog."] },
+    { no: 12, lat: "M. flexor carpi radialis", nl: "radiale polsbuiger", px: [230, 196], asked: null, facts: ["Pees is gids naar de a. radialis aan de pols."] },
     ] },
     { id: 'onderarm-voor-2', vak: 'bouw_en_bewegen', short: 'Onderarm voor 2', title: 'Onderarm van voren: m. palmaris longus', view: 'Palmair', W: 642, H: 692,
       ctx: 'oppervlakkige flexoren met de palmaris longus', items: [
@@ -3415,7 +3447,7 @@
     { no: 7, lat: "Hamulus ossis hamati", nl: "haak van het hamatum", px: [552, 288], asked: null, facts: ["Begrenst het kanaal van Guyon."] },
     ] },
     { id: 'vingers-doorsnede-1', vak: 'bouw_en_bewegen', short: 'Middenhand doorsnede 1', title: 'Dwarsdoorsnede door de middenhand', view: 'Transversaal', W: 650, H: 692,
-      ctx: 'dwarsdoorsnede door de middenhand met spieren en pezen; nummer 9 wordt niet gevraagd', items: [
+      ctx: 'dwarsdoorsnede door de middenhand met spieren en pezen', items: [
     { no: 1, lat: "Mm. lumbricales", nl: "lumbricales", px: [109, 133], asked: null, facts: ["Buigen MCP en strekken IP; 1–2 n. medianus, 3–4 n. ulnaris."] },
     { no: 2, lat: "Pezen van flexor digitorum superficialis en profundus naar de pink (in synoviale schede)", nl: "flexorpezen naar de pink", px: [95, 177], asked: null, facts: ["In continuïteit met de ulnaire bursa."] },
     { no: 3, lat: "Hypothenar", nl: "pinkmuis", px: [95, 465], asked: null, facts: ["Abductor, flexor en opponens digiti minimi."] },
@@ -3424,6 +3456,7 @@
     { no: 6, lat: "M. adductor pollicis", nl: "duimadductor", px: [518, 165], asked: null, facts: ["N. ulnaris; teken van Froment bij uitval."] },
     { no: 7, lat: "Pezen van flexor digitorum superficialis en profundus naar de middelvinger", nl: "flexorpezen naar de middelvinger", px: [394, 119], asked: null, facts: ["Superficialis ligt oppervlakkig van de profundus."] },
     { no: 8, lat: "Aponeurosis palmaris", nl: "palmaire aponeurose", px: [306, 119], asked: null, facts: ["Beschermt pezen, vaten en zenuwen."] },
+    { no: 9, lat: "A. en n. digitalis palmaris communis", nl: "gemeenschappelijke palmaire vingerslagader en -zenuw", px: [216, 118], asked: null, facts: ["Lopen tussen de pezen naar de vingers."] },
     ] },
     { id: 'vingers-doorsnede-2', vak: 'bouw_en_bewegen', short: 'Middenhand doorsnede 2', title: 'Dwarsdoorsnede door de middenhand met vaten', view: 'Transversaal', W: 650, H: 692,
       ctx: 'dwarsdoorsnede door de middenhand met vaten en zenuwen', items: [
@@ -3811,7 +3844,7 @@
     { no: 8, lat: "M. rectus femoris", nl: "rechte dijspier", px: [491, 272], asked: null, facts: ["Enige quadricepskop over de heup: ook heupflexor."] },
     ] },
     { id: 'dij-voor-1', vak: 'bouw_en_bewegen', short: 'Dij voor 1', title: 'Dij van voren: oppervlakkige laag', view: 'Ventraal', W: 667, H: 716,
-      ctx: 'oppervlakkige spieren van de voorkant van de dij; nummer 8 wordt niet gevraagd', items: [
+      ctx: 'oppervlakkige spieren van de voorkant van de dij', items: [
     { no: 1, lat: "M. sartorius", nl: "kleermakersspier", px: [483, 243], asked: null, facts: ["Langste spier; flexie, abductie en exorotatie van de heup."] },
     { no: 2, lat: "M. iliopsoas", nl: "iliopsoas", px: [449, 89], asked: null, facts: ["Heupflexie; hecht aan de trochanter minor; n. femoralis."] },
     { no: 3, lat: "Lig. inguinale (Poupart)", nl: "liesband", px: [414, 53], asked: null, facts: ["Van SIAS naar tuberculum pubicum."] },
@@ -3819,6 +3852,7 @@
     { no: 5, lat: "M. vastus medialis", nl: "binnenste dijspier", px: [182, 427], asked: null, facts: ["Onderste vezels (VMO) stabiliseren de patella."] },
     { no: 6, lat: "Pees van de m. rectus femoris (wordt quadricepspees)", nl: "quadricepspees", px: [182, 523], asked: null, facts: ["Hecht aan de bovenrand van de patella."] },
     { no: 7, lat: "Lig. patellae", nl: "patellapees", px: [182, 622], asked: null, facts: ["Kniepeesreflex L3–L4."] },
+    { no: 8, lat: "M. vastus lateralis", nl: "buitenste dijspier", px: [482, 336], asked: null, facts: ["Grootste quadricepskop; injectieplaats bij kinderen."] },
     ] },
     { id: 'dij-voor-2', vak: 'bouw_en_bewegen', short: 'Dij voor 2', title: 'Dij van voren: quadriceps', view: 'Ventraal', W: 667, H: 716,
       ctx: 'de quadriceps en de tractus iliotibialis', items: [
@@ -4147,7 +4181,7 @@
     { no: 8, lat: "A. en v. tibialis posterior met n. tibialis", nl: "achterste vaten en n. tibialis", px: [199, 555], asked: null, facts: ["Lopen achter de malleolus medialis."] },
     ] },
     { id: 'kuit-3', vak: 'bouw_en_bewegen', short: 'Kuit 3', title: 'Kuit van achteren: pezen en retinacula', view: 'Dorsaal', W: 666, H: 694,
-      ctx: 'kuit met de pezen achter de enkels; nummer 10 wordt niet gevraagd', items: [
+      ctx: 'kuit met de pezen achter de enkels', items: [
     { no: 1, lat: "M. plantaris", nl: "plantaris", px: [472, 127], asked: null, facts: ["Kleine spier met lange pees; ontbreekt bij ~10%."] },
     { no: 2, lat: "N. fibularis communis (doorgesneden)", nl: "n. fibularis communis", px: [472, 188], asked: null, facts: ["Rond de fibulahals."] },
     { no: 3, lat: "M. soleus", nl: "scholspier", px: [472, 258], asked: null, facts: ["Spierpomp voor de veneuze terugvloed ('tweede hart')."] },
@@ -4157,6 +4191,7 @@
     { no: 7, lat: "Retinaculum musculorum flexorum", nl: "flexorretinaculum van de enkel", px: [203, 611], asked: null, facts: ["Dak van de tarsale tunnel."] },
     { no: 8, lat: "Retinaculum musculorum fibularium superius", nl: "bovenste fibularisretinaculum", px: [203, 564], asked: null, facts: ["Houdt de fibularispezen achter de malleolus."] },
     { no: 9, lat: "Lig. collaterale tibiale", nl: "mediale collaterale band", px: [203, 125], asked: null, facts: ["Tegen valgus."] },
+    { no: 10, lat: "Lig. collaterale fibulare", nl: "laterale collaterale band", px: [434, 90], asked: null, facts: ["Van laterale epicondyl naar de fibulakop; tegen varus."] },
     ] },
     { id: 'kuit-4', vak: 'bouw_en_bewegen', short: 'Kuit 4', title: 'Kuit van achteren: knieholte en diepe vaten', view: 'Dorsaal', W: 666, H: 694,
       ctx: 'knieholte en kuit met de zenuwen en vaten', items: [
