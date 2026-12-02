@@ -38,9 +38,11 @@ html.dark .submit-btn { color: #E5E5EA !important; }
 html.dark .back-btn:hover,
 html.dark .submit-btn:hover { background: rgba(255,255,255,0.10) !important; }
 
+/* .streak-wrap ligt (fixed, z-index 51) BOVENOP de header; in light mode is hij
+   transparant. Een donkere achtergrond hier dekte Menu/Inleveren af (2026-12-03). */
 html.dark .streak-wrap {
-  background: rgba(28,28,30,0.96) !important;
-  border-bottom-color: rgba(255,255,255,0.08) !important;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
 }
 html.dark .streak-bar-bg { background: #3A3A3C !important; }
 

@@ -825,6 +825,9 @@
       '#vumed-stats.vs-inbar{position:static;top:auto;right:auto;left:auto;transform:none;padding:0;border-radius:0;',
       '  background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;',
       '  pointer-events:auto;flex:0 0 auto;}',
+      /* html.dark #vumed-stats (hierboven) is specifieker dan .vs-inbar → grijs
+         boxje rond de hartjes in nachtmodus. Expliciet weer doorzichtig maken. */
+      'html.dark #vumed-stats.vs-inbar{background:none;box-shadow:none;}',
       '#streak-wrap .streak-inner{display:flex;align-items:center;gap:12px;}',
       '#streak-wrap .streak-inner .streak-bar-wrap{flex:1 1 auto;min-width:0;}',
       '#vumed-stats.vs-inbar .vs-tip{right:0;left:auto;}',
