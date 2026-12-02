@@ -2852,6 +2852,18 @@
     { no: 11, lat: "Sulcus nervi ulnaris", nl: "groeve voor de n. ulnaris", px: [568, 530], asked: null, facts: ["N. ulnaris ligt hier direct onder de huid."] },
     { no: 12, lat: "Epicondylus medialis humeri", nl: "mediale epicondyl", px: [568, 456], asked: null, facts: ["Oorsprong van de flexoren; golferselleboog."] },
     ] },
+    { id: 'elleboog-banden', vak: 'bouw_en_bewegen', short: 'Elleboogbanden', title: 'Banden en kapsel van de elleboog', view: 'Lateraal, mediaal en geopend (voor/achter)', W: 605, H: 687,
+      ctx: 'kapsel, collaterale banden en het geopende ellebooggewricht', items: [
+    { no: 1, lat: "Capsula articularis", nl: "gewrichtskapsel", px: [177, 112], asked: null, facts: ["Omvat humeroulnair, humeroradiaal en proximaal radioulnair gewricht samen."] },
+    { no: 2, lat: "Lig. collaterale radiale", nl: "radiale collaterale band", px: [211, 146], asked: null, facts: ["Van laterale epicondyl naar het lig. anulare; tegen varusstress."] },
+    { no: 3, lat: "Membrana synovialis", nl: "synoviaal vlies", px: [305, 442], asked: null, facts: ["Produceert gewrichtsvloeistof; ontstoken bij reumatoïde artritis."] },
+    { no: 4, lat: "Cartilago articularis", nl: "gewrichtskraakbeen", px: [305, 491], asked: null, facts: ["Hyalien kraakbeen zonder bloedvaten."] },
+    { no: 5, lat: "Pees van de m. biceps brachii", nl: "bicepspees", px: [353, 145], asked: null, facts: ["Aanhechting op de tuberositas radii; distale ruptuur geeft een 'Popeye'-zwelling proximaal."] },
+    { no: 6, lat: "Lig. anulare radii", nl: "ringband van de radius", px: [353, 98], asked: null, facts: ["Houdt het caput radii tegen de ulna; peuters kunnen er 'uitglippen' (pulled elbow)."] },
+    { no: 7, lat: "Lig. collaterale ulnare", nl: "ulnaire collaterale band", px: [420, 99], asked: null, facts: ["Belangrijkste stabilisator tegen valgus; gescheurd bij werpsporters."] },
+    { no: 8, lat: "Pees van de m. triceps brachii", nl: "tricepspees", px: [559, 158], asked: null, facts: ["Hecht aan het olecranon; enige strekker van de elleboog (n. radialis)."] },
+    { no: 9, lat: "Bursa subcutanea olecrani", nl: "bursa olecrani", px: [548, 286], asked: null, facts: ["Ontsteking door leunen of trauma: 'studentenelleboog'."] },
+    ] },
   ];
   window.ANATOMIE_PLATEN.forEach(p => p.items.forEach(it => { if (it.px) it.n = [it.px[0] / p.W * 100, it.px[1] / p.H * 100]; }));
 })();
