@@ -361,21 +361,22 @@ body.mode-snel .q-num-ai, body.mode-snel .chat-tab { display: none; }
 .m-seg { display: inline-flex; background: #F2F2F7; border-radius: 12px; padding: 4px; gap: 4px; }
 .m-seg button { border: none; background: none; border-radius: 9px; padding: 8px 14px; font-size: 13.5px; font-weight: 800; color: #6E6E73; cursor: pointer; }
 .m-seg button.on { background: #fff; color: #1C1C1E; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-.m-plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-.m-plate { position: relative; background: #fff; border: 2px solid #E3E3E8; box-shadow: 0 3px 0 #E6E6EC; border-radius: 16px; padding: 10px 10px 12px; text-align: left;
-  cursor: pointer; display: flex; flex-direction: column; gap: 4px; color: #1C1C1E; transition: border-color .15s, box-shadow .15s, transform .12s, opacity .15s; }
-.m-plate:hover { border-color: #1CB0F6; }
-.m-plate:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; }
-.m-plate:not(.on) { opacity: .55; }
-.m-plate.on { border-color: #1CB0F6; box-shadow: 0 3px 0 #B7E2FA; }
-.m-check { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: #E5E5EA; display: flex; align-items: center; justify-content: center; z-index: 1; }
-.m-plate.on .m-check { background: #1CB0F6; }
-.m-thumb { display: block; height: 110px; border-radius: 10px; background: #fff; overflow: hidden; margin-bottom: 4px; }
-.m-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.m-pt { font-weight: 900; font-size: 14px; line-height: 1.25; }
-.m-pm { font-size: 12px; font-weight: 700; color: #8E8E93; }
-.m-bar { height: 5px; border-radius: 3px; background: #F2F2F7; overflow: hidden; margin-top: 4px; }
-.m-bar i { display: block; height: 100%; background: #58CC02; border-radius: 3px; }
+.m-regions { display: flex; flex-direction: column; gap: 8px; }
+.m-reg { background: #fff; border: 2px solid #E3E3E8; border-radius: 16px; overflow: hidden; transition: border-color .15s; }
+.m-reg.on { border-color: #1CB0F6; }
+.m-reg-h { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; user-select: none; }
+.m-reg-t { font-weight: 900; font-size: 15px; } .m-reg-s { display: block; font-size: 12.5px; font-weight: 700; color: #8E8E93; margin-top: 1px; }
+.m-reg-bar { width: 90px; height: 6px; border-radius: 3px; background: #F2F2F7; overflow: hidden; } .m-reg-bar i { display: block; height: 100%; background: #58CC02; }
+.m-tick { width: 24px; height: 24px; border-radius: 8px; border: 2px solid #D1D1D6; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; cursor: pointer; }
+.m-tick.on { background: #1CB0F6; border-color: #1CB0F6; } .m-tick.part { background: #EBF7FF; border-color: #1CB0F6; }
+.m-chev { color: #AEAEB2; transition: transform .25s; } .m-reg.open .m-chev { transform: rotate(180deg); }
+.m-reg-list { display: none; padding: 0 14px 14px; flex-wrap: wrap; gap: 6px; } .m-reg.open .m-reg-list { display: flex; }
+.m-pl { border: 1.5px solid #E3E3E8; background: #F7F7FA; color: #6E6E73; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.m-pl.on { background: #EBF7FF; border-color: #1CB0F6; color: #0E7CB8; } .m-pl small { font-weight: 700; opacity: .7; margin-left: 4px; }
+@media (max-width: 520px) { .m-reg-bar { display: none; } .m-reg-h { grid-template-columns: auto 1fr auto; } }
+html.dark .m-reg { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; } html.dark .m-reg.on { border-color: #1CB0F6; }
+html.dark .m-pl { background: #3A3A3C; border-color: #48484A; color: #C7C7CC; } html.dark .m-pl.on { background: rgba(28,176,246,.18); color: #7FD0FF; }
+html.dark .m-tick { background: #3A3A3C; border-color: #636366; } html.dark .m-reg-bar { background: #3A3A3C; }
 .m-start { position: sticky; bottom: 0; padding: 18px 0 10px; margin-top: 10px; background: linear-gradient(transparent, #fff 30%); }
 .m-btn { width: 100%; border: none; border-radius: 16px; padding: 15px 18px; font-size: 16px; font-weight: 900; letter-spacing: .02em; text-transform: uppercase;
   cursor: pointer; color: #fff; background: #58CC02; box-shadow: 0 4px 0 #46A302; transition: transform .1s, box-shadow .1s; }
@@ -385,8 +386,8 @@ body.mode-snel .q-num-ai, body.mode-snel .chat-tab { display: none; }
 .m-ld input { width: 17px; height: 17px; accent-color: #1CB0F6; } .m-ld small { color: #8E8E93; font-weight: 600; }
 html.dark .m-ld { color: #EBEBF0; }
 .m-note { font-size: 12.5px; font-weight: 700; color: #8E8E93; text-align: center; margin-top: 8px; min-height: 1em; }
-html.dark .m-mode, html.dark .m-plate { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; box-shadow: 0 3px 0 #1C1C1E; }
-html.dark .m-mode.on, html.dark .m-plate.on { border-color: #1CB0F6; background: rgba(28,176,246,.12); }
+html.dark .m-mode { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; box-shadow: 0 3px 0 #1C1C1E; }
+html.dark .m-mode.on { border-color: #1CB0F6; background: rgba(28,176,246,.12); }
 html.dark .m-mode-ic, html.dark .m-seg, html.dark .m-bar { background: #3A3A3C; }
 html.dark .m-seg button.on { background: #2C2C2E; color: #fff; }
 html.dark .m-mode-d { color: #C7C7CC; }
@@ -469,8 +470,8 @@ html.dark .ex-list li.hov { background: rgba(28,176,246,.15); }
     <div class="m-seg" id="m-type"></div>
   </div>
   <label class="m-ld" id="m-ld-wrap"><input type="checkbox" id="m-ld"> Alleen leerdoelen <small id="m-ld-n"></small></label>
-  <div class="m-sec"><span>Platen</span><button id="m-all"></button></div>
-  <div class="m-plates" id="m-plates"></div>
+  <div class="m-sec"><span>Onderwerpen</span><button id="m-all"></button></div>
+  <div class="m-regions" id="m-plates"></div>
   <div class="m-start"><button class="m-btn" id="m-start">Start</button><div class="m-note" id="m-note"></div></div>
 </main>
 <main class="exam-main" id="quiz">
@@ -1126,11 +1127,43 @@ function exGo(i) {
   if (i < 0 || i >= EX.list.length) return;
   EX.i = i; EX.pin = 0; document.getElementById('ex-tip').classList.remove('show'); renderExplore();
 }
+// Regio's: platen gegroepeerd per lichaamsdeel (eerste passende regel wint)
+const REGIO_REGELS = [
+  ['Wervelkolom en rug', /atlas|halswervel|cranio|prevertebr|scaleni|wervel|sacrum|rugspier|erector|transverso|suboccip|ruggenmerg|sympathicus/],
+  ['Thoraxwand', /thorax-skelet|ribgewricht|borstwand|serratus|n-intercostalis|mamma|romp-skelet/],
+  ['Schouder en bovenarm', /humerus|schouder|borst-pectoralis|bovenarm|rug-oppervlakkig/],
+  ['Elleboog en onderarm', /elleboog|radius|onderarm/],
+  ['Hand en pols', /^hand|pols|vinger/],
+  ['Zenuwen en vaten van de arm', /^arm-/],
+  ['Heup, bil en plexus lumbalis', /heup|^bil|buik-achterwand|lumbale|plexus-lumbosacralis/],
+  ['Dij', /^dij|femur/],
+  ['Knie, onderbeen en kuit', /knie|tibia|onderbeen|kuit/],
+  ['Voet en enkel', /voet|enkel/],
+  ['Zenuwen en vaten van het been', /^been-/],
+  ['Hart', /hart|kransvat|pericard|atrium|ventric|septum|thorax-dwars/],
+  ['Nier', /^nier/],
+  ['Longen en mediastinum', /long|mediastinum|thymus|thorax-zenuwen|oesophagus|aorta-thoracica|azygos/],
+  ['Larynx, farynx en mond', /larynx|farynx|gehemelte-mond|speeksel|neusholte-bij/],
+  ['Buikwand en lies', /buikwand|lieskanaal|achterste-buikwand|diafragma|gerefereerde/],
+  ['Schedel en kaak', /schedel|mandibula|kaak|gebit/],
+  ['Gezicht, mond en tong', /mimische|kauw|pterygoid|mondbodem|tong|parotis/],
+  ['Oog, oor en neus', /^oog|orbita|traan|^oor|middenoor|neus|fossa-ptery/],
+  ['Hals', /hals|suprahyoid|schildklier|bijschildklier|a-subclavia|carotis|a-maxillaris/],
+  ['Hersenen en zenuwen', /hersen|sinus-durae|willisi|hoofd-huid|ganglia|glossophar/],
+  ['Bekken en bekkenbodem', /bekken|rectum/],
+  ['Perineum', /perineum/],
+  ['Geslachtsorganen', /uterus|testis|urethra/],
+  ['Buikorganen en vaten', /arterien-|aorta|bijnier|venen|vena-|buikorganen|bursa|foramen|galweg|lever|jejunum|colon|sagittaal-buik|transversaal|autonoom|plexus/],
+];
+const regioVan = p => (REGIO_REGELS.find(([, re]) => re.test(p.id)) || ['Overig'])[0];
+const REGIOS = (() => { const m = new Map(); PLATES.forEach(p => { const r = regioVan(p); if (!m.has(r)) m.set(r, []); m.get(r).push(p); }); const volg = n => { const i = REGIO_REGELS.findIndex(r => r[0] === n); return i < 0 ? 999 : i; }; return [...m.entries()].sort((x, y) => volg(x[0]) - volg(y[0])); })();
+let openRegio = null;
 const TYPES = [{ id: 'mix', name: 'Door elkaar' }, { id: 'mc', name: 'Benoem' }, { id: 'pick', name: 'Wijs aan' }];
 let menu = Object.assign({ mode: 'oefen', type: 'mix', sel: PLATES.map(p => p.id) }, loadJ(MENU_KEY, {}));
 menu.sel = menu.sel.filter(id => PLATES.some(p => p.id === id));
 if (!menu.sel.length) menu.sel = PLATES.map(p => p.id);
 
+const keepScroll = fn => { const y = window.scrollY; fn(); window.scrollTo(0, y); };
 function showMenu() {
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
   document.getElementById('results-overlay').classList.remove('show');
@@ -1154,14 +1187,17 @@ function showMenu() {
   document.getElementById('m-type').innerHTML = TYPES.map(t => `<button class="${menu.type === t.id ? 'on' : ''}" data-id="${t.id}">${t.name}</button>`).join('');
   const allOn = menu.sel.length === PLATES.length;
   document.getElementById('m-all').textContent = allOn ? 'Niets selecteren' : 'Alles selecteren';
-  document.getElementById('m-plates').innerHTML = PLATES.map(p => {
-    const on = menu.sel.includes(p.id), b = best[p.id];
-    return `<button class="m-plate ${on ? 'on' : ''}" data-id="${p.id}">
-      <span class="m-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span class="m-thumb"><img src="anatomie/platen/${p.id}/basis.webp" alt="" loading="lazy"></span>
-      <span class="m-pt">${p.short}</span>
-      <span class="m-pm">${p.items.length} structuren${b != null ? ` · beste ${b}%` : ''}</span>
-      <span class="m-bar"><i style="width:${b || 0}%"></i></span></button>`;
+  const vink = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  document.getElementById('m-plates').innerHTML = REGIOS.map(([naam, ps], ri) => {
+    const nOn = ps.filter(p => menu.sel.includes(p.id)).length, nItems = ps.reduce((a, p) => a + p.items.length, 0);
+    const beh = Math.round(ps.reduce((a, p) => a + (best[p.id] || 0) * p.items.length, 0) / nItems);
+    const st = nOn === ps.length ? 'on' : nOn ? 'part' : '';
+    return `<div class="m-reg ${nOn ? 'on' : ''} ${openRegio === naam ? 'open' : ''}" data-r="${ri}">
+      <div class="m-reg-h"><span class="m-tick ${st}" data-tick="${ri}">${st === 'on' ? vink : st === 'part' ? '<i style="width:10px;height:3px;border-radius:2px;background:#1CB0F6"></i>' : ''}</span>
+        <span><span class="m-reg-t">${naam}</span><span class="m-reg-s">${ps.length} ${ps.length === 1 ? 'plaat' : 'platen'} · ${nItems} structuren${nOn && nOn < ps.length ? ` · ${nOn} gekozen` : ''}${beh ? ` · ${beh}% beheerst` : ''}</span></span>
+        <span class="m-reg-bar"><i style="width:${beh}%"></i></span>
+        <svg class="m-chev" width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="m-reg-list">${ps.map(p => `<button class="m-pl ${menu.sel.includes(p.id) ? 'on' : ''}" data-id="${p.id}">${p.short}${best[p.id] != null ? `<small>${best[p.id]}%</small>` : ''}</button>`).join('')}</div></div>`;
   }).join('');
   const n = PLATES.filter(p => menu.sel.includes(p.id)).reduce((a, p) => a + vraagbaar(p).length, 0);
   const nBuiten = PLATES.reduce((a, p) => a + p.items.filter(it => it.buitenLeerdoel).length, 0);
@@ -1177,9 +1213,14 @@ function showMenu() {
   // events
   document.querySelectorAll('.m-mode').forEach(b => b.onclick = () => { menu.mode = b.dataset.id; saveJ(MENU_KEY, menu); showMenu(); });
   document.querySelectorAll('#m-type button').forEach(b => b.onclick = () => { menu.type = b.dataset.id; saveJ(MENU_KEY, menu); showMenu(); });
-  document.querySelectorAll('.m-plate').forEach(b => b.onclick = () => {
-    const id = b.dataset.id; menu.sel = menu.sel.includes(id) ? menu.sel.filter(x => x !== id) : menu.sel.concat(id); saveJ(MENU_KEY, menu); showMenu();
+  document.querySelectorAll('.m-pl').forEach(b => b.onclick = () => {
+    const id = b.dataset.id; menu.sel = menu.sel.includes(id) ? menu.sel.filter(x => x !== id) : menu.sel.concat(id); saveJ(MENU_KEY, menu); keepScroll(showMenu);
   });
+  document.querySelectorAll('.m-tick').forEach(t => t.onclick = ev => {
+    ev.stopPropagation(); const ids = REGIOS[+t.dataset.tick][1].map(p => p.id); const alle = ids.every(id => menu.sel.includes(id));
+    menu.sel = alle ? menu.sel.filter(id => !ids.includes(id)) : [...new Set(menu.sel.concat(ids))]; saveJ(MENU_KEY, menu); keepScroll(showMenu);
+  });
+  document.querySelectorAll('.m-reg-h').forEach(h => h.onclick = () => { const naam = REGIOS[+h.parentNode.dataset.r][0]; openRegio = openRegio === naam ? null : naam; keepScroll(showMenu); });
   document.getElementById('m-all').onclick = () => { menu.sel = allOn ? [] : PLATES.map(p => p.id); saveJ(MENU_KEY, menu); showMenu(); };
   btn.onclick = () => {
     if (menu.mode === 'verken') return startExplore(PLATES.filter(p => menu.sel.includes(p.id)));
