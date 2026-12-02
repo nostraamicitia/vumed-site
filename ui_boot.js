@@ -20,9 +20,9 @@
  *                Supabase/netwerk-fouten naar nette Nederlandse zinnen.
  *  7. Husselen — meerkeuze-, dropdown- en sleepopties in willekeurige
  *                volgorde bij elke paginalaad (goede antwoord stond vaak boven).
- *  8. Laadbalk — bij trage verbinding: tik je op een interne link en laat de
- *                volgende pagina > 350 ms op zich wachten, dan loopt er een
- *                blauw balkje bovenin zodat je ziet dat er iets gebeurt.
+ *  8. Laden   — tik je op een interne link en laat de volgende pagina op
+ *                zich wachten: na 350 ms een blauw balkje bovenin, na 900 ms
+ *                een laadscherm met lopende ECG-lijn (stijl van 404.html).
  *  9. Bron     — ?src=wa-jaar1 (of utm_source) in de link wordt onthouden
  *                (eerste bron wint, 30 dagen) en na inloggen één keer naar
  *                Supabase gestuurd (rpc set_signup_source → signup_sources).
@@ -312,32 +312,63 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', shuffleOnLoad); else shuffleOnLoad();
 })();
 
-/* ── 8. Laadbalk bij trage navigatie ─────────────────────────────────────── */
+/* ── 8. Laadbalk + laadscherm bij trage navigatie ─────────────────────────
+ * Tik je op een interne link en laat de volgende pagina op zich wachten:
+ *   > 350 ms → blauw balkje bovenin
+ *   > 900 ms → laadscherm (zelfde ECG-stijl als 404.html) met lopende hartslag
+ * Ook aan te roepen vanuit code: window.vumedLoading() vlak vóór location.href = …
+ */
 (function () {
   'use strict';
-  var d = document, timer = null, bar = null;
-  function ensureBar() {
-    if (bar) return bar;
+  var d = document, timer = null, t2 = null, bar = null, ov = null;
+  var ECG = 'M0 40 H30 L36 34 L42 40 H52 L58 8 L66 62 L72 40 H86 L94 32 L104 40 H120 L126 34 L132 40 H142 L148 8 L156 62 L162 40 H176 L184 32 L194 40 H210 L216 34 L222 40 H232 L238 8 L246 62 L252 40 H266 L274 32 L284 40 H300';
+  function ensure() {
+    if (bar) return;
     var st = d.createElement('style');
     st.textContent =
-      '#vm-navbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:2147483600;pointer-events:none;' +
+      '#vm-navbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:2147483601;pointer-events:none;' +
       'background:linear-gradient(90deg,#1CB0F6,#2BBDFF);box-shadow:0 0 8px rgba(28,176,246,.7);' +
       'transition:width 8s cubic-bezier(.1,.7,.2,1),opacity .2s;opacity:0;padding-top:env(safe-area-inset-top);background-clip:content-box}' +
-      '#vm-navbar.on{opacity:1;width:92%}';
+      '#vm-navbar.on{opacity:1;width:92%}' +
+      '#vm-load{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;' +
+      'background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);' +
+      'opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;font-family:Nunito,Arial,sans-serif;color:#6E6E73}' +
+      'html.dark #vm-load{background:rgba(0,0,0,.92);color:#98989D}' +
+      '#vm-load.on{opacity:1;visibility:visible;transition:opacity .25s ease}' +
+      '#vm-load svg{display:block;width:320px;max-width:80vw;height:auto;aspect-ratio:300/70;flex:none;overflow:visible;' +
+      '-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
+      '#vm-load .bg{fill:none;stroke:#1CB0F6;stroke-opacity:.14;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}' +
+      '#vm-load .fg{fill:none;stroke:#1CB0F6;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;' +
+      'stroke-dasharray:.28 .72;stroke-dashoffset:1;filter:drop-shadow(0 2px 6px rgba(28,176,246,.45));animation:vmEcg 1.6s linear infinite}' +
+      '#vm-load .txt{margin-top:18px;font-size:14px;font-weight:800;letter-spacing:.3px}' +
+      '#vm-load .txt i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1CB0F6;margin-right:8px;vertical-align:1px;animation:vmBeat 1.6s ease-in-out infinite}' +
+      '@keyframes vmEcg{to{stroke-dashoffset:0}}' +
+      '@keyframes vmBeat{0%,100%{transform:scale(1);opacity:.6}15%{transform:scale(1.5);opacity:1}}' +
+      '@media (prefers-reduced-motion:reduce){#vm-load .fg{animation:none;stroke-dasharray:none}#vm-load .txt i{animation:none}}';
     (d.head || d.documentElement).appendChild(st);
     bar = d.createElement('div'); bar.id = 'vm-navbar';
+    ov = d.createElement('div'); ov.id = 'vm-load';
+    ov.setAttribute('role', 'status'); ov.setAttribute('aria-live', 'polite');
+    ov.innerHTML = '<svg viewBox="0 0 300 70" aria-hidden="true"><path class="bg" d="' + ECG + '"/>' +
+      '<path class="fg" pathLength="1" d="' + ECG + '"/></svg><div class="txt"><i></i>Even laden\u2026</div>';
     d.documentElement.appendChild(bar);
-    return bar;
+    d.documentElement.appendChild(ov);
   }
   function start() {
-    clearTimeout(timer);
+    clearTimeout(timer); clearTimeout(t2);
     timer = setTimeout(function () {
-      var b = ensureBar();
-      b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+      ensure();
+      bar.classList.remove('on'); void bar.offsetWidth; bar.classList.add('on');
+      t2 = setTimeout(function () { ov.classList.add('on'); }, 550);
       timer = setTimeout(stop, 20000);   // vangnet als er toch niet genavigeerd wordt
     }, 350);
   }
-  function stop() { clearTimeout(timer); if (bar) bar.classList.remove('on'); }
+  function stop() {
+    clearTimeout(timer); clearTimeout(t2);
+    if (bar) bar.classList.remove('on');
+    if (ov) ov.classList.remove('on');
+  }
+  window.vumedLoading = start;
   d.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -350,9 +381,9 @@
     // pas starten nadat andere click-handlers konden ingrijpen (preventDefault)
     setTimeout(function () { if (!e.defaultPrevented) start(); }, 0);
   }, false);
-  // terug via bfcache / navigatie geannuleerd → balk weg
-  window.addEventListener('pageshow', stop);
-  window.addEventListener('pagehide', function () { clearTimeout(timer); });
+  // terug via bfcache / navigatie geannuleerd → balk en scherm weg
+  window.addEventListener('pageshow', function (e) { if (e.persisted) stop(); });
+  window.addEventListener('pagehide', function () { clearTimeout(timer); clearTimeout(t2); });
 })();
 
 /* 9. Bron van aanmelding (campagnemeting) ─────────────────────────────── */
