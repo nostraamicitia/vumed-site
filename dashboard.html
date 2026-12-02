@@ -1496,6 +1496,31 @@ function render() {
   // → reopen that tab instead of the default Pad.
   var h = (location.hash || '').replace('#', '');
   if (h === 'opgeslagen' || h === 'fouten') switchTab(h);
+  else jumpToCurrentSubject(cur.subject);
+}
+
+// Open de Pad direct op het huidige vak (volgens de blokkalender), zodat je niet
+// elke keer naar beneden hoeft te scrollen. Eén keer per paginabezoek, en nooit
+// als de gebruiker zelf al gescrold heeft.
+let _dashJumped = false;
+function jumpToCurrentSubject(subject) {
+  if (_dashJumped) return;
+  const sc = document.querySelector('.main-content');
+  const m = MISSIONS[subject];
+  if (!sc || !m) { _dashJumped = true; return; }
+  const go = () => {
+    if (_dashJumped) return;
+    if (sc.scrollTop > 0) { _dashJumped = true; return; }   // gebruiker scrolde al
+    const el = document.getElementById('subj-' + m.subj_slug);
+    if (!el) return;
+    _dashJumped = true;
+    const tabs = document.querySelector('.hero-tabs');
+    const pad = 56 + (tabs ? tabs.offsetHeight : 0) + 12;   // onder de sticky tabbalk
+    const y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - pad;
+    if (y > 0) sc.scrollTop = y;
+  };
+  requestAnimationFrame(() => requestAnimationFrame(go));
+  setTimeout(go, 300);   // rAF is throttled in achtergrond-tabs
 }
 
 // The tabs bar is sticky; as you scroll the Pad, recolour it to match whichever

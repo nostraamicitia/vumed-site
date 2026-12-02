@@ -3165,6 +3165,24 @@ function prettyExamKey(k) {
   return k.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 }
 
+/* Huidig vak volgens blockcalendar.json (zelfde regels als dashboard.html computeCurrent):
+   lopend blok → anders eerstvolgend → anders laatst afgelopen. */
+function currentBlockSubject(cal, yr) {
+  if (!cal) return null;
+  const now = new Date();
+  const ay = (now.getMonth() + 1) >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+  const res = (mmdd) => { const p = mmdd.split('-'); const m = +p[0], d = +p[1]; return new Date(m >= 8 ? ay : ay + 1, m - 1, d); };
+  const starts = cal.block_starts || [], subs = cal[yr] || [];
+  let blocks = [];
+  for (let i = 0; i < Math.min(starts.length, subs.length); i++) if (subs[i]) blocks.push({ subject: subs[i], start: res(starts[i]) });
+  blocks.sort((a, b) => a.start - b.start);
+  const yearEnd = res(cal.year_end || '06-30');
+  blocks.forEach((b, i) => { b.end = i + 1 < blocks.length ? blocks[i + 1].start : yearEnd; });
+  const act = blocks.find(b => b.start <= now && now < b.end); if (act) return act.subject;
+  const up = blocks.find(b => b.start > now); if (up) return up.subject;
+  return blocks.length ? blocks[blocks.length - 1].subject : null;
+}
+
 function SubjectCard({ subject, completedExams, onExamSelect, meta, custom, subjInfo, progressByKey, savedList, loggedIn }) {
   const col = subjColor(subject.name);
   // Which header panel is open: null | "inzicht" | "saved" | "fouten" (tab-like, one at a time).
@@ -3196,7 +3214,7 @@ function SubjectCard({ subject, completedExams, onExamSelect, meta, custom, subj
 
   if (subject.minoren) {
     return (
-      <div style={{ ...S.card, padding: 0, overflow: "hidden" }} className="subject-card">
+      <div style={{ ...S.card, padding: 0, overflow: "hidden", scrollMarginTop: 122 }} className="subject-card" data-subject={subject.name}>
         <div style={{ background: col.bg, padding: "18px 24px", borderRadius: "20px 20px 0 0" }}>
           <SubjectIcon icon={col.icon} size={24} color="#fff" />
           <span style={{ color: "#fff", fontWeight: 800, fontSize: 18 }}>{subject.name}</span>
@@ -3223,7 +3241,7 @@ function SubjectCard({ subject, completedExams, onExamSelect, meta, custom, subj
   // translucent background off the other two (see the .subj-pill rules).
   const pillClass = (key) => "insights-btn subj-pill" + (openPanel === key ? " on" : "");
   return (
-    <div style={{ ...S.card, padding: 0, overflow: "hidden" }} className="subject-card">
+    <div style={{ ...S.card, padding: 0, overflow: "hidden", scrollMarginTop: 122 }} className="subject-card" data-subject={subject.name}>
       {/* Colored header */}
       <div className="subj-head" style={{ background: col.bg, padding: "18px 24px 16px", borderRadius: "20px 20px 0 0", display: "flex", alignItems: "center", gap: 10, justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
@@ -4323,6 +4341,7 @@ function App() {
   const [subjIdx, setSubjIdx]           = React.useState({});   // subject name → {subj_slug, exam_keys}
   const [progressByKey, setProgressByKey] = React.useState({}); // exam_key → answered map (for Foutenreview)
   const [savedList, setSavedList]       = React.useState([]);   // [{exam_key,qnum}] (for Opgeslagen)
+  const [curSubject, setCurSubject]     = React.useState(undefined); // undefined = laden, null = onbekend
 
   React.useEffect(() => {
     fetch('subjects_meta.json', { cache: 'no-store' })
@@ -4337,6 +4356,15 @@ function App() {
       .then(r => r.json())
       .then(setSubjIdx)
       .catch(() => {});
+    // Huidig vak (blokkalender) → de pagina opent direct op dat vak.
+    fetch('blockcalendar.json')
+      .then(r => r.json())
+      .then(cal => {
+        let yr = 'year1';
+        try { yr = localStorage.getItem('vumed_study_year') || 'year1'; } catch (e) {}
+        setCurSubject(currentBlockSubject(cal, yr));
+      })
+      .catch(() => setCurSubject(null));
   }, []);
 
   // Load the data behind the per-subject "Opgeslagen" / "Foutenreview" buttons:
@@ -4478,24 +4506,30 @@ function App() {
   React.useEffect(() => {
     const y = _savedScroll.current;
     if (!y || y <= 0) {
-      // Verse binnenkomst (geen bewaarde scrollpositie): start op het studiejaar
-      // van het account (localStorage vumed_study_year, gesynct door dashboard).
+      // Verse binnenkomst (geen bewaarde scrollpositie): open direct op het huidige
+      // vak volgens de blokkalender (studiejaar uit localStorage vumed_study_year,
+      // gesynct door dashboard). Lukt dat niet, dan op het studiejaar.
       if (_yearJumped.current) return;
+      if (curSubject === undefined) return;   // blokkalender nog aan het laden
       let n = null;
       try { n = parseInt(String(localStorage.getItem('vumed_study_year') || '').replace('year', ''), 10); } catch (e) {}
-      if (!(n >= 2 && n <= 3)) { _yearJumped.current = true; return; }   // jaar 1 = bovenaan
       // Zelf-guardende sprong; timer wordt bewust NIET opgeruimd — de cleanup
       // draait al bij de eerste completedExams-statewissel en zou hem annuleren.
       const jump = () => {
         if (_yearJumped.current) return;
         const r = document.getElementById('root');
         if (r && r.scrollTop > 0) { _yearJumped.current = true; return; } // gebruiker scrolde al
-        const el = document.getElementById('section-Jaar-' + n);
-        if (el) {
-          _yearJumped.current = true;
-          el.scrollIntoView({ behavior: 'auto', block: 'start' });
-          setActiveYear('Jaar ' + n);
+        let el = null;
+        if (curSubject) {
+          const cards = document.querySelectorAll('.subject-card[data-subject]');
+          for (const c of cards) if (c.getAttribute('data-subject') === curSubject) { el = c; break; }
         }
+        if (!el && n >= 2 && n <= 3) el = document.getElementById('section-Jaar-' + n);
+        if (!el) { _yearJumped.current = true; return; }
+        _yearJumped.current = true;
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        const sec = el.closest('section[id^="section-Jaar-"]');
+        if (sec) setActiveYear(sec.id.replace('section-', '').replace('-', ' '));
       };
       requestAnimationFrame(() => requestAnimationFrame(jump));
       setTimeout(jump, 300);   // rAF is throttled in achtergrond-tabs
@@ -4511,7 +4545,7 @@ function App() {
     // Fallback in case layout still shifting
     const t = setTimeout(doScroll, 300);
     return () => clearTimeout(t);
-  }, [completedExams]);
+  }, [completedExams, curSubject]);
 
   async function signOut() {
     const sb = getSB();
