@@ -1,7 +1,7 @@
 /* Anatomie-platen gefilterd op de leerdoelen (itemlijsten uit de practicumhandleidingen op Canvas,
    en voor Bouw en Bewegen de vakbrede "Itemlijst anatomie").
-   Laad dit NA anatomie_platen.js: het haalt per plaat de structuren weg die niet in de itemlijst
-   van dat vak staan. Wel gehouden: de bloedvoorziening, innervatie en lymfedrainage van genoemde
+   Laad dit NA anatomie_platen.js: het markeert per plaat de structuren die niet in de itemlijst
+   van dat vak staan (it.buitenLeerdoel); ze worden alleen weggelaten als 'Alleen leerdoelen' in het menu aan staat. Wel gehouden: de bloedvoorziening, innervatie en lymfedrainage van genoemde
    organen en de porto-cavale/cavo-cavale anastomosen, omdat de itemlijsten die expliciet als leerstof noemen.
    Een plaat die hier niet staat, blijft heel. Een plaat die na filteren leeg is, verdwijnt.
    Bronnen (per vak):
@@ -241,7 +241,8 @@
   var P = window.ANATOMIE_PLATEN || [];
   P.forEach(function (p) {
     var weg = NIET_IN_LEERDOELEN[p.id];
-    if (weg && weg.length) p.items = p.items.filter(function (it) { return weg.indexOf(it.lat) < 0; });
+    // niet meer weghalen: alles blijft gevraagd; buiten de itemlijst krijgt een markering (filter is een schakelaar in het menu)
+    if (weg && weg.length) p.items.forEach(function (it) { if (weg.indexOf(it.lat) >= 0) it.buitenLeerdoel = true; });
     var tel = IN_TENTAMENVRAGEN[p.id] || {};
     p.items.forEach(function (it) { if (it.asked == null && tel[it.lat]) it.asked = tel[it.lat]; });
   });

@@ -10,7 +10,7 @@
 <script>(function(){var d=localStorage.getItem('vumed_theme')==='dark',e=document.documentElement;if(d)e.classList.add('dark');e.style.colorScheme=d?'dark':'light';})()</script>
 <script src="openai_config.js"></script>
 <script src="anatomie_platen.js?v=89"></script>
-<script src="anatomie_leerdoelen.js?v=4"></script>
+<script src="anatomie_leerdoelen.js?v=5"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
@@ -381,6 +381,9 @@ body.mode-snel .q-num-ai, body.mode-snel .chat-tab { display: none; }
   cursor: pointer; color: #fff; background: #58CC02; box-shadow: 0 4px 0 #46A302; transition: transform .1s, box-shadow .1s; }
 .m-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #46A302; }
 .m-btn:disabled { opacity: .45; cursor: default; transform: none; }
+.m-ld { display: flex; align-items: center; gap: 8px; margin: 16px 2px 0; font-size: 14px; font-weight: 700; color: #3C3C43; cursor: pointer; }
+.m-ld input { width: 17px; height: 17px; accent-color: #1CB0F6; } .m-ld small { color: #8E8E93; font-weight: 600; }
+html.dark .m-ld { color: #EBEBF0; }
 .m-note { font-size: 12.5px; font-weight: 700; color: #8E8E93; text-align: center; margin-top: 8px; min-height: 1em; }
 html.dark .m-mode, html.dark .m-plate { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; box-shadow: 0 3px 0 #1C1C1E; }
 html.dark .m-mode.on, html.dark .m-plate.on { border-color: #1CB0F6; background: rgba(28,176,246,.12); }
@@ -465,6 +468,7 @@ html.dark .ex-list li.hov { background: rgba(28,176,246,.15); }
     <div class="m-sec">Soort vragen</div>
     <div class="m-seg" id="m-type"></div>
   </div>
+  <label class="m-ld" id="m-ld-wrap"><input type="checkbox" id="m-ld"> Alleen leerdoelen <small id="m-ld-n"></small></label>
   <div class="m-sec"><span>Platen</span><button id="m-all"></button></div>
   <div class="m-plates" id="m-plates"></div>
   <div class="m-start"><button class="m-btn" id="m-start">Start</button><div class="m-note" id="m-note"></div></div>
@@ -1136,6 +1140,7 @@ function showMenu() {
   document.documentElement.style.setProperty('--vak', col[0]); document.documentElement.style.setProperty('--vakd', col[1]);
   const best = loadJ(BEST_KEY, {});
   const nItems = PLATES.reduce((a, p) => a + p.items.length, 0);
+  const vraagbaar = p => p.items.filter(it => !(menu.ld && it.buitenLeerdoel));
   const mastery = Math.round(PLATES.reduce((a, p) => a + (best[p.id] || 0) * p.items.length, 0) / nItems);
   document.getElementById('m-title').textContent = VAK_NAMES[VAK] || 'Alle platen';
   document.getElementById('m-sub').textContent = `${PLATES.length} ${PLATES.length === 1 ? 'plaat' : 'platen'} · ${nItems} structuren`;
@@ -1158,7 +1163,12 @@ function showMenu() {
       <span class="m-pm">${p.items.length} structuren${b != null ? ` · beste ${b}%` : ''}</span>
       <span class="m-bar"><i style="width:${b || 0}%"></i></span></button>`;
   }).join('');
-  const n = PLATES.filter(p => menu.sel.includes(p.id)).reduce((a, p) => a + p.items.length, 0);
+  const n = PLATES.filter(p => menu.sel.includes(p.id)).reduce((a, p) => a + vraagbaar(p).length, 0);
+  const nBuiten = PLATES.reduce((a, p) => a + p.items.filter(it => it.buitenLeerdoel).length, 0);
+  const ldWrap = document.getElementById('m-ld-wrap'); ldWrap.style.display = nBuiten && menu.mode !== 'verken' ? '' : 'none';
+  document.getElementById('m-ld').checked = !!menu.ld;
+  document.getElementById('m-ld-n').textContent = `(${nBuiten} ${nBuiten === 1 ? 'structuur valt' : 'structuren vallen'} buiten de itemlijst)`;
+  document.getElementById('m-ld').onchange = e => { menu.ld = e.target.checked; saveJ(MENU_KEY, menu); showMenu(); };
   const btn = document.getElementById('m-start');
   btn.disabled = !n;
   const nSel = PLATES.filter(p => menu.sel.includes(p.id)).length;
@@ -1174,7 +1184,7 @@ function showMenu() {
   btn.onclick = () => {
     if (menu.mode === 'verken') return startExplore(PLATES.filter(p => menu.sel.includes(p.id)));
     const entries = [];
-    PLATES.filter(p => menu.sel.includes(p.id)).forEach(p => p.items.forEach(it => entries.push({ plate: p, it })));
+    PLATES.filter(p => menu.sel.includes(p.id)).forEach(p => vraagbaar(p).forEach(it => entries.push({ plate: p, it })));
     startRun(entries, menu.mode, menu.type);
   };
   window.scrollTo(0, 0);
