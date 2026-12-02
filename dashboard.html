@@ -1536,7 +1536,7 @@ function initStickyTabs(defaultGrad) {
     if (!document.getElementById('pane-pad').classList.contains('active')) return;
     const tr = tabs.getBoundingClientRect();
     tabs.classList.toggle('is-stuck', tr.top <= 57);        // pinned → show the backdrop
-    const line = tr.bottom + 8;                              // just below the sticky bar
+    const line = tr.bottom + 24;                             // just below the sticky bar (> jump-offset van 12px)
     const secs = document.querySelectorAll('#pane-pad .psubject[data-grad]');
     let grad = null;
     for (const s of secs) {
