@@ -10,7 +10,7 @@
 <script>(function(){var d=localStorage.getItem('vumed_theme')==='dark',e=document.documentElement;if(d)e.classList.add('dark');e.style.colorScheme=d?'dark':'light';})()</script>
 <script src="openai_config.js"></script>
 <script src="anatomie_platen.js?v=89"></script>
-<script src="anatomie_leerdoelen.js?v=5"></script>
+<script src="anatomie_leerdoelen.js?v=6"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
@@ -427,6 +427,12 @@ body.mode-verken .exam-main { max-width: 1120px; }
 .ex-list li.hov { background: #EBF7FF; }
 .ex-list li.on { background: #1CB0F6; color: #fff; } .ex-list li.on em { color: rgba(255,255,255,.85); }
 .ex-no { min-width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11.5px; flex-shrink: 0; }
+.ex-list li.extra { opacity: .55; }
+.ex-tag { margin-left: auto; align-self: center; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #3A9200; background: #E8F8DD; border-radius: 6px; padding: 2px 6px; }
+.ex-list li.on .ex-tag { color: #fff; background: rgba(255,255,255,.25); }
+.ex-ld { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #3A9200; background: #E8F8DD; border-radius: 8px; padding: 3px 9px; }
+.ex-ld.x { color: #8E8E93; background: #F2F2F7; }
+html.dark .ex-tag, html.dark .ex-ld { background: rgba(88,204,2,.18); color: #8EE05A; } html.dark .ex-ld.x { background: #3A3A3C; color: #C7C7CC; }
 .ex-tip { position: fixed; pointer-events: none; z-index: 300; background: rgba(28,28,30,.93); color: #fff; padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 800;
   max-width: 280px; line-height: 1.3; transform: translate(16px, 14px); opacity: 0; transition: opacity .12s; }
 .ex-tip.show { opacity: 1; } .ex-tip em { display: block; font-style: normal; font-weight: 600; opacity: .8; font-size: 12px; }
@@ -469,7 +475,7 @@ html.dark .ex-list li.hov { background: rgba(28,176,246,.15); }
     <div class="m-sec">Soort vragen</div>
     <div class="m-seg" id="m-type"></div>
   </div>
-  <label class="m-ld" id="m-ld-wrap"><input type="checkbox" id="m-ld"> Alleen leerdoelen <small id="m-ld-n"></small></label>
+  <label class="m-ld" id="m-ld-wrap"><input type="checkbox" id="m-ld"> Alleen tentamenstof <small id="m-ld-n"></small></label>
   <div class="m-sec"><span>Onderwerpen</span><button id="m-all"></button></div>
   <div class="m-regions" id="m-plates"></div>
   <div class="m-start"><button class="m-btn" id="m-start">Start</button><div class="m-note" id="m-note"></div></div>
@@ -1056,12 +1062,14 @@ function startExplore(list, startId) {
   document.getElementById('results-overlay').classList.remove('show');
   renderExplore(); window.scrollTo(0, 0);
 }
+const LIJST = !!(window.ANATOMIE_ITEMLIJST && window.ANATOMIE_ITEMLIJST[VAK]);
 const twinsOf = no => { const it = byNo(no); return it ? ITEMS.filter(o => same(o, it)).map(o => o.no) : []; };
 function exCardHTML() {
   if (!EX.pin) return `<h3>${PLATE.title}</h3><div class="ex-nl">${PLATE.view}</div>${PLATE.ctx ? `<p class="ex-ctx" style="margin-top:6px">${PLATE.ctx[0].toUpperCase() + PLATE.ctx.slice(1)}.</p>` : ''}
     <p class="ex-ctx" style="margin-top:6px">Beweeg over een structuur om te zien wat het is; klik voor uitleg.</p>`;
   const it = byNo(EX.pin);
   return `<h3><span class="ex-no">${it.no}</span><span>${it.lat}</span></h3><div class="ex-nl">${it.nl[0].toUpperCase() + it.nl.slice(1)}</div>
+    ${LIJST ? `<div class="ex-ld ${it.buitenLeerdoel ? 'x' : ''}">${it.buitenLeerdoel ? 'Extra: staat niet op de itemlijst' : '✓ Tentamenstof (itemlijst)'}</div>` : ''}
     <ul>${it.facts.map(f => `<li>${f}</li>`).join('')}</ul>
     ${it.asked ? `<div class="asked">★ in ${it.asked} ${it.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}`;
 }
@@ -1081,7 +1089,7 @@ function renderExplore() {
         <div class="ex-tools"><label><input type="checkbox" id="ex-nums" ${EX.nums ? 'checked' : ''}> Nummers tonen</label>
           <label><input type="checkbox" id="ex-all" ${EX.all ? 'checked' : ''}> Toon wat aanwijsbaar is</label><span>${ITEMS.length} structuren</span></div></div>
       <div class="ex-side"><div class="ex-card" id="ex-card"></div>
-        <ol class="ex-list" id="ex-list">${ITEMS.map(it => `<li data-no="${it.no}"><span class="ex-no">${it.no}</span><span>${it.lat}<em>${it.nl}</em></span></li>`).join('')}</ol></div>
+        <ol class="ex-list" id="ex-list">${ITEMS.map(it => `<li data-no="${it.no}" class="${it.buitenLeerdoel ? 'extra' : ''}"><span class="ex-no">${it.no}</span><span>${it.lat}<em>${it.nl}${it.buitenLeerdoel ? ' · extra' : ''}</em></span>${!it.buitenLeerdoel && LIJST ? '<span class="ex-tag">tentamen</span>' : ''}</li>`).join('')}</ol></div>
     </div></div>`;
   let tip = document.getElementById('ex-tip');
   if (!tip) { tip = document.createElement('div'); tip.id = 'ex-tip'; tip.className = 'ex-tip'; document.body.appendChild(tip); }
@@ -1203,7 +1211,7 @@ function showMenu() {
   const nBuiten = PLATES.reduce((a, p) => a + p.items.filter(it => it.buitenLeerdoel).length, 0);
   const ldWrap = document.getElementById('m-ld-wrap'); ldWrap.style.display = nBuiten && menu.mode !== 'verken' ? '' : 'none';
   document.getElementById('m-ld').checked = !!menu.ld;
-  document.getElementById('m-ld-n').textContent = `(${nBuiten} ${nBuiten === 1 ? 'structuur valt' : 'structuren vallen'} buiten de itemlijst)`;
+  document.getElementById('m-ld-n').textContent = `(volgens de itemlijst van het vak; ${nBuiten} ${nBuiten === 1 ? 'structuur is' : 'structuren zijn'} extra)`;
   document.getElementById('m-ld').onchange = e => { menu.ld = e.target.checked; saveJ(MENU_KEY, menu); showMenu(); };
   const btn = document.getElementById('m-start');
   btn.disabled = !n;
@@ -1377,7 +1385,11 @@ document.getElementById('theme-btn').onclick = () => {
 };
 showMenu();
 // Gestart vanaf het anatomie-menu op de tentamenpagina (vumed.html): meteen de quiz in
-if (PARAMS.get('start') === '1') {
+if (PARAMS.get('bekijk') === '1') {
+  history.replaceState(null, '', location.pathname + '?vak=' + VAK);
+  startExplore(PLATES);
+} else if (PARAMS.get('start') === '1') {
+  if (PARAMS.get('tentamen') === '1') { menu.ld = true; menu.sel = PLATES.map(p => p.id); menu.mode = 'oefen'; saveJ(MENU_KEY, menu); showMenu(); }
   history.replaceState(null, '', location.pathname + '?vak=' + VAK);
   const sb = document.getElementById('m-start'); if (!sb.disabled) sb.click();
 }
