@@ -740,10 +740,11 @@ function wire() {
   document.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => choose(+b.dataset.opt));
   document.querySelectorAll('.num').forEach(b => b.onclick = q.type === 'pick' ? ev => { ev.stopPropagation(); choose(+b.dataset.no); } : null);
   // Wijs aan: over de plaat bewegen laat de structuur oplichten, klikken op het orgaan = antwoord kiezen
-  if (q.type === 'pick' && !(state[cur] || {}).done) attachPlatePointer(no => hoverLayers(no ? [no] : []), no => choose(no));
-  // Benoem: structuren lichten ook op onder de muis, maar klikken doet niets (antwoord kies je rechts)
-  else if (q.type === 'mc') { attachPlatePointer(no => hoverLayers(no ? [no] : []), () => {}); document.getElementById('imgbox').classList.add('no-click'); }
-  else detachPlatePointer();
+  // Hover werkt altijd (Benoem, Wijs aan, na het antwoord, toets en snelronde): structuren lichten op onder de muis.
+  // Alleen bij een openstaande Wijs-aan-vraag kiest een klik ook het antwoord.
+  const canPick = q.type === 'pick' && !(state[cur] || {}).done;
+  attachPlatePointer(no => hoverLayers(no ? [no] : []), canPick ? no => choose(no) : no => hoverLayers([no]));   // tikken (telefoon) laat ook oplichten
+  if (!canPick) document.getElementById('imgbox').classList.add('no-click');
   const c = document.getElementById('check'); if (c) c.onclick = check;
   const ai = document.getElementById('q-ai'); if (ai) ai.onclick = ev => { ev.stopPropagation(); openChat(true); };
   const s = document.getElementById('skip'); if (s) s.onclick = () => go(cur + 1);
