@@ -96,7 +96,7 @@
     { no: 7, lat: "A. appendicularis", nl: "blindedarmaanhangselslagader", px: [123, 458], asked: null, facts: ["Tak van de a. ileocolica, loopt in de mesoappendix.", "Eindarterie: bij appendicitis kans op necrose en perforatie."] },
     { no: 8, lat: "A. rectalis superior", nl: "bovenste endeldarmslagader", px: [552, 621], asked: null, facts: ["Eindtak van de a. mesenterica inferior.", "Voorziet het bovenste deel van het rectum.", "Anastomoseert met aa. rectales media en inferior (uit het stroomgebied van de a. iliaca interna)."] },
     { no: 9, lat: "Aa. rectae (colon sigmoideum)", nl: "rechte eindarteriën", px: [614, 556], asked: null, facts: ["Korte takken van de a. marginalis naar de darmwand.", "Functionele eindarteriën.", "Op deze plaat twee keer aangewezen: nummer 3 en 9."] },
-    { no: 10, lat: "Mesocolon sigmoideum", nl: "darmscheil van het sigmoïd", px: [523, 474], asked: null, facts: ["Peritoneaal dubbelblad waaraan het colon sigmoideum hangt (intraperitoneaal).", "Bevat de aa. sigmoideae.", "Beweeglijk sigmoïd → risico op volvulus."] },
+    { no: 10, lat: "Mesocolon sigmoideum", nl: "darmscheil van het sigmoïd", px: [622, 363], asked: null, facts: ["Peritoneaal dubbelblad waaraan het colon sigmoideum hangt (intraperitoneaal).", "Bevat de aa. sigmoideae.", "Beweeglijk sigmoïd → risico op volvulus."] },
     { no: 11, lat: "Aa. sigmoideae", nl: "sigmoïdslagaders", px: [622, 322], asked: null, facts: ["2–4 takken van de a. mesenterica inferior.", "Voorzien het colon sigmoideum."] },
     { no: 12, lat: "A. colica sinistra", nl: "linker colonslagader", px: [606, 207], asked: null, facts: ["Eerste tak van de a. mesenterica inferior.", "Voorziet het colon descendens en de linker flexuur."] },
     { no: 13, lat: "A. mesenterica inferior", nl: "onderste darmslagader", px: [595, 157], asked: null, facts: ["Ontspringt ter hoogte van L3.", "Voorziet de achterdarm: distale 1/3 colon transversum t/m bovenste rectum.", "Takken: a. colica sinistra, aa. sigmoideae, a. rectalis superior (eindtak)."] },
@@ -1094,15 +1094,15 @@
     { no: 10, lat: "Plica vocalis", nl: "stemplooi", px: [528, 306], asked: null, facts: ["Ware stemband; tussen de stemplooien ligt de rima glottidis (smalste deel van de luchtweg bij volwassenen)."] },
     { no: 11, lat: "Plica vestibularis", nl: "valse stemplooi", px: [529, 264], asked: null, facts: ["Boven de stemplooi; ertussen ligt de ventriculus laryngis."] },
     { no: 12, lat: "Vestibulum laryngis", nl: "voorhof van de larynx", px: [528, 210], asked: null, facts: ["Van de larynxingang tot de valse stemplooien.", "Gevoel: n. laryngeus superior (ramus internus)."] },
-    { no: 13, lat: "Os hyoideum", nl: "tongbeen", px: [527, 76], asked: null, facts: ["Ligt op C3."] },
+    { no: 13, lat: "Os hyoideum", nl: "tongbeen", px: [529, 156], asked: null, facts: ["Ligt op C3."] },
     ] },
     { id: 'prevertebrale-spieren', vak: 'bouw_en_bewegen', short: 'Prevertebrale spieren', title: 'Prevertebrale spieren en scaleni', view: 'Anterior (organen verwijderd)', W: 622, H: 628,
       ctx: 'diepe halsspieren voor de wervelkolom, met atlas en axis', items: [
     { no: 1, lat: "M. longus capitis", nl: "lange hoofdspier", px: [151, 185], asked: null, facts: ["Van de halswervels naar de schedelbasis; buigt het hoofd voorover.", "Innervatie: rami anteriores C1–C3."] },
     { no: 2, lat: "M. longus colli", nl: "lange halsspier", px: [150, 262], asked: null, facts: ["Ligt direct voor de halswervellichamen; buigt de nek.", "Innervatie: rami anteriores C2–C6."] },
     { no: 3, lat: "Mm. scaleni (anterior, medius, posterior)", nl: "trapspieren", px: [123, 351], asked: null, facts: ["Van de dwarsuitsteeksels van de halswervels naar rib 1–2; heffen de ribben (hulpademhaling).", "Plexus brachialis en a. subclavia lopen door de scalenusspleet tussen m. scalenus anterior en medius."] },
-    { no: 4, lat: "Atlas (C1)", nl: "atlas, eerste halswervel", px: [527, 92], asked: null, facts: ["Ringvormig, zonder corpus."] },
-    { no: 5, lat: "Axis (C2)", nl: "axis, tweede halswervel", px: [547, 119], asked: null, facts: ["Met de dens."] },
+    { no: 4, lat: "Atlas (C1)", nl: "atlas, eerste halswervel", px: [458, 185], asked: null, facts: ["Ringvormig, zonder corpus."] },
+    { no: 5, lat: "Axis (C2)", nl: "axis, tweede halswervel", px: [475, 239], asked: null, facts: ["Met de dens."] },
     ] },
     { id: 'scaleni-ventraal', vak: 'bouw_en_bewegen', short: 'Scaleni', title: 'Mm. scaleni', view: 'Anterior', W: 631, H: 589,
       ctx: 'mm. scaleni van voren', items: [
@@ -1461,7 +1461,7 @@
     { no: 5, lat: "Manubrium mallei", nl: "handvat van de hamer", px: [75, 176], asked: null, facts: ["Vast aan het trommelvlies (umbo)."] },
     { no: 6, lat: "Tuba auditiva (Eustachii)", nl: "buis van Eustachius", px: [82, 325], asked: null, facts: ["Verbindt middenoor en nasopharynx; drukvereffening.", "Bij kinderen korter en horizontaler: vaker otitis media."] },
     { no: 7, lat: "Membrana tympanica", nl: "trommelvlies", px: [140, 358], asked: null, facts: ["Scheidt uitwendige gehoorgang en middenoor; de manubrium mallei zit eraan vast.", "Gevoel buitenkant: V3 (n. auriculotemporalis) en X."] },
-    { no: 8, lat: "Processus styloideus", nl: "griffelvormig uitsteeksel", px: [304, 456], asked: null, facts: ["Aanhechting van de styloïdspieren."] },
+    { no: 8, lat: "Processus styloideus", nl: "griffelvormig uitsteeksel", px: [392, 457], asked: null, facts: ["Aanhechting van de styloïdspieren."] },
     { no: 9, lat: "N. facialis (VII)", nl: "aangezichtszenuw", px: [576, 352], asked: null, facts: ["Loopt door de canalis facialis langs de mediale wand van de trommelholte naar het foramen stylomastoideum.", "Kwetsbaar bij middenoorontsteking en -chirurgie."] },
     { no: 10, lat: "Cellulae mastoideae", nl: "tepelcellen", px: [572, 265], asked: null, facts: ["Luchthoudende holten in de processus mastoideus."] },
     ] },
@@ -1848,9 +1848,9 @@
     { no: 2, lat: "M. transversus thoracis", nl: "dwarse borstspier", px: [586, 462], asked: null, facts: ["Binnenkant van de voorste borstwand; trekt de ribben omlaag.", "Innervatie: nn. intercostales."] },
     { no: 3, lat: "Diaphragma", nl: "middenrif", px: [586, 548], asked: null, facts: ["Belangrijkste inademingsspier; innervatie n. phrenicus (C3–C5)."] },
     { no: 4, lat: "Collaterale takken van n., a. en v. intercostalis", nl: "bijtakken van de tussenribzenuw en -vaten", px: [76, 420], asked: null, facts: ["Lopen langs de bovenrand van de rib eronder."] },
-    { no: 5, lat: "Aa. en vv. intercostales anteriores en n. intercostalis", nl: "voorste tussenribvaten en tussenribzenuw", px: [76, 290], asked: null, facts: ["Lopen in de sulcus costae aan de onderrand van de rib (VAN: vene, arterie, nervus van boven naar beneden).", "Daarom prik je een thoraxdrain boven langs de rib."] },
-    { no: 6, lat: "A. en v. thoracica interna", nl: "inwendige borstslagader en -ader", px: [104, 166], asked: null, facts: ["Loopt 1–2 cm naast het sternum achter de ribkraakbeenderen.", "Gebruikt als bypassgraft (LIMA)."] },
-    { no: 7, lat: "A. en v. subclavia", nl: "ondersleutelbeenslagader en -ader", px: [148, 62], asked: null, facts: ["De a. thoracica interna ontspringt aan de onderkant van de a. subclavia."] },
+    { no: 5, lat: "Aa. en vv. intercostales anteriores en n. intercostalis", nl: "voorste tussenribvaten en tussenribzenuw", px: [76, 310], asked: null, facts: ["Lopen in de sulcus costae aan de onderrand van de rib (VAN: vene, arterie, nervus van boven naar beneden).", "Daarom prik je een thoraxdrain boven langs de rib."] },
+    { no: 6, lat: "A. en v. thoracica interna", nl: "inwendige borstslagader en -ader", px: [104, 186], asked: null, facts: ["Loopt 1–2 cm naast het sternum achter de ribkraakbeenderen.", "Gebruikt als bypassgraft (LIMA)."] },
+    { no: 7, lat: "A. en v. subclavia", nl: "ondersleutelbeenslagader en -ader", px: [148, 82], asked: null, facts: ["De a. thoracica interna ontspringt aan de onderkant van de a. subclavia."] },
     ] },
     { id: 'borstwand-binnen-2', vak: 'metabole_systemen', short: 'Borstwand binnen 2', title: 'Voorste borstwand van binnen (2)', view: 'Dorsaal (van binnen gezien)', W: 641, H: 695,
       ctx: "binnenzijde van de voorste borstwand met de diepste spierlaag en de grote vaten", items: [
@@ -3102,7 +3102,7 @@
     { no: 8, lat: "Aponeurosis palmaris (doorgesneden)", nl: "palmaire aponeurose", px: [444, 564], asked: null, facts: ["Verdikking geeft de contractuur van Dupuytren."] },
     ] },
     { id: 'onderarm-voor-1', vak: 'bouw_en_bewegen', short: 'Onderarm voor 1', title: 'Onderarm van voren: oppervlakkige flexoren', view: 'Palmair', W: 642, H: 692,
-      ctx: 'oppervlakkige flexoren van de onderarm', items: [
+      ctx: 'oppervlakkige flexoren van de onderarm; nummers 11 en 12 worden niet gevraagd', items: [
     { no: 1, lat: "M. palmaris longus", nl: "lange handpalmspier", px: [231, 237], asked: null, facts: ["Ontbreekt bij ~15%; pees gebruikt als transplantaat."] },
     { no: 2, lat: "Radius", nl: "spaakbeen", px: [230, 374], asked: null, facts: ["Draait om de ulna bij pro- en supinatie."] },
     { no: 3, lat: "Processus styloideus radii", nl: "griffeluitsteeksel van de radius", px: [206, 490], asked: null, facts: ["Distaler dan dat van de ulna."] },
@@ -3415,7 +3415,7 @@
     { no: 7, lat: "Hamulus ossis hamati", nl: "haak van het hamatum", px: [552, 288], asked: null, facts: ["Begrenst het kanaal van Guyon."] },
     ] },
     { id: 'vingers-doorsnede-1', vak: 'bouw_en_bewegen', short: 'Middenhand doorsnede 1', title: 'Dwarsdoorsnede door de middenhand', view: 'Transversaal', W: 650, H: 692,
-      ctx: 'dwarsdoorsnede door de middenhand met spieren en pezen', items: [
+      ctx: 'dwarsdoorsnede door de middenhand met spieren en pezen; nummer 9 wordt niet gevraagd', items: [
     { no: 1, lat: "Mm. lumbricales", nl: "lumbricales", px: [109, 133], asked: null, facts: ["Buigen MCP en strekken IP; 1–2 n. medianus, 3–4 n. ulnaris."] },
     { no: 2, lat: "Pezen van flexor digitorum superficialis en profundus naar de pink (in synoviale schede)", nl: "flexorpezen naar de pink", px: [95, 177], asked: null, facts: ["In continuïteit met de ulnaire bursa."] },
     { no: 3, lat: "Hypothenar", nl: "pinkmuis", px: [95, 465], asked: null, facts: ["Abductor, flexor en opponens digiti minimi."] },
@@ -3811,7 +3811,7 @@
     { no: 8, lat: "M. rectus femoris", nl: "rechte dijspier", px: [491, 272], asked: null, facts: ["Enige quadricepskop over de heup: ook heupflexor."] },
     ] },
     { id: 'dij-voor-1', vak: 'bouw_en_bewegen', short: 'Dij voor 1', title: 'Dij van voren: oppervlakkige laag', view: 'Ventraal', W: 667, H: 716,
-      ctx: 'oppervlakkige spieren van de voorkant van de dij', items: [
+      ctx: 'oppervlakkige spieren van de voorkant van de dij; nummer 8 wordt niet gevraagd', items: [
     { no: 1, lat: "M. sartorius", nl: "kleermakersspier", px: [483, 243], asked: null, facts: ["Langste spier; flexie, abductie en exorotatie van de heup."] },
     { no: 2, lat: "M. iliopsoas", nl: "iliopsoas", px: [449, 89], asked: null, facts: ["Heupflexie; hecht aan de trochanter minor; n. femoralis."] },
     { no: 3, lat: "Lig. inguinale (Poupart)", nl: "liesband", px: [414, 53], asked: null, facts: ["Van SIAS naar tuberculum pubicum."] },
@@ -4010,19 +4010,6 @@
     { no: 9, lat: "M. quadratus femoris", nl: "vierkante dijspier", px: [593, 499], asked: null, facts: ["Exorotator van de heup."] },
     { no: 10, lat: "Trochanter major", nl: "grote draaier", px: [594, 402], asked: null, facts: ["Aanhechting van gluteus medius, minimus en de kleine exorotatoren."] },
     ] },
-    { id: 'bil-diep-2', vak: 'bouw_en_bewegen', short: 'Bil diep 2', title: 'Bil: bilspieren en zenuwen', view: 'Dorsaal', W: 667, H: 716,
-      ctx: 'de drie bilspieren met de gluteale zenuwen', items: [
-    { no: 1, lat: "M. quadratus femoris", nl: "vierkante dijspier", px: [596, 523], asked: null, facts: ["Exorotator van de heup."] },
-    { no: 2, lat: "M. gluteus medius (doorgesneden)", nl: "middelste bilspier", px: [603, 202], asked: null, facts: ["Abductor; uitval geeft het teken van Trendelenburg."] },
-    { no: 3, lat: "M. gemellus superior", nl: "bovenste tweelingspier", px: [587, 148], asked: null, facts: ["Exorotator; boven de obturator internus."] },
-    { no: 4, lat: "M. gluteus minimus", nl: "kleinste bilspier", px: [574, 100], asked: null, facts: ["Abductie en endorotatie; n. gluteus superior."] },
-    { no: 5, lat: "M. gluteus medius (doorgesneden)", nl: "middelste bilspier", px: [502, 44], asked: null, facts: ["Abductor; uitval geeft het teken van Trendelenburg."] },
-    { no: 6, lat: "M. gluteus maximus (doorgesneden)", nl: "grote bilspier", px: [142, 79], asked: null, facts: ["Extensie en exorotatie; n. gluteus inferior."] },
-    { no: 7, lat: "N. gluteus superior", nl: "bovenste bilzenuw", px: [123, 133], asked: null, facts: ["Boven de piriformis; gluteus medius, minimus en TFL."] },
-    { no: 8, lat: "N. gluteus inferior", nl: "onderste bilzenuw", px: [103, 190], asked: null, facts: ["Onder de piriformis; alleen de gluteus maximus."] },
-    { no: 9, lat: "Lig. sacrospinale", nl: "sacrospinaal ligament", px: [87, 257], asked: null, facts: ["Scheidt de foramina ischiadica majus en minus."] },
-    { no: 10, lat: "Lig. sacrotuberale", nl: "sacrotubereus ligament", px: [87, 419], asked: null, facts: ["Begrenst het foramen ischiadicum minus."] },
-    ] },
     { id: 'bil-diep-3', vak: 'bouw_en_bewegen', short: 'Bil diep 3', title: 'Bil: diepe laag met de n. ischiadicus', view: 'Dorsaal', W: 666, H: 676,
       ctx: 'diepe bil met de gluteale zenuwen en de n. ischiadicus', items: [
     { no: 1, lat: "M. quadratus femoris", nl: "vierkante dijspier", px: [596, 492], asked: null, facts: ["Exorotator van de heup."] },
@@ -4160,7 +4147,7 @@
     { no: 8, lat: "A. en v. tibialis posterior met n. tibialis", nl: "achterste vaten en n. tibialis", px: [199, 555], asked: null, facts: ["Lopen achter de malleolus medialis."] },
     ] },
     { id: 'kuit-3', vak: 'bouw_en_bewegen', short: 'Kuit 3', title: 'Kuit van achteren: pezen en retinacula', view: 'Dorsaal', W: 666, H: 694,
-      ctx: 'kuit met de pezen achter de enkels', items: [
+      ctx: 'kuit met de pezen achter de enkels; nummer 10 wordt niet gevraagd', items: [
     { no: 1, lat: "M. plantaris", nl: "plantaris", px: [472, 127], asked: null, facts: ["Kleine spier met lange pees; ontbreekt bij ~10%."] },
     { no: 2, lat: "N. fibularis communis (doorgesneden)", nl: "n. fibularis communis", px: [472, 188], asked: null, facts: ["Rond de fibulahals."] },
     { no: 3, lat: "M. soleus", nl: "scholspier", px: [472, 258], asked: null, facts: ["Spierpomp voor de veneuze terugvloed ('tweede hart')."] },
