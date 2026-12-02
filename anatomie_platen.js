@@ -1204,7 +1204,7 @@
     { no: 16, lat: "Gebied n. trigeminus (V3)", nl: "gevoel voorste 2/3 van de tong", px: [488, 626], asked: null, facts: ["Algemeen gevoel via de n. lingualis."] },
     ] },
     { id: 'fossa-pterygopalatina', vak: 'hersenen_en_zintuigen', short: 'Fossa pterygopalatina', title: 'Zenuwen en vaten van de fossa pterygopalatina', view: 'Anterior (schedel deels transparant)', W: 627, H: 577,
-      ctx: 'zenuwen (links) en takken van de a. maxillaris (rechts) in en rond de fossa pterygopalatina; nummer 5 wordt niet gevraagd', items: [
+      ctx: 'zenuwen (links) en takken van de a. maxillaris (rechts) in en rond de fossa pterygopalatina', items: [
     { no: 6, lat: "Nn. alveolares superiores", nl: "bovenste tandzenuwen", px: [78, 390], asked: null, facts: ["Takken van V2 naar de boventanden."] },
     { no: 7, lat: "Nn. palatini major et minor", nl: "gehemeltezenuwen", px: [95, 455], asked: null, facts: ["Via de canalis palatinus naar hard en zacht gehemelte."] },
     { no: 8, lat: "Aa. palatinae major et minor", nl: "gehemelteslagaders", px: [369, 542], asked: null, facts: ["Takken van de a. palatina descendens."] },
@@ -1218,6 +1218,7 @@
     { no: 2, lat: "Canalis pterygoideus (n. canalis pterygoidei)", nl: "canalis pterygoideus", px: [248, 91], asked: null, facts: ["Bevat de n. petrosus major en profundus naar het ganglion pterygopalatinum."] },
     { no: 3, lat: "N. maxillaris (V2)", nl: "n. maxillaris", px: [174, 93], asked: null, facts: ["Verlaat de schedel via het foramen rotundum."] },
     { no: 4, lat: "Ganglion pterygopalatinum", nl: "ganglion pterygopalatinum", px: [77, 126], asked: null, facts: ["Parasympathisch schakelstation voor traanklier en neusklieren."] },
+    { no: 5, lat: "N. infraorbitalis", nl: "n. infraorbitalis", px: [68, 318], asked: null, facts: ["Eindtak van V2 door het foramen infraorbitale; gevoel van wang en bovenlip."] },
     ] },
     { id: 'autonome-ganglia-hoofd', vak: 'hersenen_en_zintuigen', short: 'Parasympathische ganglia', title: 'Parasympathische ganglia van het hoofd', view: 'Mediaal (rechterhelft van binnen)', W: 642, H: 702,
       ctx: 'de vier parasympathische ganglia van het hoofd met hun aanvoerende zenuwen', items: [
@@ -3545,7 +3546,7 @@
     { no: 9, lat: "N. cutaneus brachii medialis en n. intercostobrachialis", nl: "mediale huidzenuw van de bovenarm", px: [225, 289], asked: null, facts: ["T1–T2."] },
     ] },
     { id: 'arm-dermatomen', vak: 'bouw_en_bewegen', short: 'Arm voor: venen en huidzenuwen', title: 'Oppervlakkige venen en huidzenuwen van de arm (voorkant)', view: 'Ventraal', W: 648, H: 716,
-      ctx: 'oppervlakkige venen en huidzenuwen van de voorkant van de arm; nummer 1 wordt niet gevraagd', items: [
+      ctx: 'oppervlakkige venen en huidzenuwen van de voorkant van de arm', items: [
     { no: 2, lat: "N. cutaneus brachii medialis", nl: "mediale huidzenuw van de bovenarm", px: [249, 171], asked: null, facts: ["Uit de mediale fasciculus."] },
     { no: 3, lat: "N. cutaneus brachii lateralis superior (n. axillaris)", nl: "bovenste laterale huidzenuw van de bovenarm", px: [212, 248], asked: null, facts: ["'Badge'-gebied: gevoelsverlies bij n. axillaris-letsel."] },
     { no: 4, lat: "V. cephalica", nl: "v. cephalica", px: [212, 316], asked: null, facts: ["Lateraal over de arm naar de deltopectorale groeve."] },
@@ -3555,6 +3556,7 @@
     { no: 8, lat: "V. mediana cubiti", nl: "middelste elleboogader", px: [417, 595], asked: null, facts: ["Standaardplek voor bloedafname."] },
     { no: 9, lat: "N. cutaneus antebrachii lateralis", nl: "laterale huidzenuw van de onderarm", px: [417, 546], asked: null, facts: ["Eindtak van de n. musculocutaneus."] },
     { no: 10, lat: "V. basilica", nl: "v. basilica", px: [417, 499], asked: null, facts: ["Mediaal; gaat halverwege de bovenarm de diepte in."] },
+    { no: 1, lat: "Nn. supraclaviculares (mediales, intermedii, laterales)", nl: "supraclaviculaire zenuwen", px: [366, 70], asked: null, facts: ["Uit de plexus cervicalis (C3–C4); huid over schouder en clavicula."] },
     ] },
     { id: 'arm-venen', vak: 'bouw_en_bewegen', short: 'Arm venen', title: 'Oppervlakkige venen en huidzenuwen van de arm', view: 'Ventraal (onderarm en hand)', W: 648, H: 716,
       ctx: 'oppervlakkige venen en huidzenuwen van onderarm en hand', items: [
