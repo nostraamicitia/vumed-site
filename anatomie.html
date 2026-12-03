@@ -404,48 +404,60 @@ html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
 .imgbox.hit { cursor: pointer; }
 .imgbox.hit.no-click { cursor: default; }
 
-/* ── Bekijken (atlas) ── */
+/* ── Bekijken: links alle tentamenstructuren, rechts de plaat met die structuur ── */
 body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
-body.mode-verken .exam-main { max-width: 1120px; }
-.ex-nav { display: flex; align-items: center; gap: 10px; margin: 6px 0 16px; }
-.ex-nav select { flex: 1; min-width: 0; font: inherit; font-weight: 800; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #D1D1D6; background: #fff; color: #1C1C1E; cursor: pointer; }
-.ex-arrow { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1.5px solid #D1D1D6; background: #fff; color: #1C1C1E; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.ex-arrow:hover:not(:disabled) { border-color: #1CB0F6; background: #EBF7FF; }
-.ex-arrow:disabled { opacity: .35; cursor: default; }
-.ex-count { font-size: 12.5px; font-weight: 800; color: #8E8E93; white-space: nowrap; }
-.ex-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr); gap: 22px; align-items: start; }
-@media (max-width: 820px) { .ex-grid { grid-template-columns: 1fr; } .ex-side { position: static !important; max-height: none !important; } }
-.ex-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 10px 4px 0; font-size: 13px; font-weight: 700; color: #6E6E73; }
-.ex-tools label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
-.ex-tools input { width: 16px; height: 16px; accent-color: #1CB0F6; }
-.ex-side { position: sticky; top: 64px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 84px); }
-.ex-card { border-radius: 14px; padding: 14px 16px; background: #F7F7FA; font-size: 14px; line-height: 1.5; color: #1C1C1E; }
-.ex-card h3 { font-size: 16.5px; font-weight: 900; line-height: 1.3; display: flex; gap: 9px; align-items: flex-start; }
-.ex-card .ex-nl { color: #6E6E73; font-weight: 700; margin-top: 2px; }
-.ex-card ul { margin: 8px 0 0 18px; } .ex-card li { margin-top: 3px; }
-.ex-card .ex-ctx { color: #6E6E73; font-weight: 600; }
-.ex-card .asked { margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #B07800; }
-.ex-list { list-style: none; overflow: auto; border: 1px solid rgba(60,60,67,.1); border-radius: 14px; padding: 6px; background: #fff; min-height: 0; }
-.ex-list li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 9px; border-radius: 10px; cursor: pointer; font-size: 14px; line-height: 1.35; font-weight: 700; }
-.ex-list li em { display: block; font-style: normal; color: #8E8E93; font-weight: 600; font-size: 12.5px; }
-.ex-list li.hov { background: #EBF7FF; }
-.ex-list li.on { background: #1CB0F6; color: #fff; } .ex-list li.on em { color: rgba(255,255,255,.85); }
+body.mode-verken .exam-main { max-width: 1240px; }
+.at-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 4px; }
+.at-side { position: sticky; top: 64px; height: calc(100vh - 84px); display: flex; flex-direction: column; border: 1px solid rgba(60,60,67,.12); border-radius: 16px; background: #fff; overflow: hidden; }
+.at-head { padding: 14px 14px 10px; border-bottom: 1px solid rgba(60,60,67,.08); }
+.at-head h2 { font-size: 16px; font-weight: 900; color: #1C1C1E; }
+.at-head small { display: block; color: #8E8E93; font-weight: 700; font-size: 12.5px; margin-top: 1px; }
+.at-search { width: 100%; margin-top: 10px; font: inherit; font-size: 14px; font-weight: 700; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #D1D1D6; background: #F7F7FA; color: #1C1C1E; outline: none; }
+.at-search:focus { border-color: #1CB0F6; background: #fff; }
+.at-list { overflow: auto; padding: 0 6px 12px; flex: 1; min-height: 0; }
+.at-grp { position: sticky; top: 0; background: #fff; z-index: 1; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #8E8E93; padding: 12px 9px 5px; }
+.at-it { display: block; width: 100%; text-align: left; border: none; background: none; font: inherit; padding: 6px 9px; border-radius: 9px; cursor: pointer; color: #1C1C1E; font-size: 14px; font-weight: 800; line-height: 1.3; }
+.at-it em { display: block; font-style: normal; font-weight: 600; font-size: 12.5px; color: #8E8E93; }
+.at-it:hover { background: #EBF7FF; }
+.at-it.on { background: #1CB0F6; color: #fff; } .at-it.on em { color: rgba(255,255,255,.85); }
+.at-star { color: #B07800; font-size: 11px; margin-left: 5px; } .at-it.on .at-star { color: #FFE08A; }
+.at-empty { padding: 24px 12px; text-align: center; color: #8E8E93; font-weight: 700; font-size: 13.5px; }
+.at-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.at-card { border-radius: 16px; padding: 16px 18px; background: #F7F7FA; font-size: 14px; line-height: 1.5; color: #1C1C1E; }
+.at-card h2 { font-size: 21px; font-weight: 900; line-height: 1.25; }
+.at-card .at-nl { color: #6E6E73; font-weight: 700; font-size: 15px; margin-top: 2px; }
+.at-card ul { margin: 10px 0 0 18px; } .at-card li { margin-top: 3px; }
+.at-card .asked { margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #B07800; }
+.at-occ { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; font-size: 12.5px; font-weight: 800; color: #6E6E73; }
+.at-occ button { font: inherit; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 8px; border: 1.5px solid #D1D1D6; background: #fff; color: #1C1C1E; cursor: pointer; }
+.at-occ button:hover { border-color: #1CB0F6; }
+.at-occ button.on { border-color: #1CB0F6; background: #EBF7FF; color: #0A7FBF; }
+/* Bekijken is een gewone hub-pagina: VUmed-zijbalk (navbar.js) en icoontjesachtergrond (bg-decor.js), geen toetsbalk */
+body:not(.mode-verken) .main-sidebar, body:not(.mode-verken) .sb-toggle, body:not(.mode-verken) .ms-tabbar,
+body:not(.mode-verken) .ms-sheet, body:not(.mode-verken) .ms-sheet-backdrop, body:not(.mode-verken) #bg-decor { display: none !important; }
+body.mode-verken .site-header { display: none; }
+body.mode-verken { padding-left: 258px; transition: padding-left .28s cubic-bezier(.4,0,.2,1); }
+html.sb-hidden body.mode-verken { padding-left: 0; }
+body.mode-verken .main-sidebar { position: fixed; left: 0; top: 0; z-index: 60; }
+body.mode-verken .exam-main { margin-top: 0; padding-top: 22px; }
+body.mode-verken .at-side { top: 22px; height: calc(100vh - 44px); }
+.at-back { display: inline-flex; align-items: center; gap: 4px; border: none; background: none; font: inherit; font-size: 13px; font-weight: 800; color: #8E8E93; cursor: pointer; padding: 0; margin-bottom: 6px; }
+.at-back:hover { color: #1CB0F6; }
+@media (max-width: 768px) { body.mode-verken { padding-left: 0; } body.mode-verken .exam-main { padding-bottom: 120px; } }
+.imgbox.at-plate .num:not(.ex-on) { opacity: 0; pointer-events: none; }
 .ex-no { min-width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11.5px; flex-shrink: 0; }
-.ex-list li.extra { opacity: .55; }
-.ex-tag { margin-left: auto; align-self: center; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #3A9200; background: #E8F8DD; border-radius: 6px; padding: 2px 6px; }
-.ex-list li.on .ex-tag { color: #fff; background: rgba(255,255,255,.25); }
-.ex-ld { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #3A9200; background: #E8F8DD; border-radius: 8px; padding: 3px 9px; }
-.ex-ld.x { color: #8E8E93; background: #F2F2F7; }
-html.dark .ex-tag, html.dark .ex-ld { background: rgba(88,204,2,.18); color: #8EE05A; } html.dark .ex-ld.x { background: #3A3A3C; color: #C7C7CC; }
 .ex-tip { position: fixed; pointer-events: none; z-index: 300; background: rgba(28,28,30,.93); color: #fff; padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 800;
   max-width: 280px; line-height: 1.3; transform: translate(16px, 14px); opacity: 0; transition: opacity .12s; }
 .ex-tip.show { opacity: 1; } .ex-tip em { display: block; font-style: normal; font-weight: 600; opacity: .8; font-size: 12px; }
-.imgbox.ex-nonums .num { opacity: 0; pointer-events: none; }
 .num.ex-on { background: #1CB0F6; border-color: #1CB0F6; color: #fff; }
 .m-modes.four { grid-template-columns: repeat(2, 1fr); }
-html.dark .ex-nav select, html.dark .ex-arrow, html.dark .ex-list { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; }
-html.dark .ex-card { background: #2C2C2E; color: #EBEBF0; }
-html.dark .ex-list li.hov { background: rgba(28,176,246,.15); }
+@media (max-width: 820px) { .at-grid { grid-template-columns: 1fr; } .at-side { position: static; height: 44vh; } }
+html.dark .at-side, html.dark .at-grp { background: #2C2C2E; border-color: #48484A; }
+html.dark .at-head h2, html.dark .at-it { color: #EBEBF0; }
+html.dark .at-search { background: #1C1C1E; border-color: #48484A; color: #EBEBF0; }
+html.dark .at-it:hover { background: rgba(28,176,246,.15); } html.dark .at-it.on { background: #1CB0F6; color: #fff; }
+html.dark .at-card { background: #2C2C2E; color: #EBEBF0; } html.dark .at-card .at-nl, html.dark .at-occ { color: #C7C7CC; }
+html.dark .at-occ button { background: #3A3A3C; border-color: #48484A; color: #EBEBF0; } html.dark .at-occ button.on { background: rgba(28,176,246,.2); border-color: #1CB0F6; }
 </style>
 </head>
 <body>
@@ -1053,91 +1065,123 @@ const MODES = [
     icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>' },
   { id: 'snel', name: 'Snelronde', desc: '60 seconden: zoveel mogelijk nummers goed benoemen.',
     icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' },
-  { id: 'verken', name: 'Bekijken', desc: 'Geen vragen: beweeg over de plaat en zie meteen wat elke structuur is.',
+  { id: 'verken', name: 'Bekijken', desc: 'Geen vragen: een lijst met alle tentamenstof; klik een structuur aan en zie hem op de plaat.',
     icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>' },
 ];
 
-/* ── Bekijken: rustig door de platen bladeren, zonder vragen ── */
-const EX = { list: [], i: 0, pin: 0, nums: true, all: true };
-function startExplore(list, startId) {
+/* ── Bekijken: links een lijst met alle structuren die op het tentamen gevraagd worden,
+   klik er een aan en rechts verschijnt een plaat waarop die structuur oplicht, met uitleg ── */
+const EX = { list: [], all: [], key: null, occ: 0, q: '' };
+const LIJST = !!(window.ANATOMIE_ITEMLIJST && window.ANATOMIE_ITEMLIJST[VAK]);
+const AT_KEY = 'vumed_anat_bekijk_' + (VAK || 'alle');
+const twinsOf = no => { const it = byNo(no); return it ? ITEMS.filter(o => same(o, it)).map(o => o.no) : []; };
+const atKey = lat => lat.toLowerCase().replace(/\s+/g, ' ').trim();
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+// sorteren zonder voorvoegsels als "A.", "Vv.", "M.", "Lig." zodat je op de echte naam zoekt
+const atSort = s => s.toLowerCase().replace(/^(aa?|vv?|nn?|mm?|ligg?|rr?|lnn?|gl|proc|tub)\.\s*/, '');
+const atNorm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function buildAtlas(plates) {
+  const map = new Map();
+  plates.forEach(p => p.items.forEach(it => {
+    if (LIJST && it.buitenLeerdoel) return;
+    const k = atKey(it.lat);
+    let e = map.get(k);
+    if (!e) map.set(k, e = { key: k, lat: it.lat, nl: it.nl, facts: [], asked: 0, occ: [], regio: regioVan(p) });
+    if (!e.occ.some(o => o.plate === p)) e.occ.push({ plate: p, no: it.no });
+    if ((it.facts || []).length > e.facts.length) e.facts = it.facts;
+    e.asked = Math.max(e.asked, it.asked || 0);
+  }));
+  const volg = n => { const i = REGIO_REGELS.findIndex(r => r[0] === n); return i < 0 ? 999 : i; };
+  return [...map.values()].sort((a, b) => volg(a.regio) - volg(b.regio) || atSort(a.lat).localeCompare(atSort(b.lat), 'nl'));
+}
+// zijbalk + achtergrond pas laden als Bekijken opent (de quiz blijft schoon, zoals de toetspagina's)
+function loadHubChrome() {
+  if (window.__anatHub) return; window.__anatHub = true;
+  window.NAVBAR_ACTIVE = 'tentamens'; window.VUMED_TUT_OFF = true;   // geen hub-rondleiding op deze pagina
+  ['navbar.js?v=56', 'bg-decor.js?v=4'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
+}
+function startExplore(list) {
+  loadHubChrome();
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
-  MODE = 'verken'; EX.list = list; EX.i = Math.max(0, list.findIndex(p => p.id === startId)); EX.pin = 0;
+  MODE = 'verken'; EX.list = list; EX.all = buildAtlas(list); EX.q = ''; EX.occ = 0;
+  const saved = loadJ(AT_KEY, null);
+  EX.key = (EX.all.find(e => e.key === saved) || EX.all[0] || {}).key || null;
   document.body.classList.remove('on-menu', 'mode-snel'); document.body.classList.add('mode-verken');
   document.getElementById('results-overlay').classList.remove('show');
   renderExplore(); window.scrollTo(0, 0);
 }
-const LIJST = !!(window.ANATOMIE_ITEMLIJST && window.ANATOMIE_ITEMLIJST[VAK]);
-const twinsOf = no => { const it = byNo(no); return it ? ITEMS.filter(o => same(o, it)).map(o => o.no) : []; };
-function exCardHTML() {
-  if (!EX.pin) return `<h3>${PLATE.title}</h3><div class="ex-nl">${PLATE.view}</div>${PLATE.ctx ? `<p class="ex-ctx" style="margin-top:6px">${PLATE.ctx[0].toUpperCase() + PLATE.ctx.slice(1)}.</p>` : ''}
-    <p class="ex-ctx" style="margin-top:6px">Beweeg over een structuur om te zien wat het is; klik voor uitleg.</p>`;
-  const it = byNo(EX.pin);
-  return `<h3><span class="ex-no">${it.no}</span><span>${it.lat}</span></h3><div class="ex-nl">${it.nl[0].toUpperCase() + it.nl.slice(1)}</div>
-    ${LIJST ? `<div class="ex-ld ${it.buitenLeerdoel ? 'x' : ''}">${it.buitenLeerdoel ? 'Extra: staat niet op de itemlijst' : '✓ Tentamenstof (itemlijst)'}</div>` : ''}
-    <ul>${it.facts.map(f => `<li>${f}</li>`).join('')}</ul>
-    ${it.asked ? `<div class="asked">★ in ${it.asked} ${it.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}`;
-}
+const atCur = () => EX.all.find(e => e.key === EX.key);
+const atFiltered = () => { const q = atNorm(EX.q.trim()); return q ? EX.all.filter(e => atNorm(e.lat + ' ' + e.nl).includes(q)) : EX.all; };
 function renderExplore() {
-  const p = EX.list[EX.i]; setPlate(p.id);
   const host = document.getElementById('qhost'); delete host.dataset.plate;
-  const arrow = d => `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="${d}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  host.innerHTML = `<div class="ex-wrap">
-    <div class="ex-nav">
-      <button class="ex-arrow" id="ex-prev" ${EX.i ? '' : 'disabled'} title="Vorige plaat (←)">${arrow('M11.5 14L6.5 9L11.5 4')}</button>
-      <select id="ex-sel">${EX.list.map((x, k) => `<option value="${k}" ${k === EX.i ? 'selected' : ''}>${x.title}</option>`).join('')}</select>
-      <span class="ex-count">${EX.i + 1} / ${EX.list.length}</span>
-      <button class="ex-arrow" id="ex-next" ${EX.i < EX.list.length - 1 ? '' : 'disabled'} title="Volgende plaat (→)">${arrow('M6.5 4L11.5 9L6.5 14')}</button>
-    </div>
-    <div class="ex-grid">
-      <div>${plateHTML()}
-        <div class="ex-tools"><label><input type="checkbox" id="ex-nums" ${EX.nums ? 'checked' : ''}> Nummers tonen</label>
-          <label><input type="checkbox" id="ex-all" ${EX.all ? 'checked' : ''}> Toon wat aanwijsbaar is</label><span>${ITEMS.length} structuren</span></div></div>
-      <div class="ex-side"><div class="ex-card" id="ex-card"></div>
-        <ol class="ex-list" id="ex-list">${ITEMS.map(it => `<li data-no="${it.no}" class="${it.buitenLeerdoel ? 'extra' : ''}"><span class="ex-no">${it.no}</span><span>${it.lat}<em>${it.nl}${it.buitenLeerdoel ? ' · extra' : ''}</em></span>${!it.buitenLeerdoel && LIJST ? '<span class="ex-tag">tentamen</span>' : ''}</li>`).join('')}</ol></div>
-    </div></div>`;
+  host.innerHTML = `<div class="at-grid">
+    <aside class="at-side">
+      <div class="at-head"><button class="at-back" id="at-back"><svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M11.5 14L6.5 9L11.5 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Anatomie ${VAK_NAMES[VAK] || ''}</button><h2>${LIJST ? 'Tentamenstof' : 'Alle structuren'}</h2>
+        <small>${EX.all.length} structuren${LIJST ? ' · volgens de itemlijst' : ''}</small>
+        <input class="at-search" id="at-search" type="search" placeholder="Zoek een structuur…" autocomplete="off" value="${EX.q.replace(/"/g, '&quot;')}"></div>
+      <div class="at-list" id="at-list"></div>
+    </aside>
+    <section class="at-main" id="at-main"></section></div>`;
   let tip = document.getElementById('ex-tip');
   if (!tip) { tip = document.createElement('div'); tip.id = 'ex-tip'; tip.className = 'ex-tip'; document.body.appendChild(tip); }
-  document.getElementById('imgbox').classList.toggle('ex-nonums', !EX.nums);
-  document.getElementById('imgbox').classList.toggle('ex-all', EX.all);
-  document.getElementById('ex-all').onchange = e => { EX.all = e.target.checked; document.getElementById('imgbox').classList.toggle('ex-all', EX.all); };
-  const hover = nos => {
-    hoverLayers(nos);
-    document.querySelectorAll('#ex-list li').forEach(li => li.classList.toggle('hov', nos.includes(+li.dataset.no)));
-  };
-  attachPlatePointer((no, ev) => {
-    hover(no ? twinsOf(no) : []);
-    if (!no) { tip.classList.remove('show'); return; }
-    const it = byNo(no);
-    tip.innerHTML = `${EX.nums ? it.no + '. ' : ''}${it.lat}<em>${it.nl}</em>`;
-    tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; tip.classList.add('show');
-  }, no => exPin(no));
-  document.querySelectorAll('.num').forEach(b => b.onclick = ev => { ev.stopPropagation(); exPin(+b.dataset.no); });
-  document.querySelectorAll('#ex-list li').forEach(li => {
-    li.onmouseenter = () => hover(twinsOf(+li.dataset.no));
-    li.onmouseleave = () => hover([]);
-    li.onclick = () => exPin(+li.dataset.no, true);
-  });
-  document.getElementById('ex-prev').onclick = () => exGo(EX.i - 1);
-  document.getElementById('ex-next').onclick = () => exGo(EX.i + 1);
-  document.getElementById('ex-sel').onchange = e => exGo(+e.target.value);
-  document.getElementById('ex-nums').onchange = e => { EX.nums = e.target.checked; document.getElementById('imgbox').classList.toggle('ex-nonums', !EX.nums); };
-  exPaint();
+  document.getElementById('at-back').onclick = () => { if (document.getElementById('hdr-back')) document.getElementById('hdr-back').click(); };
+  document.getElementById('at-search').oninput = e => { EX.q = e.target.value; atRenderList(); };
+  atRenderList(); atRenderMain();
 }
-function exPaint() {
-  const pins = EX.pin ? twinsOf(EX.pin) : [];
+function atRenderList() {
+  const box = document.getElementById('at-list'), list = atFiltered();
+  if (!list.length) { box.innerHTML = `<div class="at-empty">Niets gevonden voor “${EX.q}”.</div>`; return; }
+  let html = '', grp = null;
+  list.forEach(e => {
+    if (e.regio !== grp) { grp = e.regio; html += `<div class="at-grp">${grp}</div>`; }
+    html += `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}">${e.lat}${e.asked ? `<span class="at-star" title="In ${e.asked} oude tentamenvra${e.asked === 1 ? 'ag' : 'gen'}">★</span>` : ''}<em>${e.nl}</em></button>`;
+  });
+  box.innerHTML = html;
+  box.querySelectorAll('.at-it').forEach(b => b.onclick = () => atSelect(b.dataset.k));
+}
+function atSelect(k, occ, fromPlate) {
+  EX.key = k; EX.occ = occ || 0; saveJ(AT_KEY, k);
+  document.querySelectorAll('.at-it').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  const li = document.querySelector(`.at-it[data-k="${CSS.escape(k)}"]`);
+  if (li) li.scrollIntoView({ block: 'nearest', behavior: fromPlate ? 'smooth' : 'auto' });
+  atRenderMain();
+  if (!fromPlate && window.innerWidth <= 820) document.getElementById('at-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function atRenderMain() {
+  const main = document.getElementById('at-main'), e = atCur(), tip = document.getElementById('ex-tip');
+  if (tip) tip.classList.remove('show');
+  if (!e) { main.innerHTML = `<div class="at-card">Geen structuren gevonden.</div>`; return; }
+  const o = e.occ[Math.min(EX.occ, e.occ.length - 1)];
+  setPlate(o.plate.id);
+  main.innerHTML = `<div class="at-card">
+      <h2>${e.lat}</h2><div class="at-nl">${cap(e.nl)}</div>
+      ${e.facts.length ? `<ul>${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+      ${e.asked ? `<div class="asked">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}
+      ${e.occ.length > 1 ? `<div class="at-occ">Te zien op ${e.occ.length} platen:${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
+    </div>${plateHTML()}`;
+  main.querySelectorAll('.at-occ button').forEach(b => b.onclick = () => { EX.occ = +b.dataset.i; atRenderMain(); });
+  const box = document.getElementById('imgbox'); box.classList.add('at-plate');
+  const pins = twinsOf(o.no);
   document.querySelectorAll('.layer').forEach(l => l.classList.toggle('pin', pins.includes(+l.dataset.layer)));
   document.querySelectorAll('.num').forEach(b => { b.className = 'num' + (pins.includes(+b.dataset.no) ? ' ex-on' : ''); });
-  document.querySelectorAll('#ex-list li').forEach(li => li.classList.toggle('on', pins.includes(+li.dataset.no)));
-  document.getElementById('ex-card').innerHTML = exCardHTML();
+  // over de plaat bewegen: andere structuren lichten op met hun naam; klikken opent die structuur (als hij tentamenstof is)
+  attachPlatePointer((no, ev) => {
+    hoverLayers(no && !pins.includes(no) ? twinsOf(no) : []);
+    if (!no) { tip.classList.remove('show'); return; }
+    const it = byNo(no), inLijst = EX.all.some(x => x.key === atKey(it.lat));
+    tip.innerHTML = `${it.lat}<em>${it.nl}${inLijst ? '' : ' · geen tentamenstof'}</em>`;
+    tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; tip.classList.add('show');
+  }, no => {
+    const it = byNo(no), k = atKey(it.lat), x = EX.all.find(y => y.key === k); if (!x) return;
+    if (EX.q && !atFiltered().includes(x)) { EX.q = ''; document.getElementById('at-search').value = ''; atRenderList(); }
+    atSelect(k, Math.max(0, x.occ.findIndex(y => y.plate === PLATE)), true);
+  });
 }
-function exPin(no, fromList) {
-  EX.pin = EX.pin && twinsOf(EX.pin).includes(no) ? 0 : no;
-  exPaint();
-  if (EX.pin && !fromList) { const li = document.querySelector(`#ex-list li[data-no="${no}"]`); if (li) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-}
-function exGo(i) {
-  if (i < 0 || i >= EX.list.length) return;
-  EX.i = i; EX.pin = 0; document.getElementById('ex-tip').classList.remove('show'); renderExplore();
+function atStep(d) {
+  const list = atFiltered(); if (!list.length) return;
+  const i = list.findIndex(e => e.key === EX.key);
+  const n = i < 0 ? 0 : Math.max(0, Math.min(list.length - 1, i + d));
+  if (list[n].key !== EX.key) atSelect(list[n].key, 0, true);
 }
 // Regio's: platen gegroepeerd per lichaamsdeel (eerste passende regel wint)
 const REGIO_REGELS = [
@@ -1255,10 +1299,9 @@ document.getElementById('hdr-back').addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (document.body.classList.contains('on-menu')) return;
   if (document.body.classList.contains('mode-verken')) {
-    if (e.target.tagName === 'SELECT') return;
-    if (e.key === 'ArrowLeft') exGo(EX.i - 1);
-    if (e.key === 'ArrowRight') exGo(EX.i + 1);
-    if (e.key === 'Escape' && EX.pin) { EX.pin = 0; exPaint(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); atStep(1); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); atStep(-1); }
+    if (e.key === 'Escape' && e.target.id === 'at-search') { EX.q = ''; e.target.value = ''; atRenderList(); }
     return;
   }
   if (document.getElementById('results-overlay').classList.contains('show')) return;
