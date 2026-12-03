@@ -1373,11 +1373,8 @@ function showMenu() {
 }
 // "Menu" linksboven: in de quiz terug naar het anatomiemenu, in het menu terug naar de tentamenpagina
 document.getElementById('hdr-back').addEventListener('click', e => {
-  if (document.body.classList.contains('on-menu')) {
-    let ret = null; try { ret = sessionStorage.getItem('vumed_return'); } catch (x) {}
-    if (ret) { e.preventDefault(); location.href = ret; }
-    return;
-  }
+  // vanuit het platenmenu terug naar Bekijken (de startpagina van het vak); daar zit de VUmed-zijbalk
+  if (document.body.classList.contains('on-menu')) { e.preventDefault(); EX.home = true; startExplore(PLATES); return; }
   e.preventDefault(); backHome();
 });
 
@@ -1516,14 +1513,16 @@ document.getElementById('theme-btn').onclick = () => {
   localStorage.setItem('vumed_theme', d ? 'dark' : 'light'); pdRefresh();
 };
 showMenu();
-// Gestart vanaf het anatomie-menu op de tentamenpagina (vumed.html): meteen de quiz in
-if (PARAMS.get('bekijk') === '1') {
-  history.replaceState(null, '', location.pathname + '?vak=' + VAK);
-  startExplore(PLATES);
-} else if (PARAMS.get('start') === '1') {
+// De anatomiepagina opent altijd in Bekijken (ook na herladen); het platenmenu zit achter "Zelf platen kiezen".
+// Met ?start=1 (Oefenen op het dashboard) meteen de quiz in; terug daaruit komt ook op Bekijken uit.
+EX.home = true; EX.list = PLATES;
+if (PARAMS.get('start') === '1') {
   if (PARAMS.get('tentamen') === '1') { menu.ld = true; menu.sel = PLATES.map(p => p.id); menu.mode = 'oefen'; saveJ(MENU_KEY, menu); showMenu(); }
   history.replaceState(null, '', location.pathname + '?vak=' + VAK);
   const sb = document.getElementById('m-start'); if (!sb.disabled) sb.click();
+} else {
+  if (PARAMS.get('bekijk')) history.replaceState(null, '', location.pathname + '?vak=' + VAK);
+  startExplore(PLATES);
 }
 </script>
 </body>
