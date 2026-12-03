@@ -408,7 +408,7 @@ html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
 body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
 body.mode-verken .exam-main { max-width: 900px; padding-left: 32px; padding-right: 32px; }   /* zelfde middenkolom als vumed.html (S.main) */
 .at-hero { animation: pdIn .5s cubic-bezier(.22,1,.36,1) both; }
-.at-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 22px; }
+.at-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 22px; }
 .at-mode { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 2px solid #E3E3E8; border-radius: 16px; padding: 12px 14px; cursor: pointer;
   box-shadow: 0 3px 0 #E6E6EC; font: inherit; color: #1C1C1E; transition: border-color .15s, transform .1s; }
 .at-mode:hover { border-color: var(--c); box-shadow: 0 3px 0 var(--c); }
@@ -1089,8 +1089,6 @@ const MODES = [
     icon: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>' },
   { id: 'toets', name: 'Toets', desc: '20 vragen door elkaar, zonder uitleg tussendoor. Score aan het eind.',
     icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>' },
-  { id: 'snel', name: 'Snelronde', desc: '60 seconden: zoveel mogelijk nummers goed benoemen.',
-    icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' },
   { id: 'verken', name: 'Bekijken', desc: 'Geen vragen: een lijst met alle tentamenstof; klik een structuur aan en zie hem op de plaat.',
     icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>' },
 ];
@@ -1168,22 +1166,19 @@ const atEntries = keys => { const out = []; EX.list.forEach(p => p.items.forEach
 const AT_MODES = [
   { id: 'oefen', name: 'Oefenen', icon: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', col: '#58CC02', dark: '#3A9200' },
   { id: 'toets', name: 'Toets', icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>', col: '#1CB0F6', dark: '#0A7FBF' },
-  { id: 'snel', name: 'Snelronde', icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', col: '#FF9600', dark: '#CC7000' },
 ];
 function renderExplore() {
   const host = document.getElementById('qhost'); delete host.dataset.plate;
   const best = loadJ(BEST_KEY, {}), nItems = EX.list.reduce((a, p) => a + p.items.length, 0);
   const mastery = nItems ? Math.round(EX.list.reduce((a, p) => a + (best[p.id] || 0) * p.items.length, 0) / nItems) : 0;
-  const nVraag = atEntries().length, rec = loadJ(SNEL_KEY, 0);
-  const desc = { oefen: `Alle ${nVraag} vragen, met uitleg na elke vraag`, toets: '20 vragen door elkaar, score aan het eind', snel: rec ? `60 seconden · record ${rec}` : '60 seconden, zoveel mogelijk goed' };
   host.innerHTML = `<div class="m-hero at-hero">
       <div><div class="m-eyebrow">Anatomie</div><h1>${VAK_NAMES[VAK] || 'Alle platen'}</h1>
-        <div class="m-sub">${EX.all.length} structuren ${LIJST ? 'tentamenstof' : ''} · ${EX.list.length} platen</div></div>
+</div>
       <div class="m-ring"><div class="m-ring-in" style="--pct:${mastery}%"><b>${mastery}%</b><small>beheerst</small></div></div>
     </div>
     <div class="at-modes">${AT_MODES.map(m => `<button class="at-mode" data-m="${m.id}" style="--c:${m.col};--d:${m.dark}">
       <span class="at-mode-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
-      <span><b>${m.name}</b><small>${desc[m.id]}</small></span></button>`).join('')}</div>
+      <b>${m.name}</b></button>`).join('')}</div>
     <div class="at-grid">
     <aside class="at-side">
       <div class="at-head"><input class="at-search" id="at-search" type="search" placeholder="Zoek een structuur…" autocomplete="off" value="${EX.q.replace(/"/g, '&quot;')}"></div>
@@ -1302,6 +1297,7 @@ const REGIOS = (() => { const m = new Map(); PLATES.forEach(p => { const r = reg
 let openRegio = null;
 const TYPES = [{ id: 'mix', name: 'Door elkaar' }, { id: 'mc', name: 'Benoem' }, { id: 'pick', name: 'Wijs aan' }];
 let menu = Object.assign({ mode: 'oefen', type: 'mix', sel: PLATES.map(p => p.id) }, loadJ(MENU_KEY, {}));
+if (menu.mode === 'snel') menu.mode = 'oefen';   // snelronde bestaat niet meer
 menu.sel = menu.sel.filter(id => PLATES.some(p => p.id === id));
 if (!menu.sel.length) menu.sel = PLATES.map(p => p.id);
 
