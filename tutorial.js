@@ -1388,12 +1388,11 @@
         body: 'Komt op je dashboard onder Opgeslagen.',
         act: poke },
 
-      { target: '.pd-report-btn',
+      { target: '.pd-more-btn',
         pad: 6,
-        title: 'Klopt er iets niet?',
-        body: 'Meld de vraag — wij kijken ernaar.',
-        actDelay: 360,
-        act: tap,
+        title: 'Meer opties',
+        body: 'Nachtmodus, een vraag melden of het toetsgeluid uit.',
+        act: poke,
         after: reportOff },
 
       { target: '.vs-hearts',
