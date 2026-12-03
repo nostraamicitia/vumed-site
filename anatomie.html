@@ -441,6 +441,7 @@ body.mode-verken .exam-main { max-width: 1180px; }
 .at-more { border: none; background: none; font: inherit; font-size: 13px; font-weight: 800; color: #1CB0F6; cursor: pointer; padding: 2px; align-self: center; }
 .at-more:hover { text-decoration: underline; }
 .at-empty { padding: 24px 12px; text-align: center; color: #8E8E93; font-weight: 700; font-size: 13.5px; }
+.at-platewrap { margin: 0 auto; max-width: 100%; }   /* plaat niet groter dan zijn echte pixels: anders wordt hij wazig */
 .at-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .at-card { border-radius: 18px; padding: 16px 18px; background: #fff; border: 2px solid var(--c, #E3E3E8); box-shadow: 0 3px 0 var(--d, #E6E6EC); font-size: 14px; line-height: 1.5; color: #1C1C1E; }
 .at-badge { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--c); border-radius: 7px; padding: 2px 8px; margin-bottom: 6px; }
@@ -1111,17 +1112,19 @@ const AT_CATS = [
     icon: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5l3.5 3M14 14l3.5 2.5"/>' },
   { id: 'zenuw', name: 'Zenuwen', col: '#FFC800', dark: '#C49800', re: /^(nn?|rr?)\.\s|^(nervus|nervi|ramus|rami|radix|radices|plexus (?!venosus|pampiniformis)|ganglion|ganglia|truncus sympathicus|truncus (superior|medius|inferior|lumbosacralis)|fasciculus|chorda tympani|ansa|dermato|cauda equina|medulla spinalis|filum|conus medullaris)|n\. |nerv/i,
     icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' },
-  { id: 'arterie', name: 'Arteriën', col: '#FF4B4B', dark: '#D33131', re: /^(aa?)\.\s|^(arteria|arcus aortae|aorta|truncus (coeliacus|brachiocephalicus|pulmonalis|thyrocervicalis|costocervicalis)|circulus|arcus (palmaris|plantaris)|collaterale takken)/i,
+  { id: 'vat', name: 'Vaten (arteriën en venen)', col: '#FF4B4B', dark: '#D33131', re: /^(aa?)\.\s|^(arteria|arcus aortae|aorta|truncus (coeliacus|brachiocephalicus|pulmonalis|thyrocervicalis|costocervicalis)|circulus|arcus (palmaris|plantaris)|collaterale takken)/i,
     icon: '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>' },
-  { id: 'vene', name: 'Venen', col: '#1CB0F6', dark: '#0A7FBF', re: /^(vv?)\.\s|^(vena|venae|vasa|sinus (sagittalis|transversus|sigmoideus|cavernosus|rectus|petrosus|coronarius|intercavernosi|occipitalis)|confluens sinuum|plexus (venosus|pampiniformis)|arcus venosus)/i,
+  { id: 'vat', name: 'Vaten (arteriën en venen)', col: '#FF4B4B', dark: '#D33131', re: /^(vv?)\.\s|^(vena|venae|vasa|sinus (sagittalis|transversus|sigmoideus|cavernosus|rectus|petrosus|coronarius|intercavernosi|occipitalis)|confluens sinuum|plexus (venosus|pampiniformis)|arcus venosus)/i,
     icon: '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>' },
-  { id: 'spier', name: 'Spieren en pezen', col: '#FF86D0', dark: '#CC4FAA', re: /^(mm?)\.\s|^(musculus|musculi|pe(es|zen) van|tendo|tendines|aponeur|platysma|diaphragma|pars (costalis|lumbalis|sternalis)|centrum tendineum|septum intermusculare|fascia|linea alba|anulus inguinalis|canalis inguinalis|tractus iliotibialis|hypothenar|thenar|insertie)/i,
+  { id: 'spier', name: 'Spieren, pezen, banden en gewrichten', col: '#FF86D0', dark: '#CC4FAA', re: /^(mm?)\.\s|^(musculus|musculi|pe(es|zen) van|tendo|tendines|aponeur|platysma|diaphragma|pars (costalis|lumbalis|sternalis)|centrum tendineum|septum intermusculare|fascia|linea alba|anulus inguinalis|canalis inguinalis|tractus iliotibialis|hypothenar|thenar|insertie)/i,
     icon: '<path d="M6 18c-2-2-2-5 0-7l5-5c2-2 5-2 7 0s2 5 0 7l-5 5c-2 2-5 2-7 0z"/><path d="M9 15l6-6"/>' },
-  { id: 'band', name: 'Banden en gewrichten', col: '#58CC02', dark: '#3A9200', re: /^(ligg?)\.\s|^(ligamentum|ligamenta|membrana|capsula|articulatio|discus|meniscus|bursa|retinaculum|labrum|symphysis|anulus fibrosus|nucleus pulposus)/i,
+  { id: 'spier', name: 'Spieren, pezen, banden en gewrichten', col: '#FF86D0', dark: '#CC4FAA', re: /^(ligg?)\.\s|^(ligamentum|ligamenta|membrana|capsula|articulatio|discus|meniscus|bursa|retinaculum|labrum|symphysis|anulus fibrosus|nucleus pulposus)/i,
     icon: '<path d="M8 6a3 3 0 1 0-3 3l5 5a3 3 0 1 0 3 3"/><path d="M16 18a3 3 0 1 0 3-3l-5-5a3 3 0 1 0-3-3"/>' },
   { id: 'bot', name: 'Botten en kraakbeen', col: '#CE82FF', dark: '#9345D4', re: /^(os|ossa)\s|^(arcus (anterior|posterior) atlantis|vertebra|costa|costae|processus|proc\.|tuberculum|tuberositas|tuber |condylus|epicondylus|foramen|foramina|incisura|spina|crista|trochanter|malleolus|sternum|manubrium|scapula|humerus|radius|ulna|femur|tibia|fibula|patella|clavicula|mandibula|maxilla|cartilago|meatus|sutura|protuberantia|acromion|olecranon|atlas|axis|dens|sacrum|coccyx|calcaneus|talus|phalan|acetabulum|fossa|caput (humeri|femoris|radii|ulnae|fibulae|mandibulae)|collum|apex, caput|facies articularis|linea|margo|angulus|corpus (vertebrae|sterni|mandibulae|ossis|femoris|tibiae|humeri)|sulcus|capitulum|trochlea \w+|cavitas glenoidalis|pediculus|lamina|canalis (opticus|caroticus|obturatorius)|fissura orbitalis|sella|pterion|vomer|hiatus maxillaris|lingula|fovea|hamulus|cornu|concha|pars basilaris|foveola|scapula)/i,
     icon: '<path d="M7 4a2.5 2.5 0 0 0-2 4l11 11a2.5 2.5 0 1 0 4-2 2.5 2.5 0 1 0-2-4L7 2a2.5 2.5 0 0 0-2 4"/>' },
 ];
+// meerdere regels kunnen dezelfde groep vullen (arteriën + venen = vaten); in de lijst staat elke groep één keer
+const AT_GROUPS = AT_CATS.filter((c, i, a) => a.findIndex(x => x.id === c.id) === i);
 const atCat = lat => (AT_CATS.find(c => c.re.test(lat)) || AT_CATS[0]).id;
 const catOf = id => AT_CATS.find(c => c.id === id);
 function buildAtlas(plates) {
@@ -1198,7 +1201,7 @@ function atRenderList() {
   const box = document.getElementById('at-list'), list = atFiltered(), zoek = !!EX.q.trim();
   if (!list.length) { box.innerHTML = `<div class="at-empty">Niets gevonden voor “${EX.q}”.</div>`; return; }
   const chev = '<svg class="at-chev" width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  box.innerHTML = AT_CATS.map(c => {
+  box.innerHTML = AT_GROUPS.map(c => {
     const es = list.filter(e => e.cat === c.id); if (!es.length) return '';
     const open = zoek || EX.open.has(c.id), regios = new Set(es.map(e => e.regio)).size > 1;
     let rows = '', grp = null;
@@ -1239,7 +1242,7 @@ function atRenderMain() {
       ${e.facts.length ? `<ul>${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
       ${e.asked ? `<div class="asked">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}
       ${e.occ.length > 1 ? `<div class="at-occ">Te zien op ${e.occ.length} platen:${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
-    </div>${plateHTML()}`;
+    </div><div class="at-platewrap" style="width:min(100%, ${W}px, calc(74vh * ${(W / H).toFixed(3)}))">${plateHTML()}</div>`;
   main.querySelectorAll('.at-occ button').forEach(b => b.onclick = () => { EX.occ = +b.dataset.i; atRenderMain(); });
   const box = document.getElementById('imgbox'); box.classList.add('at-plate');
   const pins = twinsOf(o.no);
@@ -1260,7 +1263,7 @@ function atRenderMain() {
 }
 function atStep(d) {
   const zoek = !!EX.q.trim(), list = atFiltered().filter(e => zoek || EX.open.has(e.cat));
-  const ord = AT_CATS.flatMap(c => list.filter(e => e.cat === c.id)); if (!ord.length) return;
+  const ord = AT_GROUPS.flatMap(c => list.filter(e => e.cat === c.id)); if (!ord.length) return;
   const i = ord.findIndex(e => e.key === EX.key);
   const n = i < 0 ? 0 : Math.max(0, Math.min(ord.length - 1, i + d));
   if (ord[n].key !== EX.key) atSelect(ord[n].key, 0, true);
