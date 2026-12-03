@@ -422,7 +422,10 @@ html.dark .at-back { background: #2C2C2E; border-color: #48484A; color: #C7C7CC;
 .at-hero .m-ring-in { width: 58px; height: 58px; } .at-hero .m-ring-in b { font-size: 15px; } .at-hero .m-ring-in small { font-size: 8.5px; margin-top: 1px; }
 .at-hero + .at-modes { margin-top: 14px; }
 .at-modes .at-mode { padding: 8px 12px; border-radius: 14px; } .at-modes .at-mode-ic { width: 34px; height: 34px; border-radius: 11px; }
-.at-platewrap .plate-cap { gap: 12px; } .at-platewrap .plate-cap span:last-child { text-align: right; }
+.at-platewrap .plate-cap { display: none; }   /* plaatnaam staat in de kaart eronder */
+.at-pl { display: flex; gap: 7px; align-items: flex-start; margin-top: 12px; padding-top: 12px; border-top: 1.5px solid #F0F0F3; font-size: 13px; font-weight: 600; color: #6E6E73; line-height: 1.4; }
+.at-pl svg { flex-shrink: 0; margin-top: 2px; } .at-pl b { color: #1C1C1E; font-weight: 800; }
+html.dark .at-pl { border-color: #3A3A3C; color: #C7C7CC; } html.dark .at-pl b { color: #fff; }
 .at-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 22px; }
 .at-mode { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 2px solid #E3E3E8; border-radius: 16px; padding: 12px 14px; cursor: pointer;
   box-shadow: 0 3px 0 #E6E6EC; font: inherit; color: #1C1C1E; transition: border-color .15s, transform .1s; }
@@ -1258,6 +1261,7 @@ function atRenderMain() {
       <h2>${e.lat}</h2><div class="at-nl">${cap(e.nl)}</div>
       ${e.facts.length ? `<ul>${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
       ${e.asked ? `<div class="asked">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}
+      <div class="at-pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span><b>${o.plate.title}</b>${o.plate.view ? ' · ' + o.plate.view : ''}</span></div>
       ${e.occ.length > 1 ? `<div class="at-occ">Te zien op ${e.occ.length} platen:${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
     </div>`;
   main.querySelectorAll('.at-occ button').forEach(b => b.onclick = () => { EX.occ = +b.dataset.i; atRenderMain(); });
