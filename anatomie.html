@@ -1151,7 +1151,7 @@ function startExplore(list) {
   const saved = loadJ(AT_KEY, null);
   const start = EX.all.find(e => e.key === saved) || EX.all[0];
   EX.key = start ? start.key : null;
-  if (start && !EX.open.size) EX.open.add(start.cat);
+  // alle groepen dicht bij openen; je klapt zelf uit wat je wilt zien
   document.body.classList.remove('on-menu', 'mode-snel'); document.body.classList.add('mode-verken');
   document.getElementById('results-overlay').classList.remove('show');
   renderExplore(); window.scrollTo(0, 0);
