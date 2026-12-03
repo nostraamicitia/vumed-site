@@ -315,6 +315,16 @@ body.chat-open .nb-fill { animation-play-state: paused; }
 .opt-card.morph > *:nth-child(2) { animation-delay: .05s; } .opt-card.morph > *:nth-child(3) { animation-delay: .1s; } .opt-card.morph > *:nth-child(4) { animation-delay: .15s; }
 .opt-card { margin-bottom: 4px; }
 
+/* Brede schermen: plaat links (past in de hoogte van het scherm), vraag rechts. Smal scherm en telefoon: onder elkaar. */
+@media (min-width: 900px) {
+  body:not(.mode-verken) .exam-main { max-width: 1180px; padding-left: 28px; padding-right: 28px; }
+  body:not(.mode-verken) .q-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 36px; align-items: center; }
+  body:not(.mode-verken) .q-plate { justify-self: end; width: min(100%, calc((100dvh - 250px) * var(--ar, 1) + 22px)); }
+  body:not(.mode-verken) #qside { text-align: left; }
+  body:not(.mode-verken) #qside .q-num, body:not(.mode-verken) #qside .q-btn-row { justify-content: flex-start; }
+  body.chat-open:not(.mode-verken) .exam-main { margin-left: max(384px, calc((100vw - 1180px) / 2)); }
+}
+
 /* overgang tussen vragen: wegschuiven + gestaffeld landen */
 @keyframes pdLand { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
 .q-block.leave .plate { opacity: .35; transform: scale(.985); transition: opacity .2s ease, transform .22s ease; }
@@ -791,7 +801,7 @@ function render() {
   // Plaat wordt maar één keer gebouwd en blijft staan; alleen de vraagkant wordt ververst.
   const host = document.getElementById('qhost');
   if (!document.getElementById('qside') || host.dataset.plate !== PLATE.id) {
-    host.innerHTML = `<div class="q-block" id="qblock"><div>${plateHTML()}</div><div id="qside"></div></div>`;
+    host.innerHTML = `<div class="q-block" id="qblock" style="--ar:${(W / H).toFixed(4)}"><div class="q-plate">${plateHTML()}</div><div id="qside"></div></div>`;
     host.dataset.plate = PLATE.id; renderedQ = -1;
   }
   const side = document.getElementById('qside');
