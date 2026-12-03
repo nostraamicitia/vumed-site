@@ -170,6 +170,10 @@ button { font-family: inherit; }
 .q-block > * { animation: none; }
 #qside .result.show { animation: none; }
 #qside .result.show.fresh { animation: pdIn .4s cubic-bezier(.22,1,.36,1) both; }
+/* Vraagkant onder de plaat: kop, vraag, uitleg en knoppen in het midden; antwoordopties en uitlegkaart blijven links uitgelijnd */
+#qside { text-align: center; }
+#qside .q-num, #qside .q-btn-row { justify-content: center; }
+#qside .options, #qside .result { text-align: left; }
 
 .opt-btn { color: #3C3C43; background: #fff; border-width: 2px; border-color: #E3E3E8; box-shadow: 0 3px 0 #E6E6EC; font-weight: 600; }
 .opt-btn:hover:not(:disabled) { box-shadow: 0 4px 0 #CDE9FB; }
