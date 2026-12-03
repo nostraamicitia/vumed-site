@@ -10,7 +10,7 @@
 <script>(function(){var d=localStorage.getItem('vumed_theme')==='dark',e=document.documentElement;if(d)e.classList.add('dark');e.style.colorScheme=d?'dark':'light';})()</script>
 <script src="openai_config.js"></script>
 <script src="anatomie_platen.js?v=89"></script>
-<script src="anatomie_leerdoelen.js?v=7"></script>
+<script src="anatomie_leerdoelen.js?v=8"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
@@ -1114,7 +1114,7 @@ const atSort = s => s.toLowerCase().replace(/^(aa?|vv?|nn?|mm?|ligg?|rr?|lnn?|gl
 const atNorm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 // Soort structuur, afgeleid uit de Latijnse naam (eerste passende regel wint)
 const AT_CATS = [
-  { id: 'organ', name: 'Organen en weefsels', col: '#FF9600', dark: '#CC7000', re: /^(foramen omentale|fossa (pararectalis|ischioanalis|ovalis)|crista terminalis)/i,
+  { id: 'organ', name: 'Organen en weefsels', col: '#FF9600', dark: '#CC7000', re: /^(foramen omentale|bursa omentalis|fossa (pararectalis|ischioanalis|ovalis)|crista terminalis)/i,
     icon: '<path d="M12 21c-4.5-2-8-5.5-8-10a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.5-3.5 8-8 10z"/>' },
   { id: 'lymfe', name: 'Lymfe', col: '#00CD9C', dark: '#009970', re: /^(nll?|lnn?)\.?\s|^(nodi|nodus|trunci? lymph|truncus (jugularis|subclavius|bronchomediastinalis|intestinalis|lumbalis))|lymph|ductus thoracicus|cisterna chyli|tonsil/i,
     icon: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5l3.5 3M14 14l3.5 2.5"/>' },
