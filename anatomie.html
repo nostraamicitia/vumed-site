@@ -407,7 +407,13 @@ html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
 /* ── Bekijken: kop met het vak, spelmodi, links de tentamenstof per soort, rechts de plaat ── */
 body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
 body.mode-verken .exam-main { max-width: 900px; padding-left: 32px; padding-right: 32px; }   /* zelfde middenkolom als vumed.html (S.main) */
-.at-hero { animation: pdIn .5s cubic-bezier(.22,1,.36,1) both; }
+.at-hero { animation: pdIn .5s cubic-bezier(.22,1,.36,1) both; padding: 14px 18px 14px 22px; border-radius: 18px; box-shadow: 0 3px 0 var(--vakd, #3A9200); }
+.at-hero .m-eyebrow { font-size: 10.5px; }
+.at-hero h1 { font-size: 22px; margin-top: 0; }
+.at-hero .m-ring-in { width: 58px; height: 58px; } .at-hero .m-ring-in b { font-size: 15px; } .at-hero .m-ring-in small { font-size: 8.5px; margin-top: 1px; }
+.at-hero + .at-modes { margin-top: 14px; }
+.at-modes .at-mode { padding: 8px 12px; border-radius: 14px; } .at-modes .at-mode-ic { width: 34px; height: 34px; border-radius: 11px; }
+.at-platewrap .plate-cap { gap: 12px; } .at-platewrap .plate-cap span:last-child { text-align: right; }
 .at-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 22px; }
 .at-mode { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 2px solid #E3E3E8; border-radius: 16px; padding: 12px 14px; cursor: pointer;
   box-shadow: 0 3px 0 #E6E6EC; font: inherit; color: #1C1C1E; transition: border-color .15s, transform .1s; }
@@ -469,7 +475,11 @@ body.mode-verken .main-sidebar { position: fixed; left: 0; top: 0; z-index: 60; 
 body.mode-verken .exam-main { margin-top: 0; padding-top: 22px; }
 @media (max-width: 768px) { body.mode-verken { padding-left: 0; } body.mode-verken .exam-main { padding: 18px 16px 120px; } }
 .at-platewrap .plate, html.dark .at-platewrap .plate { border: none; }
-.imgbox.at-plate .num:not(.ex-on) { opacity: 0; pointer-events: none; }
+.imgbox.at-plate .num { cursor: pointer; }
+.imgbox.at-plate .num:hover { transform: translate(-50%, -50%) scale(1.15); }
+.imgbox.at-plate .num.at-exam { background: #1CB0F6; border-color: #1CB0F6; color: #fff; }   /* tentamenstof: blauw bolletje */
+.imgbox.at-plate .num.ex-on { background: #1C1C1E; border-color: #1C1C1E; color: #fff; transform: translate(-50%, -50%) scale(1.22); z-index: 2;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(28,176,246,.45); }   /* aangeklikte structuur */
 .ex-no { min-width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11.5px; flex-shrink: 0; }
 .ex-tip { position: fixed; pointer-events: none; z-index: 300; background: rgba(28,28,30,.93); color: #fff; padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 800;
   max-width: 280px; line-height: 1.3; transform: translate(16px, 14px); opacity: 0; transition: opacity .12s; }
@@ -1242,7 +1252,8 @@ function atRenderMain() {
   const box = document.getElementById('imgbox'); box.classList.add('at-plate');
   const pins = twinsOf(o.no);
   document.querySelectorAll('.layer').forEach(l => l.classList.toggle('pin', pins.includes(+l.dataset.layer)));
-  document.querySelectorAll('.num').forEach(b => { b.className = 'num' + (pins.includes(+b.dataset.no) ? ' ex-on' : ''); });
+  const inLijstNo = no => { const it = byNo(no); return !!it && EX.all.some(x => x.key === atKey(it.lat)); };
+  document.querySelectorAll('.num').forEach(b => { const no = +b.dataset.no; b.className = 'num' + (inLijstNo(no) ? ' at-exam' : '') + (pins.includes(no) ? ' ex-on' : ''); });
   // over de plaat bewegen: andere structuren lichten op met hun naam; klikken opent die structuur (als hij tentamenstof is)
   attachPlatePointer((no, ev) => {
     hoverLayers(no && !pins.includes(no) ? twinsOf(no) : []);
