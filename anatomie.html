@@ -407,10 +407,15 @@ html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
 /* ── Bekijken: kop met het vak, spelmodi, links de tentamenstof per soort, rechts de plaat ── */
 body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
 body.mode-verken .exam-main { max-width: 900px; padding-left: 32px; padding-right: 32px; }   /* zelfde middenkolom als vumed.html (S.main) */
-.at-back { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px -4px; padding: 6px 10px 6px 6px; border-radius: 10px; font-size: 15px; font-weight: 700;
+.at-top { display: flex; gap: 12px; align-items: stretch; }
+.at-top .at-hero { flex: 1; min-width: 0; }
+.at-back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 76px; flex-shrink: 0;
+  background: #fff; border: 2px solid #E3E3E8; border-radius: 18px; box-shadow: 0 3px 0 #E6E6EC; font-size: 12.5px; font-weight: 800;
   color: #6E6E73; text-decoration: none; transition: background .15s, color .15s; }
-.at-back:hover { background: rgba(60,60,67,0.08); color: #1C1C1E; }
-html.dark .at-back { color: #C7C7CC; } html.dark .at-back:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.at-back:hover { background: #F7F7FA; color: #1C1C1E; }
+.at-back:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; }
+html.dark .at-back { background: #2C2C2E; border-color: #48484A; color: #C7C7CC; box-shadow: 0 3px 0 #1C1C1E; } html.dark .at-back:hover { color: #fff; }
+.at-top + .at-modes { margin-top: 14px; }
 .at-hero { animation: pdIn .5s cubic-bezier(.22,1,.36,1) both; padding: 14px 18px 14px 22px; border-radius: 18px; box-shadow: 0 3px 0 var(--vakd, #3A9200); }
 .at-hero .m-eyebrow { font-size: 10.5px; }
 .at-hero h1 { font-size: 22px; margin-top: 0; }
@@ -1184,12 +1189,12 @@ function renderExplore() {
   const host = document.getElementById('qhost'); delete host.dataset.plate;
   const best = loadJ(BEST_KEY, {}), nItems = EX.list.reduce((a, p) => a + p.items.length, 0);
   const mastery = nItems ? Math.round(EX.list.reduce((a, p) => a + (best[p.id] || 0) * p.items.length, 0) / nItems) : 0;
-  host.innerHTML = `<a class="at-back" id="at-back" href="vumed.html"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M11.5 14L6.5 9L11.5 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Menu</a>
+  host.innerHTML = `<div class="at-top"><a class="at-back" id="at-back" href="vumed.html" title="Terug naar het menu"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M11.5 14L6.5 9L11.5 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></a>
     <div class="m-hero at-hero">
       <div><div class="m-eyebrow">Anatomie</div><h1>${VAK_NAMES[VAK] || 'Alle platen'}</h1>
 </div>
       <div class="m-ring"><div class="m-ring-in" style="--pct:${mastery}%"><b>${mastery}%</b><small>beheerst</small></div></div>
-    </div>
+    </div></div>
     <div class="at-modes">${AT_MODES.map(m => `<button class="at-mode" data-m="${m.id}" style="--c:${m.col};--d:${m.dark}">
       <span class="at-mode-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
       <b>${m.name}</b></button>`).join('')}</div>
