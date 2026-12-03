@@ -422,6 +422,36 @@ html.dark .at-tile { background: #2C2C2E; border-color: #48484A; color: #EBEBF0;
 /* zijbalk op deze pagina altijd uitgeklapt; geen inklapknop (die werd voor een terugknop aangezien) */
 body.mode-verken .sb-toggle { display: none !important; }
 html.sb-hidden body.mode-verken .main-sidebar { width: 258px; padding-left: 14px; padding-right: 14px; border-right-width: 1.5px; }
+/* Bekijken-indeling: ov = groepen onder elkaar; cat = icoontjes links + lijst gecentreerd; sel = icoontjes + lijst links, plaat rechts */
+.at-lay { display: grid; gap: 16px; align-items: start; }
+.at-lay.ov { display: flex; justify-content: center; }
+.at-col { width: min(520px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.at-rows { display: flex; flex-direction: column; gap: 8px; }
+.at-row { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid #E3E3E8; border-radius: 16px; box-shadow: 0 3px 0 #E6E6EC;
+  padding: 9px 14px 9px 10px; font: inherit; cursor: pointer; text-align: left; color: #1C1C1E; transition: background .15s, transform .1s; }
+.at-row:hover { background: #F7F7FA; } .at-row:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; }
+.at-row-ic { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--c); color: #fff; box-shadow: 0 2px 0 var(--d); }
+.at-row-t { flex: 1; font-size: 15px; font-weight: 900; line-height: 1.25; }
+.at-row-n { font-size: 12.5px; font-weight: 900; color: var(--d); background: color-mix(in srgb, var(--c) 16%, transparent); border-radius: 8px; padding: 2px 8px; }
+.at-row-chev { color: #8E8E93; flex-shrink: 0; }
+.at-lay.cat { grid-template-columns: 52px min(460px, calc(100% - 68px)); justify-content: center; }
+.at-lay.sel { grid-template-columns: 52px 268px minmax(0, 1fr); }
+.at-rail { position: sticky; top: 22px; display: flex; flex-direction: column; gap: 8px; }
+.at-rail-b { width: 50px; height: 50px; border-radius: 15px; border: 2px solid #E3E3E8; background: #fff; color: var(--c, #8E8E93); box-shadow: 0 3px 0 #E6E6EC;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .15s, transform .1s; }
+.at-rail-b:hover { background: #F7F7FA; } .at-rail-b:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; }
+.at-rail-b.on { background: var(--c); border-color: var(--c); color: #fff; box-shadow: 0 3px 0 var(--d); }
+.at-rail-b.home { margin-bottom: 4px; }
+.at-lay .at-list { background: #fff; border: 2px solid #E3E3E8; border-radius: 16px; box-shadow: 0 3px 0 #E6E6EC; padding: 6px; gap: 0; display: block; }
+.at-cat-head { display: flex; align-items: center; gap: 10px; padding: 6px 6px 8px; }
+.at-lay.cat .at-side { max-height: none; position: static; }
+@media (max-width: 820px) {
+  .at-lay.cat, .at-lay.sel { grid-template-columns: 1fr; }
+  .at-rail { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .at-rail-b { width: 46px; height: 46px; flex-shrink: 0; }
+}
+html.dark .at-row, html.dark .at-rail-b, html.dark .at-lay .at-list { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; box-shadow: 0 3px 0 #1C1C1E; }
+html.dark .at-rail-b:not(.on) { color: var(--c, #C7C7CC); } html.dark .at-rail-b.on { background: var(--c); color: #fff; }
 .at-top { display: flex; gap: 12px; align-items: stretch; }
 .at-top .at-hero { flex: 1; min-width: 0; }
 .at-hero-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
@@ -1128,7 +1158,7 @@ const MODES = [
 
 /* ── Bekijken: kop met het vak + spelmodi, links de tentamenstof per soort (uitklapbaar),
    klik een structuur aan en rechts verschijnt de plaat waarop hij oplicht, met uitleg ── */
-const EX = { list: [], all: [], key: null, occ: 0, q: '', open: new Set(), home: false };
+const EX = { list: [], all: [], key: null, cat: null, occ: 0, q: '', home: false };
 const LIJST = !!(window.ANATOMIE_ITEMLIJST && window.ANATOMIE_ITEMLIJST[VAK]);
 const AT_KEY = 'vumed_anat_bekijk_' + (VAK || 'alle');
 const twinsOf = no => { const it = byNo(no); return it ? ITEMS.filter(o => same(o, it)).map(o => o.no) : []; };
@@ -1185,7 +1215,7 @@ function startExplore(list) {
   loadHubChrome();
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
   MODE = 'verken'; EX.home = true; EX.list = list; EX.all = buildAtlas(list); EX.q = ''; EX.occ = 0;
-  EX.key = null; EX.open = new Set();   // starten in het overzicht met de groepen, nog geen plaat
+  EX.key = null; EX.cat = null;   // starten in het overzicht met de groepen, nog geen plaat
   // alle groepen dicht bij openen; je klapt zelf uit wat je wilt zien
   document.body.classList.remove('on-menu', 'mode-snel'); document.body.classList.add('mode-verken');
   document.getElementById('results-overlay').classList.remove('show');
@@ -1222,67 +1252,70 @@ function renderExplore() {
   host.querySelectorAll('.at-mode').forEach(b => b.onclick = () => { const en = atEntries(); if (en.length) startRun(en, b.dataset.m, 'mix'); });
   atRenderBody();
 }
-// Overzicht (nog niets gekozen): de groepen als tegels in het midden. Daarna: lijst links, plaat rechts.
-const atOverview = () => !EX.key && !EX.open.size && !EX.q.trim();
+// Drie standen: 'ov' = groepen onder elkaar (gecentreerd); 'cat' = lijst van één groep gecentreerd met links de
+// icoontjes van de groepen; 'sel' = structuur gekozen: icoontjes + lijst schuiven naar links, plaat rechts.
+const atState = () => EX.key ? 'sel' : (EX.cat || EX.q.trim()) ? 'cat' : 'ov';
+const atOverview = () => atState() === 'ov';
+const atVisible = () => { const q = EX.q.trim(); return q ? atFiltered() : EX.all.filter(e => e.cat === EX.cat); };
+const AT_ICON = (c, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg>`;
 function atRenderBody(focusSearch) {
   const body = document.getElementById('at-body'); if (!body) return;
+  const st = atState();
   const search = `<input class="at-search" id="at-search" type="search" placeholder="Zoek een structuur…" autocomplete="off" value="${EX.q.replace(/"/g, '&quot;')}">`;
-  if (atOverview()) {
-    body.innerHTML = `<div class="at-ov">${search}
-      <div class="at-tiles">${AT_GROUPS.map(c => { const n = EX.all.filter(e => e.cat === c.id).length; return n ? `<button class="at-tile" data-c="${c.id}" style="--c:${c.col};--d:${c.dark}">
-        <span class="at-tile-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span>
-        <span class="at-tile-t">${c.name}</span><span class="at-tile-n">${n} structuren</span></button>` : ''; }).join('')}</div>
-      <button class="at-more" id="at-plates">Zelf platen kiezen</button></div>`;
-    body.querySelectorAll('.at-tile').forEach(b => b.onclick = () => { EX.open = new Set([b.dataset.c]); atRenderBody(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const groups = AT_GROUPS.map(c => ({ c, n: EX.all.filter(e => e.cat === c.id).length })).filter(g => g.n);
+  if (st === 'ov') {
+    body.innerHTML = `<div class="at-lay ov"><div class="at-col">${search}
+      <div class="at-rows">${groups.map(({ c, n }) => `<button class="at-row" data-c="${c.id}" style="--c:${c.col};--d:${c.dark}">
+        <span class="at-row-ic">${AT_ICON(c, 20)}</span><span class="at-row-t">${c.name}</span><span class="at-row-n">${n}</span>
+        <svg class="at-row-chev" width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M6.5 4L11.5 9L6.5 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>
+      <button class="at-more" id="at-plates">Zelf platen kiezen</button></div></div>`;
+    body.querySelectorAll('.at-row').forEach(b => b.onclick = () => { EX.cat = b.dataset.c; atRenderBody(); });
   } else {
-    body.innerHTML = `<div class="at-grid">
-    <aside class="at-side">
-      <button class="at-all" id="at-all"><svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M11.5 14L6.5 9L11.5 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Alle onderwerpen</button>
-      <div class="at-head">${search}</div>
-      <div class="at-list" id="at-list"></div>
-      <button class="at-more" id="at-plates">Zelf platen kiezen</button>
-    </aside>
-    <section class="at-main" id="at-main"></section></div>`;
-    document.getElementById('at-all').onclick = () => { EX.key = null; EX.open = new Set(); EX.q = ''; atRenderBody(); };
-    atRenderList(); atRenderMain();
+    body.innerHTML = `<div class="at-lay ${st}">
+      <nav class="at-rail">
+        <button class="at-rail-b home" id="at-home" title="Alle groepen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+        ${groups.map(({ c, n }) => `<button class="at-rail-b ${c.id === EX.cat && !EX.q.trim() ? 'on' : ''}" data-c="${c.id}" title="${c.name} (${n})" style="--c:${c.col};--d:${c.dark}">${AT_ICON(c, 19)}</button>`).join('')}
+      </nav>
+      <aside class="at-side">${search}<div class="at-list" id="at-list"></div><button class="at-more" id="at-plates">Zelf platen kiezen</button></aside>
+      ${st === 'sel' ? '<section class="at-main" id="at-main"></section>' : ''}</div>`;
+    document.getElementById('at-home').onclick = () => { EX.key = null; EX.cat = null; EX.q = ''; atRenderBody(); };
+    body.querySelectorAll('.at-rail-b[data-c]').forEach(b => b.onclick = () => { EX.cat = b.dataset.c; EX.q = ''; atRenderBody(); });
+    atRenderList();
+    if (st === 'sel') atRenderMain();
   }
   document.getElementById('at-plates').onclick = () => { EX.home = false; showMenu(); };
   const inp = document.getElementById('at-search');
-  inp.oninput = e => { const was = atOverview(); EX.q = e.target.value; if (was !== atOverview()) atRenderBody(true); else atRenderList(); };
+  inp.oninput = e => { const was = atState(); EX.q = e.target.value; if (was !== atState()) atRenderBody(true); else atRenderList(); };
   if (focusSearch) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
 }
 function atRenderList() {
-  const box = document.getElementById('at-list'), list = atFiltered(), zoek = !!EX.q.trim();
+  const box = document.getElementById('at-list'); if (!box) return;
+  const zoek = !!EX.q.trim(), list = atVisible();
   if (!list.length) { box.innerHTML = `<div class="at-empty">Niets gevonden voor “${EX.q}”.</div>`; return; }
-  const chev = '<svg class="at-chev" width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  box.innerHTML = AT_GROUPS.map(c => {
-    const es = list.filter(e => e.cat === c.id); if (!es.length) return '';
-    const open = zoek || EX.open.has(c.id), regios = new Set(es.map(e => e.regio)).size > 1;
-    let rows = '', grp = null;
-    if (open) es.forEach(e => {
-      if (regios && e.regio !== grp) { grp = e.regio; rows += `<div class="at-grp">${grp}</div>`; }
-      rows += `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}">${e.lat}${e.asked ? `<span class="at-star" title="In ${e.asked} oude tentamenvra${e.asked === 1 ? 'ag' : 'gen'}">★</span>` : ''}<em>${e.nl}</em></button>`;
-    });
-    return `<div class="at-cat ${open ? 'open' : ''}" style="--c:${c.col};--d:${c.dark}">
-      <button class="at-cat-h" data-c="${c.id}"><span class="at-cat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span>
-        <span class="at-cat-t">${c.name}</span><span class="at-cat-n">${es.length}</span>${chev}</button>
-      ${open ? `<div class="at-cat-list">${rows}${!zoek ? `<button class="at-cat-run" data-c="${c.id}">Oefen deze ${es.length}</button>` : ''}</div>` : ''}</div>`;
-  }).join('');
-  box.querySelectorAll('.at-cat-h').forEach(b => b.onclick = () => { const id = b.dataset.c; EX.open.has(id) ? EX.open.delete(id) : EX.open.add(id); if (atOverview()) atRenderBody(); else atRenderList(); });
+  const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}">${e.lat}${e.asked ? `<span class="at-star" title="In ${e.asked} oude tentamenvra${e.asked === 1 ? 'ag' : 'gen'}">★</span>` : ''}<em>${e.nl}</em></button>`;
+  let html = '';
+  if (zoek) {
+    AT_GROUPS.forEach(c => { const es = list.filter(e => e.cat === c.id); if (es.length) html += `<div class="at-grp" style="color:${c.dark}">${c.name}</div>` + es.map(row).join(''); });
+  } else {
+    const c = catOf(EX.cat), regios = new Set(list.map(e => e.regio)).size > 1; let grp = null;
+    html += `<div class="at-cat-head" style="--c:${c.col};--d:${c.dark}"><span class="at-cat-ic">${AT_ICON(c, 18)}</span><span class="at-cat-t">${c.name}</span><span class="at-cat-n">${list.length}</span></div>`;
+    list.forEach(e => { if (regios && e.regio !== grp) { grp = e.regio; html += `<div class="at-grp">${grp}</div>`; } html += row(e); });
+    html += `<button class="at-cat-run" style="--c:${c.col};--d:${c.dark}">Oefen deze ${list.length}</button>`;
+  }
+  box.innerHTML = html;
   box.querySelectorAll('.at-it').forEach(b => b.onclick = () => atSelect(b.dataset.k));
-  box.querySelectorAll('.at-cat-run').forEach(b => b.onclick = () => {
-    const keys = new Set(EX.all.filter(e => e.cat === b.dataset.c).map(e => e.key)); const en = atEntries(keys); if (en.length) startRun(en, 'oefen', 'mix');
-  });
+  const run = box.querySelector('.at-cat-run');
+  if (run) run.onclick = () => { const en = atEntries(new Set(list.map(e => e.key))); if (en.length) startRun(en, 'oefen', 'mix'); };
 }
 function atSelect(k, occ, fromPlate) {
   const e = EX.all.find(x => x.key === k); if (!e) return;
+  const wasSel = atState() === 'sel', catChange = !EX.q.trim() && EX.cat !== e.cat;
   EX.key = k; EX.occ = occ || 0; saveJ(AT_KEY, k);
-  if (!EX.open.has(e.cat) && !EX.q.trim()) { EX.open.add(e.cat); atRenderList(); }
-  document.querySelectorAll('.at-it').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  if (!EX.q.trim()) EX.cat = e.cat;
+  if (!wasSel || catChange) atRenderBody(); else { document.querySelectorAll('.at-it').forEach(b => b.classList.toggle('on', b.dataset.k === k)); atRenderMain(); }
   const li = document.querySelector(`.at-it[data-k="${CSS.escape(k)}"]`);
   if (li) li.scrollIntoView({ block: 'nearest', behavior: fromPlate ? 'smooth' : 'auto' });
-  atRenderMain();
-  if (!fromPlate && window.innerWidth <= 820) document.getElementById('at-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!fromPlate && window.innerWidth <= 820) { const m = document.getElementById('at-main'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }
 function atRenderMain() {
   const main = document.getElementById('at-main'), e = atCur(), tip = document.getElementById('ex-tip');
@@ -1314,14 +1347,13 @@ function atRenderMain() {
     tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; tip.classList.add('show');
   }, no => {
     const it = byNo(no), k = atKey(it.lat), x = EX.all.find(y => y.key === k); if (!x) return;
-    if (EX.q && !atFiltered().includes(x)) { EX.q = ''; document.getElementById('at-search').value = ''; atRenderList(); }
+    if (EX.q && !atFiltered().includes(x)) EX.q = '';
     atSelect(k, Math.max(0, x.occ.findIndex(y => y.plate === PLATE)), true);
   });
 }
 function atStep(d) {
-  if (atOverview()) return;
-  const zoek = !!EX.q.trim(), list = atFiltered().filter(e => zoek || EX.open.has(e.cat));
-  const ord = AT_GROUPS.flatMap(c => list.filter(e => e.cat === c.id)); if (!ord.length) return;
+  if (atState() === 'ov') return;
+  const ord = atVisible(); if (!ord.length) return;
   const i = ord.findIndex(e => e.key === EX.key);
   const n = i < 0 ? 0 : Math.max(0, Math.min(ord.length - 1, i + d));
   if (ord[n].key !== EX.key) atSelect(ord[n].key, 0, true);
