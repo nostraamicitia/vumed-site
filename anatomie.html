@@ -407,6 +407,21 @@ html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
 /* ── Bekijken: kop met het vak, spelmodi, links de tentamenstof per soort, rechts de plaat ── */
 body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
 body.mode-verken .exam-main { max-width: 900px; padding-left: 32px; padding-right: 32px; }   /* zelfde middenkolom als vumed.html (S.main) */
+.at-ov { display: flex; flex-direction: column; gap: 14px; }
+.at-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.at-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; background: #fff; border: 2px solid #E3E3E8; border-radius: 18px;
+  box-shadow: 0 3px 0 #E6E6EC; padding: 16px; font: inherit; color: #1C1C1E; cursor: pointer; transition: background .15s, transform .1s; }
+.at-tile:hover { background: #F7F7FA; } .at-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; }
+.at-tile-ic { width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--c); color: #fff; box-shadow: 0 3px 0 var(--d); margin-bottom: 8px; }
+.at-tile-t { font-size: 16px; font-weight: 900; line-height: 1.25; } .at-tile-n { font-size: 13px; font-weight: 800; color: var(--d); }
+.at-all { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 800; color: #6E6E73; cursor: pointer; padding: 2px 4px; border-radius: 8px; }
+.at-all:hover { color: #1CB0F6; }
+.at-pick { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; min-height: 360px; border: 2px dashed #E3E3E8; border-radius: 18px; color: #8E8E93; font-size: 14px; font-weight: 600; padding: 24px; }
+.at-pick b { color: #1C1C1E; font-size: 16px; font-weight: 900; }
+html.dark .at-tile { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; box-shadow: 0 3px 0 #1C1C1E; } html.dark .at-pick { border-color: #48484A; } html.dark .at-pick b { color: #fff; }
+/* zijbalk op deze pagina altijd uitgeklapt; geen inklapknop (die werd voor een terugknop aangezien) */
+body.mode-verken .sb-toggle { display: none !important; }
+html.sb-hidden body.mode-verken .main-sidebar { width: 258px; padding-left: 14px; padding-right: 14px; border-right-width: 1.5px; }
 .at-top { display: flex; gap: 12px; align-items: stretch; }
 .at-top .at-hero { flex: 1; min-width: 0; }
 .at-back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 76px; flex-shrink: 0;
@@ -482,7 +497,6 @@ body:not(.mode-verken) .main-sidebar, body:not(.mode-verken) .sb-toggle, body:no
 body:not(.mode-verken) .ms-sheet, body:not(.mode-verken) .ms-sheet-backdrop, body:not(.mode-verken) #bg-decor { display: none !important; }
 body.mode-verken .site-header { display: none; }
 body.mode-verken { padding-left: 258px; transition: padding-left .28s cubic-bezier(.4,0,.2,1); }
-html.sb-hidden body.mode-verken { padding-left: 0; }
 body.mode-verken .main-sidebar { position: fixed; left: 0; top: 0; z-index: 60; }
 body.mode-verken .exam-main { margin-top: 0; padding-top: 22px; }
 @media (max-width: 768px) { body.mode-verken { padding-left: 0; } body.mode-verken .exam-main { padding: 18px 16px 120px; } }
@@ -1164,16 +1178,16 @@ function buildAtlas(plates) {
 // zijbalk pas laden als Bekijken opent (achtergrond blijft wit, zonder icoontjes) (de quiz blijft schoon, zoals de toetspagina's)
 function loadHubChrome() {
   if (window.__anatHub) return; window.__anatHub = true;
-  window.NAVBAR_ACTIVE = 'tentamens'; window.VUMED_TUT_OFF = true;   // geen hub-rondleiding op deze pagina
+  window.NAVBAR_ACTIVE = 'tentamens'; window.VUMED_TUT_OFF = true;
+  // zijbalk uitgeklapt houden, ook als je hierna terug naar de tentamenpagina gaat
+  try { localStorage.setItem('vumed_sidebar_hidden', '0'); } catch (e) {} document.documentElement.classList.remove('sb-hidden');   // geen hub-rondleiding op deze pagina
   ['navbar.js?v=56'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
 }
 function startExplore(list) {
   loadHubChrome();
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
   MODE = 'verken'; EX.home = true; EX.list = list; EX.all = buildAtlas(list); EX.q = ''; EX.occ = 0;
-  const saved = loadJ(AT_KEY, null);
-  const start = EX.all.find(e => e.key === saved) || EX.all[0];
-  EX.key = start ? start.key : null;
+  EX.key = null; EX.open = new Set();   // starten in het overzicht met de groepen, nog geen plaat
   // alle groepen dicht bij openen; je klapt zelf uit wat je wilt zien
   document.body.classList.remove('on-menu', 'mode-snel'); document.body.classList.add('mode-verken');
   document.getElementById('results-overlay').classList.remove('show');
@@ -1201,21 +1215,42 @@ function renderExplore() {
     <div class="at-modes">${AT_MODES.map(m => `<button class="at-mode" data-m="${m.id}" style="--c:${m.col};--d:${m.dark}">
       <span class="at-mode-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
       <b>${m.name}</b></button>`).join('')}</div>
-    <div class="at-grid">
-    <aside class="at-side">
-      <div class="at-head"><input class="at-search" id="at-search" type="search" placeholder="Zoek een structuur…" autocomplete="off" value="${EX.q.replace(/"/g, '&quot;')}"></div>
-      <div class="at-list" id="at-list"></div>
-      <button class="at-more" id="at-plates">Zelf platen kiezen</button>
-    </aside>
-    <section class="at-main" id="at-main"></section></div>`;
+    <div id="at-body"></div>`;
   let tip = document.getElementById('ex-tip');
   if (!tip) { tip = document.createElement('div'); tip.id = 'ex-tip'; tip.className = 'ex-tip'; document.body.appendChild(tip); }
   // terug naar waar je vandaan kwam (tentamenpagina), anders naar vumed.html
   document.getElementById('at-back').onclick = e => { let ret = null; try { ret = sessionStorage.getItem('vumed_return'); } catch (x) {} if (ret) { e.preventDefault(); location.href = ret; } };
   host.querySelectorAll('.at-mode').forEach(b => b.onclick = () => { const en = atEntries(); if (en.length) startRun(en, b.dataset.m, 'mix'); });
+  atRenderBody();
+}
+// Overzicht (nog niets gekozen): de groepen als tegels in het midden. Daarna: lijst links, plaat rechts.
+const atOverview = () => !EX.key && !EX.open.size && !EX.q.trim();
+function atRenderBody(focusSearch) {
+  const body = document.getElementById('at-body'); if (!body) return;
+  const search = `<input class="at-search" id="at-search" type="search" placeholder="Zoek een structuur…" autocomplete="off" value="${EX.q.replace(/"/g, '&quot;')}">`;
+  if (atOverview()) {
+    body.innerHTML = `<div class="at-ov">${search}
+      <div class="at-tiles">${AT_GROUPS.map(c => { const n = EX.all.filter(e => e.cat === c.id).length; return n ? `<button class="at-tile" data-c="${c.id}" style="--c:${c.col};--d:${c.dark}">
+        <span class="at-tile-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span>
+        <span class="at-tile-t">${c.name}</span><span class="at-tile-n">${n} structuren</span></button>` : ''; }).join('')}</div>
+      <button class="at-more" id="at-plates">Zelf platen kiezen</button></div>`;
+    body.querySelectorAll('.at-tile').forEach(b => b.onclick = () => { EX.open = new Set([b.dataset.c]); atRenderBody(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  } else {
+    body.innerHTML = `<div class="at-grid">
+    <aside class="at-side">
+      <button class="at-all" id="at-all"><svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M11.5 14L6.5 9L11.5 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Alle onderwerpen</button>
+      <div class="at-head">${search}</div>
+      <div class="at-list" id="at-list"></div>
+      <button class="at-more" id="at-plates">Zelf platen kiezen</button>
+    </aside>
+    <section class="at-main" id="at-main"></section></div>`;
+    document.getElementById('at-all').onclick = () => { EX.key = null; EX.open = new Set(); EX.q = ''; atRenderBody(); };
+    atRenderList(); atRenderMain();
+  }
   document.getElementById('at-plates').onclick = () => { EX.home = false; showMenu(); };
-  document.getElementById('at-search').oninput = e => { EX.q = e.target.value; atRenderList(); };
-  atRenderList(); atRenderMain();
+  const inp = document.getElementById('at-search');
+  inp.oninput = e => { const was = atOverview(); EX.q = e.target.value; if (was !== atOverview()) atRenderBody(true); else atRenderList(); };
+  if (focusSearch) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
 }
 function atRenderList() {
   const box = document.getElementById('at-list'), list = atFiltered(), zoek = !!EX.q.trim();
@@ -1234,7 +1269,7 @@ function atRenderList() {
         <span class="at-cat-t">${c.name}</span><span class="at-cat-n">${es.length}</span>${chev}</button>
       ${open ? `<div class="at-cat-list">${rows}${!zoek ? `<button class="at-cat-run" data-c="${c.id}">Oefen deze ${es.length}</button>` : ''}</div>` : ''}</div>`;
   }).join('');
-  box.querySelectorAll('.at-cat-h').forEach(b => b.onclick = () => { const id = b.dataset.c; EX.open.has(id) ? EX.open.delete(id) : EX.open.add(id); atRenderList(); });
+  box.querySelectorAll('.at-cat-h').forEach(b => b.onclick = () => { const id = b.dataset.c; EX.open.has(id) ? EX.open.delete(id) : EX.open.add(id); if (atOverview()) atRenderBody(); else atRenderList(); });
   box.querySelectorAll('.at-it').forEach(b => b.onclick = () => atSelect(b.dataset.k));
   box.querySelectorAll('.at-cat-run').forEach(b => b.onclick = () => {
     const keys = new Set(EX.all.filter(e => e.cat === b.dataset.c).map(e => e.key)); const en = atEntries(keys); if (en.length) startRun(en, 'oefen', 'mix');
@@ -1252,8 +1287,9 @@ function atSelect(k, occ, fromPlate) {
 }
 function atRenderMain() {
   const main = document.getElementById('at-main'), e = atCur(), tip = document.getElementById('ex-tip');
+  if (!main) return;
   if (tip) tip.classList.remove('show');
-  if (!e) { main.innerHTML = `<div class="at-card">Kies links een structuur.</div>`; return; }
+  if (!e) { main.innerHTML = `<div class="at-pick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><b>Kies links een structuur</b><span>Dan zie je hem hier op de anatomieplaat, met uitleg.</span></div>`; return; }
   const o = e.occ[Math.min(EX.occ, e.occ.length - 1)], c = catOf(e.cat);
   setPlate(o.plate.id);
   main.innerHTML = `<div class="at-platewrap" style="width:min(100%, ${W}px, calc(74vh * ${(W / H).toFixed(3)}))">${plateHTML()}</div><div class="at-card" style="--c:${c.col};--d:${c.dark}">
@@ -1284,6 +1320,7 @@ function atRenderMain() {
   });
 }
 function atStep(d) {
+  if (atOverview()) return;
   const zoek = !!EX.q.trim(), list = atFiltered().filter(e => zoek || EX.open.has(e.cat));
   const ord = AT_GROUPS.flatMap(c => list.filter(e => e.cat === c.id)); if (!ord.length) return;
   const i = ord.findIndex(e => e.key === EX.key);
