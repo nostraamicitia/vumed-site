@@ -424,12 +424,10 @@ body.mode-verken .sb-toggle { display: none !important; }
 html.sb-hidden body.mode-verken .main-sidebar { width: 258px; padding-left: 14px; padding-right: 14px; border-right-width: 1.5px; }
 .at-top { display: flex; gap: 12px; align-items: stretch; }
 .at-top .at-hero { flex: 1; min-width: 0; }
-.at-back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 76px; flex-shrink: 0;
-  background: #fff; border: 2px solid #E3E3E8; border-radius: 18px; box-shadow: 0 3px 0 #E6E6EC; font-size: 12.5px; font-weight: 800;
-  color: #6E6E73; text-decoration: none; transition: background .15s, color .15s; }
-.at-back:hover { background: #F7F7FA; color: #1C1C1E; }
-.at-back:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; }
-html.dark .at-back { background: #2C2C2E; border-color: #48484A; color: #C7C7CC; box-shadow: 0 3px 0 #1C1C1E; } html.dark .at-back:hover { color: #fff; }
+.at-hero-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.at-back { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.22); color: #fff; text-decoration: none; transition: background .15s, transform .1s; }
+.at-back:hover { background: rgba(255,255,255,.34); } .at-back:active { transform: scale(.94); }
 .at-top + .at-modes { margin-top: 14px; }
 .at-hero { animation: pdIn .5s cubic-bezier(.22,1,.36,1) both; padding: 14px 18px 14px 22px; border-radius: 18px; box-shadow: 0 3px 0 var(--vakd, #3A9200); }
 .at-hero .m-eyebrow { font-size: 10.5px; }
@@ -1206,9 +1204,10 @@ function renderExplore() {
   const host = document.getElementById('qhost'); delete host.dataset.plate;
   const best = loadJ(BEST_KEY, {}), nItems = EX.list.reduce((a, p) => a + p.items.length, 0);
   const mastery = nItems ? Math.round(EX.list.reduce((a, p) => a + (best[p.id] || 0) * p.items.length, 0) / nItems) : 0;
-  host.innerHTML = `<div class="at-top"><a class="at-back" id="at-back" href="vumed.html" title="Terug naar het menu"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M11.5 14L6.5 9L11.5 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></a>
+  host.innerHTML = `<div class="at-top">
     <div class="m-hero at-hero">
-      <div><div class="m-eyebrow">Anatomie</div><h1>${VAK_NAMES[VAK] || 'Alle platen'}</h1>
+      <div class="at-hero-l"><a class="at-back" id="at-back" href="vumed.html" title="Terug naar het menu" aria-label="Terug naar het menu"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M11 14L6 9L11 4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div><div class="m-eyebrow">Anatomie</div><h1>${VAK_NAMES[VAK] || 'Alle platen'}</h1></div>
 </div>
       <div class="m-ring"><div class="m-ring-in" style="--pct:${mastery}%"><b>${mastery}%</b><small>beheerst</small></div></div>
     </div></div>
