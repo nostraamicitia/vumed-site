@@ -406,7 +406,7 @@ html.dark .m-start { background: linear-gradient(transparent, #1C1C1E 30%); }
 
 /* ── Bekijken: kop met het vak, spelmodi, links de tentamenstof per soort, rechts de plaat ── */
 body.mode-verken #hdr-right, body.mode-verken .summary, body.mode-verken .streak-wrap, body.mode-verken .chat-tab { display: none !important; }
-body.mode-verken .exam-main { max-width: 1180px; }
+body.mode-verken .exam-main { max-width: 900px; padding-left: 32px; padding-right: 32px; }   /* zelfde middenkolom als vumed.html (S.main) */
 .at-hero { animation: pdIn .5s cubic-bezier(.22,1,.36,1) both; }
 .at-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 22px; }
 .at-mode { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 2px solid #E3E3E8; border-radius: 16px; padding: 12px 14px; cursor: pointer;
@@ -416,7 +416,7 @@ body.mode-verken .exam-main { max-width: 1180px; }
 .at-mode-ic { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--c); color: #fff; box-shadow: 0 3px 0 var(--d); }
 .at-mode b { display: block; font-size: 15.5px; font-weight: 900; }
 .at-mode small { display: block; font-size: 12.5px; font-weight: 700; color: #6E6E73; line-height: 1.35; margin-top: 1px; }
-.at-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: start; }
+.at-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
 .at-side { position: sticky; top: 22px; max-height: calc(100vh - 44px); display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .at-search { width: 100%; font: inherit; font-size: 14px; font-weight: 700; padding: 11px 14px; border-radius: 14px; border: 2px solid #E3E3E8; background: #fff; color: #1C1C1E; outline: none; }
 .at-search:focus { border-color: #1CB0F6; }
@@ -453,7 +453,8 @@ body.mode-verken .exam-main { max-width: 1180px; }
 .at-occ button { font: inherit; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 8px; border: 1.5px solid #D1D1D6; background: #fff; color: #1C1C1E; cursor: pointer; }
 .at-occ button:hover { border-color: var(--c); }
 .at-occ button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, #fff); }
-@media (max-width: 900px) { .at-modes { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .at-modes { grid-template-columns: 1fr; } }
+.at-mode small { overflow-wrap: anywhere; }
 @media (max-width: 820px) { .at-grid { grid-template-columns: 1fr; } .at-side { position: static; max-height: 55vh; } }
 html.dark .at-mode, html.dark .at-cat, html.dark .at-card, html.dark .at-search { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; box-shadow: 0 3px 0 #1C1C1E; }
 html.dark .at-cat.open, html.dark .at-card { border-color: var(--c, #48484A); }
@@ -468,7 +469,7 @@ body.mode-verken { padding-left: 258px; transition: padding-left .28s cubic-bezi
 html.sb-hidden body.mode-verken { padding-left: 0; }
 body.mode-verken .main-sidebar { position: fixed; left: 0; top: 0; z-index: 60; }
 body.mode-verken .exam-main { margin-top: 0; padding-top: 22px; }
-@media (max-width: 768px) { body.mode-verken { padding-left: 0; } body.mode-verken .exam-main { padding-bottom: 120px; } }
+@media (max-width: 768px) { body.mode-verken { padding-left: 0; } body.mode-verken .exam-main { padding: 18px 16px 120px; } }
 .imgbox.at-plate .num:not(.ex-on) { opacity: 0; pointer-events: none; }
 .ex-no { min-width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11.5px; flex-shrink: 0; }
 .ex-tip { position: fixed; pointer-events: none; z-index: 300; background: rgba(28,28,30,.93); color: #fff; padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 800;
