@@ -1149,11 +1149,11 @@ function buildAtlas(plates) {
   const volg = n => { const i = REGIO_REGELS.findIndex(r => r[0] === n); return i < 0 ? 999 : i; };
   return [...map.values()].sort((a, b) => volg(a.regio) - volg(b.regio) || atSort(a.lat).localeCompare(atSort(b.lat), 'nl'));
 }
-// zijbalk + achtergrond pas laden als Bekijken opent (de quiz blijft schoon, zoals de toetspagina's)
+// zijbalk pas laden als Bekijken opent (achtergrond blijft wit, zonder icoontjes) (de quiz blijft schoon, zoals de toetspagina's)
 function loadHubChrome() {
   if (window.__anatHub) return; window.__anatHub = true;
   window.NAVBAR_ACTIVE = 'tentamens'; window.VUMED_TUT_OFF = true;   // geen hub-rondleiding op deze pagina
-  ['navbar.js?v=56', 'bg-decor.js?v=4'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
+  ['navbar.js?v=56'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
 }
 function startExplore(list) {
   loadHubChrome();
