@@ -323,7 +323,8 @@ body.chat-open .nb-fill { animation-play-state: paused; }
   body:not(.mode-verken) .q-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 36px; align-items: center; }
   body:not(.mode-verken) .q-plate { justify-self: end; width: min(100%, calc((100dvh - 200px) * var(--ar, 1) + 22px)); }
   body:not(.mode-verken) #qside { text-align: left; }
-  body:not(.mode-verken) #qside .q-num, body:not(.mode-verken) #qside .q-btn-row { justify-content: flex-start; }
+  body:not(.mode-verken) #qside .q-num { justify-content: flex-start; }
+  body:not(.mode-verken) #qside .q-btn-row { justify-content: center; }   /* Controleer en Sla over gecentreerd onder de antwoorden */
   body.chat-open:not(.mode-verken) .exam-main { margin-left: max(384px, calc((100vw - 1180px) / 2)); }
 }
 
