@@ -2223,12 +2223,13 @@ function ResetPasswordModal({ onClose }) {
 }
 
 /* Vakken met anatomie-platen (anatomie_platen.js → anatomie.html?vak=<slug>). */
-const ANATOMIE_VAKKEN = new Set(["metabole_systemen", "bouw_en_bewegen", "circulatie_en_volumeregulatie", "homeostase", "hersenen_en_zintuigen", "start_van_het_leven"]);
+const ANATOMIE_VAKKEN = new Set(["metabole_systemen", "bouw_en_bewegen", "circulatie_en_volumeregulatie", "homeostase", "hersenen_en_zintuigen", "start_van_het_leven", "leefstijl_en_gezondheidszorg", "schade_afweer_en_herstel", "arts_en_pati_nt_4", "spijsvertering_en_stofwisseling"]);
+const ANAT_ALIAS = { arts_en_pati_nt_4: "arts_en_patient_4" };   // vak-slug op de tentamenpagina → anatomie.html?vak=
 
 /* ── Anatomie-knop op de vakkaart: smalle knop in de vakkleur, opent anatomie.html?vak=<slug> ── */
 function AnatomieMenu({ slug, col }) {
   // Anatomie-knop op de tentamenpagina: gaat meteen naar de anatomiepagina van het vak (daar kies je oefenen/toets/bekijken)
-  const openPage = () => { try { sessionStorage.setItem("vumed_return", "vumed.html"); } catch (e) {} window.location.href = "anatomie.html?vak=" + slug; };
+  const openPage = () => { try { sessionStorage.setItem("vumed_return", "vumed.html"); } catch (e) {} window.location.href = "anatomie.html?vak=" + (ANAT_ALIAS[slug] || slug); };
   return (
     <div className="anat-menu">
       <button className="year-btn anat-toggle" onClick={openPage}

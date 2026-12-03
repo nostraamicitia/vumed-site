@@ -10,7 +10,8 @@
 <script>(function(){var d=localStorage.getItem('vumed_theme')==='dark',e=document.documentElement;if(d)e.classList.add('dark');e.style.colorScheme=d?'dark':'light';})()</script>
 <script src="openai_config.js"></script>
 <script src="anatomie_platen.js?v=89"></script>
-<script src="anatomie_leerdoelen.js?v=10"></script>
+<script src="anatomie_leerdoelen.js?v=11"></script>
+<script>(function(){var v=(new URLSearchParams(location.search).get('vak')||'').replace(/[^a-z0-9_]/gi,'');if(v)document.write('<script src="anatomie_vragen/'+v+'.js?v=1"><\/script>');})()</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
@@ -494,7 +495,40 @@ html.dark .at-pl { border-color: #3A3A3C; color: #C7C7CC; } html.dark .at-pl b {
 .at-it em { display: block; font-style: normal; font-weight: 600; font-size: 12.5px; color: #8E8E93; }
 .at-it:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
 .at-it.on { background: var(--c); color: #fff; } .at-it.on em { color: rgba(255,255,255,.9); }
-.at-star { color: #FFB020; font-size: 11px; margin-left: 5px; } .at-it.on .at-star { color: #fff; }
+.at-star { color: #FFB020; font-size: 11px; margin-left: 5px; padding: 1px 4px; border-radius: 6px; cursor: help; display: inline-flex; align-items: center; gap: 1px; }
+.at-star small { font-size: 10px; font-weight: 900; }
+.at-star:hover { background: #FFF4D6; } .at-it.on .at-star { color: #fff; } .at-it.on .at-star:hover { background: rgba(255,255,255,.22); }
+.at-card .at-asked { border: none; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #FFF4D6; border-radius: 9px; padding: 5px 10px; }
+.at-card .at-asked span { font-weight: 800; color: #1CB0F6; } .at-card .at-asked:hover span { text-decoration: underline; }
+/* oude toetsvragen: hover-lijst en pop-up */
+.vq-tip { position: fixed; z-index: 400; pointer-events: none; background: rgba(28,28,30,.95); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; max-width: 290px; opacity: 0; transition: opacity .12s; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.vq-tip.show { opacity: 1; }
+.vq-tip b { display: block; font-size: 13px; margin-bottom: 5px; color: #FFC800; }
+.vq-tip div { font-weight: 600; opacity: .92; line-height: 1.5; } .vq-tip i { display: block; margin-top: 6px; font-style: normal; font-weight: 800; color: #7FD3FF; }
+.vq-ov { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.vq-box { background: #fff; border-radius: 20px; width: min(680px, 100%); max-height: 86vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden; }
+.vq-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 14px; border-bottom: 2px solid #F0F0F0; }
+.vq-head h3 { font-size: 18px; font-weight: 900; flex: 1; } .vq-head h3 small { display: block; font-size: 12.5px; color: #8E8E93; font-weight: 700; margin-top: 2px; }
+.vq-x { width: 34px; height: 34px; border-radius: 50%; border: none; background: #F2F2F7; cursor: pointer; font-size: 18px; font-weight: 900; color: #636366; }
+.vq-body { overflow-y: auto; padding: 6px 20px 20px; }
+.vq-item { padding: 16px 0; border-bottom: 2px solid #F2F2F7; } .vq-item:last-child { border-bottom: none; }
+.vq-src { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #B07800; margin-bottom: 8px; }
+.vq-src span { background: #FFF4D6; border-radius: 7px; padding: 2px 8px; }
+.vq-src a { margin-left: auto; color: #1CB0F6; text-decoration: none; } .vq-src a:hover { text-decoration: underline; }
+.vq-ctx { font-size: 14px; color: #636366; margin-bottom: 6px; line-height: 1.5; }
+.vq-q { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+.vq-dd { color: #3D8B00; border-bottom: 2px solid #58CC02; }
+.vq-img { max-width: 100%; max-height: 300px; border-radius: 10px; margin: 4px 0 8px; display: block; }
+.vq-opts { list-style: none; display: grid; gap: 6px; }
+.vq-opts li { display: flex; gap: 9px; align-items: flex-start; border: 2px solid #E5E5EA; border-radius: 11px; padding: 8px 11px; font-size: 14px; line-height: 1.4; }
+.vq-opts li span { flex: none; width: 22px; height: 22px; border-radius: 6px; background: #F2F2F7; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; }
+.vq-opts li.ok { border-color: #58CC02; background: #F0FFF4; color: #1C6B2E; font-weight: 700; } .vq-opts li.ok span { background: #58CC02; color: #fff; }
+.vq-ans { font-size: 13.5px; background: #F0FFF4; color: #1C6B2E; border-radius: 10px; padding: 8px 11px; margin-top: 6px; }
+.vq-ans.vq-open { background: #F2F2F7; color: #636366; }
+html.dark .vq-box { background: #1C1C1E; color: #F2F2F7; } html.dark .vq-head, html.dark .vq-item { border-color: #2C2C2E; }
+html.dark .vq-x, html.dark .vq-opts li span { background: #2C2C2E; color: #E5E5EA; } html.dark .vq-opts li { border-color: #3A3A3C; }
+html.dark .vq-opts li.ok { background: rgba(88,204,2,.14); color: #8EE65A; } html.dark .vq-ans { background: rgba(88,204,2,.14); color: #8EE65A; }
+html.dark .vq-src span, html.dark .at-card .at-asked, html.dark .at-star:hover { background: rgba(255,200,0,.14); }
 .at-cat-run { display: block; width: calc(100% - 6px); margin: 8px 3px 2px; border: none; border-radius: 12px; padding: 9px; font: inherit; font-size: 13.5px; font-weight: 900;
   background: var(--c); color: #fff; box-shadow: 0 3px 0 var(--d); cursor: pointer; }
 .at-cat-run:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--d); }
@@ -620,9 +654,13 @@ html.dark .at-occ button { background: #3A3A3C; border-color: #48484A; color: #E
 <script>
 const PARAMS = new URLSearchParams(location.search);
 const VAK = (PARAMS.get('vak') || '').replace(/[^a-z0-9_]/gi, '');
-const VAK_NAMES = { metabole_systemen: 'Metabole systemen', bouw_en_bewegen: 'Bouw en Bewegen', circulatie_en_volumeregulatie: 'Circulatie en volumeregulatie', homeostase: 'Homeostase', hersenen_en_zintuigen: 'Hersenen en zintuigen', start_van_het_leven: 'Start van het leven' };
-const VAK_COLORS = { metabole_systemen: ['#FFC800', '#C49800'], bouw_en_bewegen: ['#58CC02', '#3A9200'], circulatie_en_volumeregulatie: ['#FF6B35', '#C44A1A'], homeostase: ['#00CD9C', '#009970'], hersenen_en_zintuigen: ['#CE82FF', '#9345D4'], start_van_het_leven: ['#FF86D0', '#CC4FAA'] };
+const VAK_NAMES = { metabole_systemen: 'Metabole systemen', bouw_en_bewegen: 'Bouw en Bewegen', circulatie_en_volumeregulatie: 'Circulatie en volumeregulatie', homeostase: 'Homeostase', hersenen_en_zintuigen: 'Hersenen en zintuigen', start_van_het_leven: 'Start van het leven', leefstijl_en_gezondheidszorg: 'Leefstijl en gezondheidszorg', schade_afweer_en_herstel: 'Schade, afweer en herstel', arts_en_patient_4: 'Arts en patiënt 4', spijsvertering_en_stofwisseling: 'Spijsvertering en stofwisseling' };
+const VAK_COLORS = { metabole_systemen: ['#FFC800', '#C49800'], bouw_en_bewegen: ['#58CC02', '#3A9200'], circulatie_en_volumeregulatie: ['#FF6B35', '#C44A1A'], homeostase: ['#00CD9C', '#009970'], hersenen_en_zintuigen: ['#CE82FF', '#9345D4'], start_van_het_leven: ['#FF86D0', '#CC4FAA'], leefstijl_en_gezondheidszorg: ['#FF9600', '#C47200'], schade_afweer_en_herstel: ['#FF4B4B', '#C42B2B'], arts_en_patient_4: ['#1CB0F6', '#0E85B5'], spijsvertering_en_stofwisseling: ['#FFA040', '#C46E00'] };
 const PLATES = (window.ANATOMIE_PLATEN || []).filter(p => !VAK || p.vak === VAK);
+// Oude toetsvragen per structuur (anatomie_vragen/<vak>.js): het sterretje = aantal vragen waarin hij voorkomt
+const AV = window.ANAT_VRAGEN || { q: [], s: {} };
+const vragenVan = lat => AV.s[lat.toLowerCase()] || [];
+if (window.ANAT_VRAGEN) PLATES.forEach(p => p.items.forEach(it => { it.asked = vragenVan(it.lat).length; }));
 let PLATE = PLATES[0], ITEMS = PLATE.items, W = PLATE.W, H = PLATE.H;
 function setPlate(id) { PLATE = PLATES.find(p => p.id === id) || PLATES[0]; ITEMS = PLATE.items; W = PLATE.W; H = PLATE.H; }
 // Zelfde naam = zelfde structuur (bv. links en rechts aangewezen): telt allebei als goed
@@ -1195,10 +1233,11 @@ function buildAtlas(plates) {
     if (LIJST && it.buitenLeerdoel) return;
     const k = atKey(it.lat);
     let e = map.get(k);
-    if (!e) map.set(k, e = { key: k, lat: it.lat, nl: it.nl, facts: [], asked: 0, occ: [], regio: regioVan(p), cat: atCat(it.lat) });
+    if (!e) map.set(k, e = { key: k, lat: it.lat, nl: it.nl, facts: [], asked: 0, qs: [], occ: [], regio: regioVan(p), cat: atCat(it.lat) });
     if (!e.occ.some(o => o.plate === p)) e.occ.push({ plate: p, no: it.no });
     if ((it.facts || []).length > e.facts.length) e.facts = it.facts;
-    e.asked = Math.max(e.asked, it.asked || 0);
+    vragenVan(it.lat).forEach(i => { if (!e.qs.includes(i)) e.qs.push(i); });
+    e.asked = AV.q.length ? e.qs.length : Math.max(e.asked, it.asked || 0);
   }));
   const volg = n => { const i = REGIO_REGELS.findIndex(r => r[0] === n); return i < 0 ? 999 : i; };
   return [...map.values()].sort((a, b) => volg(a.regio) - volg(b.regio) || atSort(a.lat).localeCompare(atSort(b.lat), 'nl'));
@@ -1288,11 +1327,44 @@ function atRenderBody(focusSearch) {
   inp.oninput = e => { const was = atState(); EX.q = e.target.value; if (was !== atState()) atRenderBody(true); else atRenderList(); };
   if (focusSearch) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
 }
+// ── Sterretje: hover = in welke oude toetsen, klik = de vragen zelf in een pop-up ──
+const vqEntry = k => (EX.all || []).find(x => x.key === k);
+const vqLabel = i => { const q = AV.q[i]; return q ? `${q[0]} · vraag ${q[2]}` : ''; };
+let vqTipEl = null;
+function vqTip(el, show) {
+  if (!vqTipEl) { vqTipEl = document.createElement('div'); vqTipEl.className = 'vq-tip'; document.body.appendChild(vqTipEl); }
+  const e = show && vqEntry(el.dataset.vq);
+  if (!e || !e.qs.length) { vqTipEl.classList.remove('show'); return; }
+  const max = 6;
+  vqTipEl.innerHTML = `<b>★ In ${e.qs.length} oude toetsvra${e.qs.length === 1 ? 'ag' : 'gen'}</b>` +
+    e.qs.slice(0, max).map(i => `<div>${vqLabel(i)}</div>`).join('') + (e.qs.length > max ? `<div>+ ${e.qs.length - max} meer</div>` : '') +
+    `<i>Klik om de vra${e.qs.length === 1 ? 'ag' : 'gen'} te zien</i>`;
+  const r = el.getBoundingClientRect(), tw = 290;
+  vqTipEl.style.left = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left + r.width / 2 - 40)) + 'px';
+  vqTipEl.style.top = '0px'; vqTipEl.classList.add('show');
+  const th = vqTipEl.offsetHeight;
+  vqTipEl.style.top = (r.bottom + 8 + th > window.innerHeight ? r.top - th - 8 : r.bottom + 8) + 'px';
+}
+function vqOpen(k) {
+  const e = vqEntry(k); if (!e || !e.qs.length) return;
+  vqTip(null, false);
+  const ov = document.createElement('div'); ov.className = 'vq-ov';
+  ov.innerHTML = `<div class="vq-box" role="dialog" aria-modal="true"><div class="vq-head"><h3>${e.lat}<small>★ in ${e.qs.length} oude toetsvra${e.qs.length === 1 ? 'ag' : 'gen'} van ${VAK_NAMES[VAK] || 'dit vak'}</small></h3><button class="vq-x" aria-label="Sluiten">×</button></div>
+    <div class="vq-body">${e.qs.map(i => { const q = AV.q[i]; return `<div class="vq-item"><div class="vq-src"><span>${q[0]}</span>Vraag ${q[2]}<a href="${q[1]}.html#qblock-${q[2]}" target="_blank" rel="noopener">Open in de toets ↗</a></div>${q[3]}</div>`; }).join('')}</div></div>`;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', esc); };
+  const esc = ev => { if (ev.key === 'Escape') close(); };
+  ov.onclick = ev => { if (ev.target === ov || ev.target.closest('.vq-x')) close(); };
+  document.addEventListener('keydown', esc);
+  document.body.appendChild(ov);
+}
+document.addEventListener('mouseover', ev => { const el = ev.target.closest && ev.target.closest('[data-vq]'); if (el) vqTip(el, true); });
+document.addEventListener('mouseout', ev => { const el = ev.target.closest && ev.target.closest('[data-vq]'); if (el && !el.contains(ev.relatedTarget)) vqTip(el, false); });
+document.addEventListener('click', ev => { const el = ev.target.closest && ev.target.closest('[data-vq]'); if (el) { ev.preventDefault(); ev.stopPropagation(); vqOpen(el.dataset.vq); } }, true);
 function atRenderList() {
   const box = document.getElementById('at-list'); if (!box) return;
   const zoek = !!EX.q.trim(), list = atVisible();
   if (!list.length) { box.innerHTML = `<div class="at-empty">Niets gevonden voor “${EX.q}”.</div>`; return; }
-  const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}">${e.lat}${e.asked ? `<span class="at-star" title="In ${e.asked} oude tentamenvra${e.asked === 1 ? 'ag' : 'gen'}">★</span>` : ''}<em>${e.nl}</em></button>`;
+  const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}">${e.lat}${e.asked ? `<span class="at-star" data-vq="${e.key}">★${e.asked > 1 ? `<small>${e.asked}</small>` : ''}</span>` : ''}<em>${e.nl}</em></button>`;
   let html = '';
   if (zoek) {
     AT_GROUPS.forEach(c => { const es = list.filter(e => e.cat === c.id); if (es.length) html += `<div class="at-grp" style="color:${c.dark}">${c.name}</div>` + es.map(row).join(''); });
@@ -1303,7 +1375,7 @@ function atRenderList() {
     html += `<button class="at-cat-run" style="--c:${c.col};--d:${c.dark}">Oefen deze ${list.length}</button>`;
   }
   box.innerHTML = html;
-  box.querySelectorAll('.at-it').forEach(b => b.onclick = () => atSelect(b.dataset.k));
+  box.querySelectorAll('.at-it').forEach(b => b.onclick = ev => { if (ev.target.closest('[data-vq]')) return; atSelect(b.dataset.k); });
   const run = box.querySelector('.at-cat-run');
   if (run) run.onclick = () => { const en = atEntries(new Set(list.map(e => e.key))); if (en.length) startRun(en, 'oefen', 'mix'); };
 }
@@ -1328,7 +1400,7 @@ function atRenderMain() {
       <div class="at-badge">${c.name}</div>
       <h2>${e.lat}</h2><div class="at-nl">${cap(e.nl)}</div>
       ${e.facts.length ? `<ul>${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
-      ${e.asked ? `<div class="asked">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}
+      ${e.asked ? `<button class="asked at-asked" data-vq="${e.key}">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}<span>bekijk</span></button>` : ''}
       <div class="at-pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span><b>${o.plate.title}</b>${o.plate.view ? ' · ' + o.plate.view : ''}</span></div>
       ${e.occ.length > 1 ? `<div class="at-occ">Te zien op ${e.occ.length} platen:${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
     </div>`;
