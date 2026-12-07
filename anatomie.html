@@ -851,16 +851,9 @@ html.dark .at-fi .at-card { box-shadow: 0 3px 0 #1C1C1E, 0 8px 20px rgba(0,0,0,.
 html.dark .at-it { background: #2C2C2E; border-color: #48484A; box-shadow: 0 3px 0 #1C1C1E; color: #E6E6EA; }
 html.dark .at-it:hover, html.dark .at-it.on { background: rgba(28,176,246,.14); border-color: #1CB0F6; color: #7FD0FF; box-shadow: 0 3px 0 #0E5F85; }
 html.dark .at-lay .at-list, html.dark .at-lay .at-list .at-head { background: #242426; }
-/* verticale carrousel: termen schuiven zacht in- en uit beeld aan de randen van de lijst (onder de vaste kop door) */
-@keyframes carIn { from { opacity: 0; transform: perspective(600px) rotateX(-28deg) scale(.86) translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes carOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: perspective(600px) rotateX(28deg) scale(.86) translateY(-16px); } }
-@supports (animation-timeline: view()) {
-  .at-lay .at-list .at-it, .at-lay .at-list .at-grp, .at-lay .at-list .at-cat-run {
-    animation: carIn linear both, carOut linear both;
-    animation-timeline: view(block 58px 0px), view(block 58px 0px);
-    animation-range: entry 0% entry 100%, exit 0% exit 100%; }
-}
-@media (prefers-reduced-motion: reduce) { .at-lay .at-list .at-it, .at-lay .at-list .at-grp, .at-lay .at-list .at-cat-run { animation: none !important; } }
+/* verticale carrousel (rol): transform/opacity per term wordt gezet door atDrum() */
+.at-lay .at-list { position: relative; }
+.at-lay .at-list .at-it, .at-lay .at-list .at-grp, .at-lay .at-list .at-cat-run { transform-origin: 50% 50%; will-change: transform, opacity; }
 </style>
   <script src="vumed_track.js?v=1" data-vumed-track="1" async></script>
 </head>
@@ -1734,6 +1727,7 @@ function atRenderBody(focusSearch) {
     document.getElementById('at-home').onclick = () => { EX.key = null; EX.cat = null; EX.q = ''; EX.zoek = false; atRenderBody(); };
     body.querySelectorAll('.at-rail-b[data-c]').forEach(b => b.onclick = () => atOpenCat(b.dataset.c));
     atRenderList(); atFitSide();
+    document.getElementById('at-list').addEventListener('scroll', atDrumSoon, { passive: true });
     if (st === 'sel') { atRenderMain(); requestAnimationFrame(() => atFeedScrollTo(EX.key)); }
   }
   document.getElementById('at-plates').onclick = () => { EX.home = false; showMenu(); };
@@ -1814,7 +1808,7 @@ function atRenderList() {
     list.forEach(e => { if (regios && e.regio !== grp) { grp = e.regio; html += `<div class="at-grp">${grp}</div>`; } html += row(e); });
     html += `<button class="at-cat-run" style="--c:${c.col};--d:${c.dark}">Oefen deze ${list.length}</button>`;
   }
-  box.innerHTML = html;
+  box.innerHTML = html; atDrumSoon();
   box.querySelectorAll('.at-it').forEach(b => b.onclick = ev => {
     if (ev.target.closest('[data-vq]')) return;
     if (b.dataset.k === EX.key) { EX.key = null; EX.occ = 0; saveJ(AT_KEY, null); atRenderBody(); return; }   // nog een keer klikken = deselecteren
@@ -1938,8 +1932,34 @@ function atFitSide() {
   if (window.innerWidth <= 820) { side.style.maxHeight = ''; return; }
   const top = Math.max(22, side.getBoundingClientRect().top);
   side.style.maxHeight = Math.max(260, window.innerHeight - top - 16) + 'px';
+  atDrumSoon();
 }
 window.addEventListener('resize', atFitSide);
+// Rol-effect: termen kantelen weg naar de randen van de lijst, alsof de lijst om een cilinder draait.
+// Boven alleen als er naar beneden gescrold is, onder alleen als er nog meer komt (in rust staat het begin recht).
+let atDrumRaf = 0;
+function atDrum() {
+  atDrumRaf = 0;
+  const box = document.getElementById('at-list'); if (!box || !box.isConnected) return;
+  const els = box.querySelectorAll('.at-it, .at-grp, .at-cat-run');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(el => { el.style.transform = ''; el.style.opacity = ''; }); return; }
+  const head = document.getElementById('at-head'), top = head ? head.offsetHeight : 0, bot = box.clientHeight;
+  const band = Math.max(60, Math.min(140, (bot - top) * 0.34));
+  const kTop = Math.min(1, box.scrollTop / 70), kBot = Math.min(1, (box.scrollHeight - bot - box.scrollTop) / 70);
+  els.forEach(el => {
+    const y = el.offsetTop - box.scrollTop, c = y + el.offsetHeight / 2;
+    let t = 0, dir = 0;
+    if (c < top + band) { t = (top + band - c) / band * kTop; dir = 1; }
+    else if (c > bot - band) { t = (c - (bot - band)) / band * kBot; dir = -1; }
+    t = Math.max(0, Math.min(1, t));
+    if (!t) { el.style.transform = ''; el.style.opacity = ''; return; }
+    const e = t * t * (3 - 2 * t);   // zacht in en uit
+    el.style.transform = `perspective(420px) translateY(${dir * 10 * e}px) rotateX(${dir * 72 * e}deg) scale(${(1 - 0.24 * e).toFixed(3)})`;
+    el.style.opacity = (1 - 0.92 * e).toFixed(3);
+  });
+}
+const atDrumSoon = () => { if (!atDrumRaf) atDrumRaf = requestAnimationFrame(atDrum); };
+window.addEventListener('resize', atDrumSoon);
 function atStep(d) {
   if (atState() === 'ov') return;
   const ord = atVisible(); if (!ord.length) return;
