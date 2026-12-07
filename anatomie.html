@@ -1877,7 +1877,7 @@ function atSelect(k, occ, fromPlate) {
   const wasSel = atState() === 'sel', catChange = !EX.q.trim() && EX.cat !== e.cat;
   EX.key = k; EX.occ = occ || 0; saveJ(AT_KEY, k);
   if (!EX.q.trim()) EX.cat = e.cat;
-  if (!wasSel || catChange) { atRenderBody(); atMarkList(k); } else { atMarkList(k); atRenderMain(); }
+  if (!wasSel || catChange) { atRenderBody(); atMarkList(k, true); } else { atMarkList(k, true); atRenderMain(); }
   atFeedScrollTo(k);
 }
 // lijst links: actieve structuur oplichten en in beeld houden (alleen de lijst zelf scrollen, niet de pagina)
