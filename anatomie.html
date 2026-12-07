@@ -1549,7 +1549,11 @@ function atRenderList() {
     html += `<button class="at-cat-run" style="--c:${c.col};--d:${c.dark}">Oefen deze ${list.length}</button>`;
   }
   box.innerHTML = html;
-  box.querySelectorAll('.at-it').forEach(b => b.onclick = ev => { if (ev.target.closest('[data-vq]')) return; atSelect(b.dataset.k); });
+  box.querySelectorAll('.at-it').forEach(b => b.onclick = ev => {
+    if (ev.target.closest('[data-vq]')) return;
+    if (b.dataset.k === EX.key) { EX.key = null; EX.occ = 0; saveJ(AT_KEY, null); atRenderBody(); return; }   // nog een keer klikken = deselecteren
+    atSelect(b.dataset.k);
+  });
   const run = box.querySelector('.at-cat-run');
   if (run) run.onclick = () => { const en = atEntries(new Set(list.map(e => e.key))); if (en.length) startRun(en, 'oefen', 'mix'); };
 }
