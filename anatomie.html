@@ -249,6 +249,44 @@ html.dark .result-note .rn-term { color: #fff; }
 html.dark .result-note ul { border-top-color: #3A3A3C; }
 html.dark .result-note .asked { background: rgba(255,200,0,.14); color: #FFC800; }
 
+/* ── Flashcards (Oefenen): kaart met voorkant (vraag) en achterkant (naam + uitleg), daarna zelf beoordelen ── */
+.fc { position: relative; background: #fff; border: 2px solid #E3E3E8; border-radius: 20px; box-shadow: 0 4px 0 #E6E6EC; padding: 22px 22px 20px;
+  min-height: 230px; display: flex; flex-direction: column; cursor: pointer; transition: border-color .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+.fc:hover { border-color: #CDE9FB; }
+.fc.back { cursor: default; border-color: #1CB0F6; box-shadow: 0 4px 0 #B7E2FA; }
+.fc.back.ok { border-color: #58CC02; box-shadow: 0 4px 0 #BDE8A8; } .fc.back.no { border-color: #FF9600; box-shadow: 0 4px 0 #FFD9A8; }
+.fc.flip { animation: fcFlip .42s cubic-bezier(.4,0,.2,1); }
+@keyframes fcFlip { 0% { transform: perspective(900px) rotateY(0); } 50% { transform: perspective(900px) rotateY(90deg); } 51% { transform: perspective(900px) rotateY(-90deg); } 100% { transform: perspective(900px) rotateY(0); } }
+.fc-top { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; color: #8E8E93; }
+.fc-lvl { margin-left: auto; letter-spacing: 0; text-transform: none; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: #F2F2F7; color: #8E8E93; }
+.fc-lvl.l1 { background: #FFF0E0; color: #C46E00; } .fc-lvl.l2 { background: #FFF7DB; color: #B07800; } .fc-lvl.l3 { background: #E8F8DC; color: #3A9200; }
+.fc-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 0 10px; }
+.fc-q { font-size: 21px; font-weight: 900; color: #1C1C1E; line-height: 1.3; letter-spacing: -0.2px; }
+.fc-no { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px; background: #1CB0F6; color: #fff; font-size: 17px; vertical-align: 2px; margin-left: 4px; }
+.fc-hint { font-size: 13.5px; font-weight: 600; color: #8E8E93; line-height: 1.45; }
+.fc-term { font-size: 22px; font-weight: 900; color: #1C1C1E; line-height: 1.3; letter-spacing: -0.2px; }
+.fc-term small { font-size: 14px; color: #8E8E93; font-weight: 800; margin-right: 6px; }
+.fc ul { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1.5px solid #F0F0F3; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: #3C3C43; line-height: 1.5; }
+.fc li { position: relative; padding-left: 16px; font-weight: 600; }
+.fc li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #1CB0F6; }
+.fc .asked { align-self: flex-start; margin-top: 8px; background: #FFF7DB; color: #B07800; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800; }
+.fc-tap { font-size: 12px; font-weight: 700; color: #AEAEB2; text-align: center; }
+.fc-btns { display: flex; gap: 10px; margin-top: 16px; }
+.fc-btns button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 900; padding: 13px 14px; border-radius: 14px; cursor: pointer; border: 2px solid; transition: transform .08s, box-shadow .08s, filter .15s; }
+.fc-btns button:active { transform: translateY(2px); }
+.fc-btns kbd { font: inherit; font-size: 11px; font-weight: 800; opacity: .75; border: 1.5px solid currentColor; border-radius: 6px; padding: 0 5px; line-height: 16px; }
+.fc-flip { background: #1CB0F6; border-color: #1CB0F6 !important; color: #fff; box-shadow: 0 4px 0 #0E85B5; }
+.fc-flip:active { box-shadow: 0 2px 0 #0E85B5; }
+.fc-nee { background: #fff; border-color: #FF9600 !important; color: #E07800; box-shadow: 0 4px 0 #FFD9A8; }
+.fc-ja { background: #58CC02; border-color: #58CC02 !important; color: #fff; box-shadow: 0 4px 0 #46A302; }
+.fc-btns button:hover { filter: brightness(1.04); }
+.fc-next { background: #fff; border-color: #E3E3E8 !important; color: #3C3C43; box-shadow: 0 4px 0 #E6E6EC; }
+@media (hover: none) { .fc-btns kbd { display: none; } }
+html.dark .fc, html.dark .fc-nee, html.dark .fc-next { background: #2C2C2E; border-color: #48484A; box-shadow: 0 4px 0 #1C1C1E; }
+html.dark .fc-q, html.dark .fc-term { color: #fff; } html.dark .fc ul { color: #EBEBF0; border-top-color: #3A3A3C; }
+html.dark .fc-lvl { background: #3A3A3C; color: #C7C7CC; } html.dark .fc-next { color: #EBEBF0; }
+html.dark .fc .asked { background: rgba(255,200,0,.14); color: #FFC800; }
+
 /* ── AI-chat (Intentamus): toets-CSS + progressdots-overrides (zwevende kaart, alleen icoon) ── */
 .chat-tab { position: fixed; left: 6px; top: 50%; transform: translateY(-50%); z-index: 150; background: transparent; border: none; box-shadow: none;
   color: #8E8E93; padding: 12px; cursor: pointer; display: flex; transition: color .15s, transform .15s; }
@@ -652,9 +690,9 @@ html.dark .at-info { background: #3A3A3C; border-color: #48484A; color: #C7C7CC;
 </main>
 
 <div class="summary">
-  <div class="summary-stat"><span class="dot dot-correct"></span><span class="n" id="s-c">0</span> goed</div>
-  <div class="summary-stat"><span class="dot dot-wrong"></span><span class="n" id="s-w">0</span> fout</div>
-  <div class="summary-stat"><span class="dot dot-pending"></span><span class="n" id="s-p">0</span> open</div>
+  <div class="summary-stat"><span class="dot dot-correct"></span><span class="n" id="s-c">0</span> <span id="s-c-l">goed</span></div>
+  <div class="summary-stat"><span class="dot dot-wrong"></span><span class="n" id="s-w">0</span> <span id="s-w-l">fout</span></div>
+  <div class="summary-stat"><span class="dot dot-pending"></span><span class="n" id="s-p">0</span> <span id="s-p-l">open</span></div>
 </div>
 
 <div id="modal" class="modal-backdrop">
@@ -715,8 +753,9 @@ function startRun(entries, mode, type) {
   MODE = mode || MODE; QTYPE = MODE === 'snel' ? 'mc' : (type || QTYPE); AUTO_MS = AUTO[MODE];
   runEntries = entries;
   // oefenen: plaat voor plaat (binnen een plaat door elkaar); toets en snelronde: alles door elkaar
+  // flashcards: binnen een plaat eerst de kaarten die je het minst goed kent (Leitner-bakje laag → eerst)
   let list = MODE === 'oefen'
-    ? [...new Set(entries.map(e => e.plate))].flatMap(pl => shuffle(entries.filter(e => e.plate === pl)))
+    ? [...new Set(entries.map(e => e.plate))].flatMap(pl => shuffle(entries.filter(e => e.plate === pl)).sort((a, b) => fcBox(a.it) - fcBox(b.it)))
     : shuffle(entries);
   if (MODE === 'toets') list = list.slice(0, 20);
   if (MODE === 'snel') { list = []; for (let r = 0; r < 6; r++) list = list.concat(shuffle(entries)); }
@@ -726,7 +765,11 @@ function startRun(entries, mode, type) {
   Q = buildQuestions(list, QTYPE); cur = 0; renderedQ = -1; sideLock = 0; state = {}; streak = 0; xp = 0; lastPct = 0;
   document.getElementById('results-overlay').classList.remove('show');
   document.getElementById('streak-fill').style.width = MODE === 'snel' ? '100%' : '0%';
-  document.getElementById('hdr-right-txt').textContent = 'Inleveren';
+  document.getElementById('hdr-right-txt').textContent = MODE === 'oefen' ? 'Stoppen' : 'Inleveren';
+  const fl = MODE === 'oefen';
+  document.getElementById('s-c-l').textContent = fl ? 'wist ik' : 'goed';
+  document.getElementById('s-w-l').textContent = fl ? 'nog niet' : 'fout';
+  document.getElementById('s-p-l').textContent = fl ? 'te gaan' : 'open';
   clearInterval(snelTimer);
   render();
   if (MODE === 'snel') startSnelTimer(); else pdBuild();
@@ -743,6 +786,75 @@ function startSnelTimer() {
     if (!left) { clearInterval(snelTimer); clearTimeout(advanceTimer); showResults(); }
   };
   tick(); snelTimer = setInterval(tick, 100);
+}
+
+/* ── Flashcards (Oefenen) ──
+   Voorkant: Benoem = structuur licht op met zijn nummer, bedenk de naam; Wijs aan = de naam, zoek hem op de plaat.
+   Draai om (klik of spatie): naam + uitleg en de structuur in kleur. Daarna zelf beoordelen: Wist ik / Nog niet.
+   'Nog niet' komt een paar kaarten later terug (max. 2 keer). Per structuur een Leitner-bakje (0–5) in localStorage. */
+const FC_KEY = 'vumed_anat_flash_v1';
+let FC = (() => { try { return JSON.parse(localStorage.getItem(FC_KEY)) || {}; } catch (e) { return {}; } })();
+const fcKey = it => it.lat.toLowerCase().replace(/\s+/g, ' ').trim();
+const fcBox = it => (FC[fcKey(it)] || {}).b || 0;
+function fcSave(it, ok) {
+  const k = fcKey(it), e = FC[k] || { b: 0 };
+  e.b = ok ? Math.min(5, (e.b || 0) + 1) : 0; e.t = Date.now(); FC[k] = e;
+  try { localStorage.setItem(FC_KEY, JSON.stringify(FC)); } catch (x) {}
+}
+function fcLevel(it) {
+  const e = FC[fcKey(it)];
+  if (!e) return '<span class="fc-lvl">Nieuw</span>';
+  return e.b === 0 ? '<span class="fc-lvl l1">Nog lastig</span>' : e.b < 3 ? '<span class="fc-lvl l2">Bijna</span>' : '<span class="fc-lvl l3">Zit erin</span>';
+}
+function flashHTML(k, st) {
+  const q = Q[k], it = q.it, back = st.flip || st.done;
+  const ai = `<button class="q-num-ai" id="q-ai" title="Vraag de AI over deze kaart"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>`;
+  const head = `<div class="q-num">Kaart ${k + 1} van ${Q.length} <span class="q-type">${q.type === 'mc' ? 'Benoem' : 'Wijs aan'}</span>${q.rep ? '<span class="q-type">Herhaling</span>' : ''}${ai}</div>`;
+  let card, btns;
+  if (!back) {
+    card = `<div class="fc" id="fc" role="button" tabindex="0" aria-label="Draai de kaart om">
+      <div class="fc-top">Flashcard ${fcLevel(it)}</div>
+      <div class="fc-mid">${q.type === 'mc'
+        ? `<div class="fc-q">Welke structuur is nummer <span class="fc-no">${it.no}</span>?</div><div class="fc-hint">Hij licht op in de plaat. Bedenk de Latijnse naam en draai de kaart om.</div>`
+        : `<div class="fc-q">${it.lat}</div><div class="fc-hint">Waar ligt deze structuur? Zoek hem in de plaat en draai de kaart om.</div>`}</div>
+      <div class="fc-tap">Tik op de kaart om hem om te draaien</div></div>`;
+    btns = `<div class="fc-btns"><button class="fc-flip" id="fc-flip">Draai om <kbd>spatie</kbd></button></div>`;
+  } else {
+    card = `<div class="fc back ${st.done ? (st.ok ? 'ok' : 'no') : ''} ${st.anim ? 'flip' : ''}" id="fc">
+      <div class="fc-top">${st.done ? (st.ok ? 'Wist ik' : 'Nog niet') : 'Antwoord'} ${fcLevel(it)}</div>
+      <div class="fc-mid"><div class="fc-term"><small>${it.no}</small>${it.lat}</div>
+        ${(it.facts || []).length ? `<ul>${it.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+        ${it.asked ? `<div class="asked">★ in ${it.asked} ${it.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}</div></div>`;
+    btns = st.done
+      ? `<div class="fc-btns"><button class="fc-next" id="fc-next">Volgende <kbd>spatie</kbd></button></div>`
+      : `<div class="fc-btns"><button class="fc-nee" id="fc-nee">Nog niet <kbd>1</kbd></button><button class="fc-ja" id="fc-ja">Wist ik <kbd>2</kbd></button></div>`;
+  }
+  return head + card + btns;
+}
+function fcFlip() {
+  const st = state[cur] = state[cur] || {}; if (st.flip || st.done) return;
+  st.flip = true; st.anim = true; render(); st.anim = false;
+}
+// kaart invoegen op plek pos; state-indexen erachter schuiven mee
+function insertQ(pos, q) {
+  Q.splice(pos, 0, q);
+  const ns = {}; Object.keys(state).forEach(k => { k = +k; ns[k >= pos ? k + 1 : k] = state[k]; }); state = ns;
+}
+function fcRate(ok) {
+  const st = state[cur]; if (!st || !st.flip || st.done) return;
+  const q = Q[cur]; st.done = true; st.ok = ok;
+  fcSave(q.it, ok);
+  streak = ok ? streak + 1 : 0;
+  if (!ok && (q.reps || 0) < 2) {
+    // terug na een paar kaarten, liefst nog op dezelfde plaat
+    let end = cur; while (end + 1 < Q.length && Q[end + 1].plate === q.plate) end++;
+    const pos = Math.min(Q.length, Math.max(cur + 3, Math.min(end + 1, cur + 6)));
+    insertQ(pos, { ...q, rep: true, reps: (q.reps || 0) + 1 });
+    pdBuild(true);
+  }
+  if (ok) { xp += 10; flyDot(document.getElementById('fc-ja')); xpPop(10, document.querySelector('.fc-btns')); }
+  else updateBar();
+  setTimeout(() => { if (state[cur] === st) go(cur + 1); }, ok ? 450 : 250);
 }
 
 function plateHTML() {
@@ -772,7 +884,7 @@ function lockSideHeight() {
   let max = 0;
   Q.forEach((q, k) => {
     const oth = q.opts ? q.opts.find(o => o.no !== q.it.no) : q.plate.items.find(o => !same(o, q.it)), other = oth ? oth.no : q.it.no;   // plaat met maar één structuur: geen 'ander' antwoord
-    [{}, { done: true, ok: true, sel: q.it.no }, { done: true, ok: false, sel: other }].forEach(st => {
+    (MODE === 'oefen' ? [{}, { flip: true }] : [{}, { done: true, ok: true, sel: q.it.no }, { done: true, ok: false, sel: other }]).forEach(st => {
       probe.innerHTML = sideHTML(k, st).replace('class="result ', 'class="result show ');
       max = Math.max(max, probe.scrollHeight);
     });
@@ -784,6 +896,7 @@ function lockSideHeight() {
 window.addEventListener('resize', () => { sideLock = 0; lockSideHeight(); });
 if (document.fonts) document.fonts.ready.then(() => { sideLock = 0; lockSideHeight(); });   // opnieuw meten zodra Nunito geladen is
 function sideHTML(k, st) {
+  if (MODE === 'oefen') return flashHTML(k, st);
   const q = Q[k], it = q.it, done = st.done;
   const letters = 'ABCD';
   let right;
@@ -836,6 +949,21 @@ function render() {
 
 function paintPlate() {
   const q = Q[cur], st = state[cur] || {}, it = q.it;
+  if (MODE === 'oefen') {
+    // Benoem: structuur + nummer meteen zichtbaar; Wijs aan: pas na omdraaien (dan ook een tweede nummer met dezelfde naam)
+    const back = st.flip || st.done, show = q.type === 'mc' || back;
+    const tw = ITEMS.filter(o => same(o, it)).map(o => o.no), tgt = q.type === 'mc' ? [it.no] : tw;
+    document.querySelectorAll('.num').forEach(b => {
+      const no = +b.dataset.no; b.className = 'num';
+      if (show && tgt.includes(no)) b.classList.add(back ? (st.done && !st.ok ? 'wrong' : 'correct') : 'ask');
+      else if (q.type === 'mc' || back) b.classList.add('dim');
+    });
+    document.querySelectorAll('.layer').forEach(l => {
+      const no = +l.dataset.layer; l.className = 'layer';
+      if (show && tgt.includes(no)) l.classList.add('on', back ? 'good' : 'ask');
+    });
+    return;
+  }
   // bij Wijs aan telt een tweede nummer met dezelfde naam ook als goed: dan dát nummer groen tonen
   const tgt = (q.type === 'pick' && st.done && st.ok) ? st.sel : it.no;
   document.querySelectorAll('.num').forEach(b => {
@@ -919,6 +1047,18 @@ function hoverLayers(nos) {
 
 function wire() {
   const q = Q[cur];
+  if (MODE === 'oefen') {
+    attachPlatePointer(no => hoverLayers(no ? [no] : []), no => hoverLayers([no]));
+    document.getElementById('imgbox').classList.add('no-click');
+    const fc = document.getElementById('fc'); if (fc && !fc.classList.contains('back')) fc.onclick = fcFlip;
+    const b = id => document.getElementById(id);
+    if (b('fc-flip')) b('fc-flip').onclick = fcFlip;
+    if (b('fc-ja')) b('fc-ja').onclick = () => fcRate(true);
+    if (b('fc-nee')) b('fc-nee').onclick = () => fcRate(false);
+    if (b('fc-next')) b('fc-next').onclick = () => go(cur + 1);
+    if (b('q-ai')) b('q-ai').onclick = ev => { ev.stopPropagation(); openChat(true); };
+    return;
+  }
   document.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => choose(+b.dataset.opt));
   document.querySelectorAll('.num').forEach(b => b.onclick = q.type === 'pick' ? ev => { ev.stopPropagation(); choose(+b.dataset.no); } : null);
   // Wijs aan: over de plaat bewegen laat de structuur oplichten, klikken op het orgaan = antwoord kiezen
@@ -1106,7 +1246,7 @@ function pdSize() {
   const sz = Math.max(5, Math.min(w / Q.length - 2, 18));
   pdRow.style.setProperty('--pd-sz', sz.toFixed(1) + 'px');
 }
-function pdBuild() {
+function pdBuild(noIntro) {
   pdInjectCss();
   const barWrap = document.querySelector('.streak-bar-wrap');
   if (pdRow) pdRow.remove();
@@ -1121,7 +1261,7 @@ function pdBuild() {
   barWrap.appendChild(pdRow);
   barWrap.classList.add('pd-active');
   pdSize(); pdRefresh();
-  pdIntro(barWrap);
+  if (!noIntro) pdIntro(barWrap);
 }
 function pdIntro(barWrap) {
   const STAG = 14, sweep = Q.length * STAG, tGreen = 650, tGray = tGreen + sweep + 300, tMerge = tGray + 360, tEnd = tMerge + 560;
@@ -1161,7 +1301,7 @@ const saveJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 
 function showResults() {
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
-  const vals = Q.map((q, k) => ({ q, s: state[k] || {} }));
+  const vals = Q.map((q, k) => ({ q, s: state[k] || {} })).filter(v => !v.q.rep);   // flashcards: alleen de eerste keer telt
   const answered = vals.filter(v => v.s.done);
   const c = answered.filter(v => v.s.ok).length, w = answered.length - c;
   const total = MODE === 'snel' ? answered.length : Q.length;
@@ -1187,17 +1327,17 @@ function showResults() {
     ring = `<div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">goed</div></div></div>`;
   } else {
     title = pct >= 80 ? 'Sterk gedaan!' : pct >= 55 ? 'Goed bezig' : 'Nog even oefenen';
-    const plates = [...new Set(Q.map(q => q.plate.title))];
-    sub = `${MODE === 'toets' ? 'Toets' : 'Oefenen'} · ${plates.length === 1 ? plates[0] : plates.length + ' platen'} · ${Q.length} vragen`;
-    ring = `<div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">van ${Q.length}</div></div></div>`;
+    const plates = [...new Set(vals.map(v => v.q.plate.title))];
+    sub = `${MODE === 'toets' ? 'Toets' : 'Flashcards'} · ${plates.length === 1 ? plates[0] : plates.length + ' platen'} · ${vals.length} ${MODE === 'toets' ? 'vragen' : 'kaarten'}`;
+    ring = `<div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">van ${vals.length}</div></div></div>`;
   }
   document.getElementById('results').innerHTML = `
     <div class="results-title">${title}</div>
     <div class="results-sub">${sub}</div>
     ${ring}
     <div class="results-stats">
-      <div class="stat-card stat-correct"><div class="stat-n">${c}</div><div class="stat-lbl">Goed</div></div>
-      <div class="stat-card stat-wrong"><div class="stat-n">${w}</div><div class="stat-lbl">Fout</div></div>
+      <div class="stat-card stat-correct"><div class="stat-n">${c}</div><div class="stat-lbl">${MODE === 'oefen' ? 'Wist ik' : 'Goed'}</div></div>
+      <div class="stat-card stat-wrong"><div class="stat-n">${w}</div><div class="stat-lbl">${MODE === 'oefen' ? 'Nog niet' : 'Fout'}</div></div>
       <div class="stat-card stat-xp"><div class="stat-n">${xp}</div><div class="stat-lbl">XP</div></div>
     </div>
     ${wrongEntries.length ? `<div class="review"><h3>Deze nog oefenen</h3><ul>${wrongEntries.map(({ it, plate }) => `<li><span>${it.no}</span>${it.lat}<em>${plate.short}</em></li>`).join('')}</ul></div>` : ''}
@@ -1214,7 +1354,7 @@ function showResults() {
 
 /* ── menu: spelvorm, soort vragen en platen kiezen ── */
 const MODES = [
-  { id: 'oefen', name: 'Oefenen', desc: 'Alle nummers van de gekozen platen, met uitleg na elke vraag.',
+  { id: 'oefen', name: 'Flashcards', desc: 'Zie de structuur, bedenk de naam en draai de kaart om. Wat je nog niet wist, komt terug.',
     icon: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>' },
   { id: 'toets', name: 'Toets', desc: '20 vragen door elkaar, zonder uitleg tussendoor. Score aan het eind.',
     icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>' },
@@ -1293,7 +1433,7 @@ const atCur = () => EX.all.find(e => e.key === EX.key);
 const atFiltered = () => { const q = atNorm(EX.q.trim()); return q ? EX.all.filter(e => atNorm(e.lat + ' ' + e.nl).includes(q)) : EX.all; };
 const atEntries = keys => { const out = []; EX.list.forEach(p => p.items.forEach(it => { if (!(LIJST && it.buitenLeerdoel) && (!keys || keys.has(atKey(it.lat)))) out.push({ plate: p, it }); })); return out; };
 const AT_MODES = [
-  { id: 'oefen', name: 'Oefenen', icon: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', col: '#58CC02', dark: '#3A9200' },
+  { id: 'oefen', name: 'Flashcards', icon: '<rect x="3" y="6" width="14" height="15" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/>', col: '#58CC02', dark: '#3A9200' },
   { id: 'toets', name: 'Toets', icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>', col: '#1CB0F6', dark: '#0A7FBF' },
 ];
 function renderExplore() {
@@ -1324,6 +1464,13 @@ const atState = () => EX.key ? 'sel' : (EX.cat || EX.q.trim()) ? 'cat' : 'ov';
 const atOverview = () => atState() === 'ov';
 const atVisible = () => { const q = EX.q.trim(); return q ? atFiltered() : EX.all.filter(e => e.cat === EX.cat); };
 const AT_ICON = (c, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg>`;
+// groep openen = meteen alle platen van die groep onder elkaar, beginnend bij de eerste structuur
+function atOpenCat(c) {
+  EX.cat = c; EX.q = ''; EX.occ = 0;
+  const first = EX.all.find(e => e.cat === c); EX.key = first ? first.key : null;
+  if (EX.key) saveJ(AT_KEY, EX.key);
+  atRenderBody(); window.scrollTo(0, 0);
+}
 function atRenderBody(focusSearch) {
   const body = document.getElementById('at-body'); if (!body) return;
   const st = atState();
@@ -1335,7 +1482,7 @@ function atRenderBody(focusSearch) {
         <span class="at-row-ic">${AT_ICON(c, 20)}</span><span class="at-row-t">${c.name}</span><span class="at-row-n">${n}</span>
         <svg class="at-row-chev" width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M6.5 4L11.5 9L6.5 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>
       <button class="at-more" id="at-plates">Zelf platen kiezen</button></div></div>`;
-    body.querySelectorAll('.at-row').forEach(b => b.onclick = () => { EX.cat = b.dataset.c; atRenderBody(); });
+    body.querySelectorAll('.at-row').forEach(b => b.onclick = () => atOpenCat(b.dataset.c));
   } else {
     body.innerHTML = `<div class="at-lay ${st}">
       <nav class="at-rail">
@@ -1345,7 +1492,7 @@ function atRenderBody(focusSearch) {
       <aside class="at-side">${search}<div class="at-list" id="at-list"></div><button class="at-more" id="at-plates">Zelf platen kiezen</button></aside>
       ${st === 'sel' ? '<section class="at-main" id="at-main"></section>' : ''}</div>`;
     document.getElementById('at-home').onclick = () => { EX.key = null; EX.cat = null; EX.q = ''; atRenderBody(); };
-    body.querySelectorAll('.at-rail-b[data-c]').forEach(b => b.onclick = () => { EX.cat = b.dataset.c; EX.q = ''; atRenderBody(); });
+    body.querySelectorAll('.at-rail-b[data-c]').forEach(b => b.onclick = () => atOpenCat(b.dataset.c));
     atRenderList();
     if (st === 'sel') { atRenderMain(); requestAnimationFrame(() => atFeedScrollTo(EX.key)); }
   }
@@ -1603,7 +1750,7 @@ function showMenu() {
   const btn = document.getElementById('m-start');
   btn.disabled = !n;
   const nSel = PLATES.filter(p => menu.sel.includes(p.id)).length;
-  btn.textContent = !n ? 'Kies minstens één plaat' : menu.mode === 'verken' ? `Bekijk ${nSel} ${nSel === 1 ? 'plaat' : 'platen'}` : menu.mode === 'snel' ? 'Start snelronde' : menu.mode === 'toets' ? `Start toets (${Math.min(20, n)} vragen)` : `Start (${n} vragen)`;
+  btn.textContent = !n ? 'Kies minstens één plaat' : menu.mode === 'verken' ? `Bekijk ${nSel} ${nSel === 1 ? 'plaat' : 'platen'}` : menu.mode === 'snel' ? 'Start snelronde' : menu.mode === 'toets' ? `Start toets (${Math.min(20, n)} vragen)` : `Start (${n} kaarten)`;
   document.getElementById('m-note').textContent = menu.mode === 'snel' ? 'Klik op een antwoord en hij telt meteen. Je ziet alleen of het goed was.' : '';
   // events
   document.querySelectorAll('.m-mode').forEach(b => b.onclick = () => { menu.mode = b.dataset.id; saveJ(MENU_KEY, menu); showMenu(); });
@@ -1642,6 +1789,13 @@ document.addEventListener('keydown', e => {
   }
   if (document.getElementById('results-overlay').classList.contains('show')) return;
   const q = Q[cur], st = state[cur] || {};
+  if (MODE === 'oefen') {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (st.done) go(cur + 1); else if (!st.flip) fcFlip(); else if (e.key === 'Enter') fcRate(true); }
+    else if (st.flip && !st.done && (e.key === '1' || e.key === 'ArrowLeft')) fcRate(false);
+    else if (st.flip && !st.done && (e.key === '2' || e.key === 'ArrowRight')) fcRate(true);
+    return;
+  }
   if (e.key === 'Enter') { e.preventDefault(); if (st.done) { clearTimeout(advanceTimer); go(cur + 1); } else check(); }
   if (q.type === 'mc' && !st.done) { const i = 'abcd'.indexOf(e.key.toLowerCase()); if (i >= 0) choose(q.opts[i].no); }
 });
@@ -1669,6 +1823,12 @@ function questionContext() {
     q.opts.forEach((o, i) => lines.push(`${'ABCD'[i]}. ${o.lat} (${o.nl})`));
   } else {
     lines.push(`Vraag ${cur + 1} (Wijs aan): Wijs de ${it.lat} (${it.nl}) aan op de plaat.`);
+  }
+  if (MODE === 'oefen') {
+    lines[1] = `Flashcard ${cur + 1}: ${q.type === 'mc' ? `welke structuur is nummer ${it.no}?` : `waar ligt de ${it.lat}?`}`;
+    lines.length = 2;
+    lines.push(st.flip || st.done ? `Status: kaart omgedraaid. Antwoord: nummer ${it.no} = ${it.lat}.` : 'Status: kaart nog niet omgedraaid (geef geen antwoord weg).');
+    return lines.join('\n');
   }
   if (st.done) {
     const chosen = q.type === 'mc' ? byNo(st.sel) : byNo(st.sel);
