@@ -1844,7 +1844,8 @@ function tvKey(e) {
   else if (q.type === 'self' && s.show && !s.done) { if (e.key === '1' || e.key === 'ArrowLeft') tvRate(false); if (e.key === '2' || e.key === 'ArrowRight') tvRate(true); }
 }
 function tvResults() {
-  const vals = TV.list.map((q, k) => ({ q, s: TV.st[k] || {} }));
+  // tussentijds stoppen: alleen de vragen die je gezien hebt tellen mee
+  const all = TV.list.length, vals = TV.list.map((q, k) => ({ q, s: TV.st[k] || {} })).slice(0, TV.cur + 1);
   const c = vals.filter(v => v.s.done && v.s.ok).length, w = vals.filter(v => v.s.done && !v.s.ok).length, n = vals.length;
   const pct = n ? Math.round(c / n * 100) : 0, wrong = vals.filter(v => !(v.s.done && v.s.ok)).map(v => v.q);
   const title = pct >= 80 ? 'Sterk gedaan!' : pct >= 55 ? 'Goed bezig' : 'Nog even oefenen';
@@ -1853,7 +1854,7 @@ function tvResults() {
     <div class="res-glow" style="--rc:${rc}"></div>
     <div class="res-eyebrow">Anatomie · ${VAK_NAMES[VAK] || 'Alle platen'}</div>
     <div class="results-title">${title}</div>
-    <div class="results-sub">Tentamenvragen · ${n} ${n === 1 ? 'vraag' : 'vragen'} uit oude tentamens${n - c - w ? ` · ${n - c - w} overgeslagen` : ''}</div>
+    <div class="results-sub">Tentamenvragen · ${n < all ? `${n} van de ${all}` : n} ${n === 1 && n === all ? 'vraag' : 'vragen'} uit oude tentamens${n - c - w ? ` · ${n - c - w} overgeslagen` : ''}</div>
     <div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">van ${n}</div></div></div>
     <div class="results-stats">
       <div class="stat-card stat-correct"><div class="stat-n">${c}</div><div class="stat-lbl">Goed</div></div>
@@ -1861,7 +1862,7 @@ function tvResults() {
       <div class="stat-card stat-xp"><div class="stat-n">${xp}</div><div class="stat-lbl">XP</div></div>
     </div>
     <div class="results-actions">
-      ${wrong.length && wrong.length < n ? `<button class="btn-retry-wrong" id="retry-wrong">Doe deze ${wrong.length} ${wrong.length === 1 ? 'vraag' : 'vragen'} opnieuw</button>` : ''}
+      ${wrong.length && (wrong.length < n || n < all) ? `<button class="btn-retry-wrong" id="retry-wrong">Doe deze ${wrong.length} ${wrong.length === 1 ? 'vraag' : 'vragen'} opnieuw</button>` : ''}
       <button class="btn-back-exam" id="retry-all">Opnieuw (andere volgorde)</button>
       <button class="btn-back-exam" id="to-menu">Terug naar het menu</button>
     </div>`;
