@@ -813,6 +813,24 @@ html.dark .m-reg { box-shadow: 0 3px 0 #1C1C1E; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+/* lijstkop: groep + vergrootglas (op de plek van het aantal); zoeken = kop wordt zoekveld */
+.at-head { position: sticky; top: -6px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 6px 6px 8px; margin: -6px -6px 2px; padding-top: 12px; padding-left: 12px; padding-right: 10px;
+  background: #fff; border-radius: 14px 14px 0 0; min-height: 56px; }
+.at-head-loep { flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #8E8E93; }
+.at-head-loep.btn { margin-left: auto; width: 34px; height: 34px; border-radius: 11px; border: 2px solid #E3E3E8; background: #fff; cursor: pointer; box-shadow: 0 2px 0 #E6E6EC;
+  color: var(--d, #6E6E73); transition: border-color .15s, background .15s, transform .15s cubic-bezier(.3,1.4,.5,1), color .15s; }
+.at-head-loep.btn:hover { border-color: var(--c, #1CB0F6); background: color-mix(in srgb, var(--c, #1CB0F6) 10%, #fff); transform: scale(1.06); }
+.at-head-loep.btn:active { transform: translateY(2px); box-shadow: none; }
+.at-head.zoek { gap: 8px; }
+.at-head.zoek .at-head-loep { width: 34px; height: 34px; border-radius: 11px; background: #EBF7FF; color: #1CB0F6; animation: popIn .3s cubic-bezier(.3,1.4,.5,1); }
+.at-head-in { flex: 1; min-width: 0; font: inherit; font-size: 14.5px; font-weight: 800; color: #1C1C1E; border: none; outline: none; background: none; padding: 6px 2px;
+  border-bottom: 2px solid #1CB0F6; animation: riseIn .25s ease; }
+.at-head-in::-webkit-search-cancel-button { display: none; }
+.at-head-x { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: none; background: #F2F2F7; color: #636366; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s, color .15s; }
+.at-head-x:hover { background: #FFE5E3; color: #FF3B30; }
+html.dark .at-head { background: #2C2C2E; } html.dark .at-head-loep.btn { background: #3A3A3C; border-color: #48484A; box-shadow: 0 2px 0 #1C1C1E; color: #EBEBF0; }
+html.dark .at-head-in { color: #fff; } html.dark .at-head-x { background: #3A3A3C; color: #C7C7CC; } html.dark .at-head.zoek .at-head-loep { background: rgba(28,176,246,.18); }
 </style>
   <script src="vumed_track.js?v=1" data-vumed-track="1" async></script>
 </head>
@@ -1556,7 +1574,7 @@ const MODES = [
 
 /* ── Bekijken: kop met het vak + spelmodi, links de tentamenstof per soort (uitklapbaar),
    klik een structuur aan en rechts verschijnt de plaat waarop hij oplicht, met uitleg ── */
-const EX = { list: [], all: [], key: null, cat: null, occ: 0, q: '', home: false };
+const EX = { list: [], all: [], key: null, cat: null, occ: 0, q: '', home: false, zoek: false };
 const LIJST = !!(window.ANATOMIE_ITEMLIJST && window.ANATOMIE_ITEMLIJST[VAK]);
 const AT_KEY = 'vumed_anat_bekijk_' + (VAK || 'alle');
 const twinsOf = no => { const it = byNo(no); return it ? ITEMS.filter(o => same(o, it)).map(o => o.no) : []; };
@@ -1612,7 +1630,7 @@ function loadHubChrome() {
 function startExplore(list) {
   loadHubChrome();
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
-  MODE = 'verken'; EX.home = true; EX.list = list; EX.all = buildAtlas(list); EX.q = ''; EX.occ = 0;
+  MODE = 'verken'; EX.home = true; EX.list = list; EX.all = buildAtlas(list); EX.q = ''; EX.occ = 0; EX.zoek = false;
   EX.key = null; EX.cat = null;   // starten in het overzicht met de groepen, nog geen plaat
   // alle groepen dicht bij openen; je klapt zelf uit wat je wilt zien
   document.body.classList.remove('on-menu', 'mode-snel'); document.body.classList.add('mode-verken');
@@ -1658,7 +1676,7 @@ const atVisible = () => { const q = EX.q.trim(); return q ? atFiltered() : EX.al
 const AT_ICON = (c, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg>`;
 // groep openen = meteen alle platen van die groep onder elkaar, beginnend bij de eerste structuur
 function atOpenCat(c) {
-  EX.cat = c; EX.q = ''; EX.occ = 0;
+  EX.cat = c; EX.q = ''; EX.occ = 0; EX.zoek = false;
   const first = EX.all.find(e => e.cat === c); EX.key = first ? first.key : null;
   if (EX.key) saveJ(AT_KEY, EX.key);
   atRenderBody(); window.scrollTo(0, 0);
@@ -1681,17 +1699,44 @@ function atRenderBody(focusSearch) {
         <button class="at-rail-b home" id="at-home" title="Alle groepen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
         ${groups.map(({ c, n }) => `<button class="at-rail-b ${c.id === EX.cat && !EX.q.trim() ? 'on' : ''}" data-c="${c.id}" title="${c.name} (${n})" style="--c:${c.col};--d:${c.dark}">${AT_ICON(c, 19)}</button>`).join('')}
       </nav>
-      <aside class="at-side">${search}<div class="at-list" id="at-list"></div><button class="at-more" id="at-plates">Zelf platen kiezen</button></aside>
+      <aside class="at-side"><div class="at-list" id="at-list"><div class="at-head" id="at-head"></div><div id="at-items"></div></div><button class="at-more" id="at-plates">Zelf platen kiezen</button></aside>
       ${st === 'sel' ? '<section class="at-main" id="at-main"></section>' : ''}</div>`;
-    document.getElementById('at-home').onclick = () => { EX.key = null; EX.cat = null; EX.q = ''; atRenderBody(); };
+    document.getElementById('at-home').onclick = () => { EX.key = null; EX.cat = null; EX.q = ''; EX.zoek = false; atRenderBody(); };
     body.querySelectorAll('.at-rail-b[data-c]').forEach(b => b.onclick = () => atOpenCat(b.dataset.c));
     atRenderList();
     if (st === 'sel') { atRenderMain(); requestAnimationFrame(() => atFeedScrollTo(EX.key)); }
   }
   document.getElementById('at-plates').onclick = () => { EX.home = false; showMenu(); };
+  if (st !== 'ov') { if (EX.q.trim()) EX.zoek = true; atRenderHead(focusSearch); return; }
   const inp = document.getElementById('at-search');
-  inp.oninput = e => { const was = atState(); EX.q = e.target.value; if (was !== atState()) atRenderBody(true); else atRenderList(); };
+  inp.oninput = e => { const was = atState(); EX.q = e.target.value; if (was !== atState()) { EX.zoek = true; atRenderBody(true); } else atRenderList(); };
   if (focusSearch) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+// Kop van de lijst: groep-icoontje + naam + vergrootglas. Vergrootglas aan = de kop wordt een zoekveld (met kruisje).
+const AT_LOEP = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+function atRenderHead(focus) {
+  const head = document.getElementById('at-head'); if (!head) return;
+  const c = EX.cat ? catOf(EX.cat) : null;
+  head.style.cssText = c ? `--c:${c.col};--d:${c.dark}` : '';
+  if (EX.zoek) {
+    head.className = 'at-head zoek';
+    head.innerHTML = `<span class="at-head-loep">${AT_LOEP}</span><input class="at-head-in" id="at-search" type="search" placeholder="Zoek een structuur…" autocomplete="off" value="${EX.q.replace(/"/g, '&quot;')}">
+      <button class="at-head-x" id="at-zoek-x" title="Zoeken sluiten" aria-label="Zoeken sluiten"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+    const inp = document.getElementById('at-search');
+    inp.oninput = e => { EX.q = e.target.value; atRenderList(); };
+    document.getElementById('at-zoek-x').onclick = atCloseSearch;
+    if (focus) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  } else {
+    head.className = 'at-head';
+    head.innerHTML = `<span class="at-cat-ic">${AT_ICON(c, 18)}</span><span class="at-cat-t">${c.name}</span>
+      <button class="at-head-loep btn" id="at-zoek-open" title="Zoek een structuur" aria-label="Zoek een structuur">${AT_LOEP}</button>`;
+    document.getElementById('at-zoek-open').onclick = () => { EX.zoek = true; atRenderHead(true); };
+  }
+}
+function atCloseSearch() {
+  const had = !!EX.q.trim(); EX.zoek = false; EX.q = '';
+  if (!EX.cat) { EX.key = null; atRenderBody(); return; }   // via het overzicht gezocht: terug naar de groepen
+  atRenderHead(); if (had) atRenderList();
 }
 // ── Sterretje: hover = in welke oude toetsen, klik = de vragen zelf in een pop-up ──
 const vqEntry = k => (EX.all || []).find(x => x.key === k);
@@ -1727,7 +1772,7 @@ document.addEventListener('mouseover', ev => { const el = ev.target.closest && e
 document.addEventListener('mouseout', ev => { const el = ev.target.closest && ev.target.closest('[data-vq]'); if (el && !el.contains(ev.relatedTarget)) vqTip(el, false); });
 document.addEventListener('click', ev => { const el = ev.target.closest && ev.target.closest('[data-vq]'); if (el) { ev.preventDefault(); ev.stopPropagation(); vqOpen(el.dataset.vq); } }, true);
 function atRenderList() {
-  const box = document.getElementById('at-list'); if (!box) return;
+  const box = document.getElementById('at-items'); if (!box) return;
   const zoek = !!EX.q.trim(), list = atVisible();
   if (!list.length) { box.innerHTML = `<div class="at-empty">Niets gevonden voor “${EX.q}”.</div>`; return; }
   const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}">${e.lat}${e.asked ? `<span class="at-star" data-vq="${e.key}">★${e.asked > 1 ? `<small>${e.asked}</small>` : ''}</span>` : ''}<em>${e.nl}</em></button>`;
@@ -1736,7 +1781,6 @@ function atRenderList() {
     AT_GROUPS.forEach(c => { const es = list.filter(e => e.cat === c.id); if (es.length) html += `<div class="at-grp" style="color:${c.dark}">${c.name}</div>` + es.map(row).join(''); });
   } else {
     const c = catOf(EX.cat), regios = new Set(list.map(e => e.regio)).size > 1; let grp = null;
-    html += `<div class="at-cat-head" style="--c:${c.col};--d:${c.dark}"><span class="at-cat-ic">${AT_ICON(c, 18)}</span><span class="at-cat-t">${c.name}</span><span class="at-cat-n">${list.length}</span></div>`;
     list.forEach(e => { if (regios && e.regio !== grp) { grp = e.regio; html += `<div class="at-grp">${grp}</div>`; } html += row(e); });
     html += `<button class="at-cat-run" style="--c:${c.col};--d:${c.dark}">Oefen deze ${list.length}</button>`;
   }
@@ -1763,7 +1807,8 @@ function atMarkList(k) {
   const li = document.querySelector(`.at-it[data-k="${CSS.escape(k)}"]`), box = document.getElementById('at-list');
   if (!li || !box) return;
   const lt = li.offsetTop - box.offsetTop, lb = lt + li.offsetHeight;
-  if (lt < box.scrollTop) box.scrollTop = lt - 8; else if (lb > box.scrollTop + box.clientHeight) box.scrollTop = lb - box.clientHeight + 8;
+  const hd = (document.getElementById('at-head') || {}).offsetHeight || 0;
+  if (lt - hd < box.scrollTop) box.scrollTop = lt - hd - 8; else if (lb > box.scrollTop + box.clientHeight) box.scrollTop = lb - box.clientHeight + 8;
 }
 // Rechts: alle structuren van de lijst onder elkaar (doorscrollen). Alleen de actieve plaat is interactief
 // (nummers, hover, klikken); de rest is een lichte afbeelding met de structuur opgelicht.
@@ -1980,7 +2025,7 @@ document.addEventListener('keydown', e => {
   if (document.body.classList.contains('mode-verken')) {
     if (e.key === 'ArrowDown') { e.preventDefault(); atStep(1); }
     if (e.key === 'ArrowUp') { e.preventDefault(); atStep(-1); }
-    if (e.key === 'Escape' && e.target.id === 'at-search') { EX.q = ''; e.target.value = ''; atRenderList(); }
+    if (e.key === 'Escape' && e.target.id === 'at-search') { if (atState() === 'ov') { EX.q = ''; e.target.value = ''; } else atCloseSearch(); }
     return;
   }
   if (document.getElementById('results-overlay').classList.contains('show')) return;
