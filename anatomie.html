@@ -831,6 +831,13 @@ html.dark .m-reg { box-shadow: 0 3px 0 #1C1C1E; }
 .at-head-x:hover { background: #FFE5E3; color: #FF3B30; }
 html.dark .at-head { background: #2C2C2E; } html.dark .at-head-loep.btn { background: #3A3A3C; border-color: #48484A; box-shadow: 0 2px 0 #1C1C1E; color: #EBEBF0; }
 html.dark .at-head-in { color: #fff; } html.dark .at-head-x { background: #3A3A3C; color: #C7C7CC; } html.dark .at-head.zoek .at-head-loep { background: rgba(28,176,246,.18); }
+
+/* lijst links: sticky en nooit langer dan het scherm (hoogte via atFitSide); naam van de structuur boven de plaat */
+@media (min-width: 821px) { .at-lay.cat .at-side, .at-lay.sel .at-side { position: sticky; top: 22px; } }
+.at-lay .at-side .at-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.at-fi .at-card { order: -1; }
+@media (min-width: 821px) { .at-fi .at-card { position: sticky; top: 14px; z-index: 3; box-shadow: 0 3px 0 #E6E6EC, 0 8px 20px rgba(0,0,0,.06); } }
+html.dark .at-fi .at-card { box-shadow: 0 3px 0 #1C1C1E, 0 8px 20px rgba(0,0,0,.25); }
 </style>
   <script src="vumed_track.js?v=1" data-vumed-track="1" async></script>
 </head>
@@ -1703,7 +1710,7 @@ function atRenderBody(focusSearch) {
       ${st === 'sel' ? '<section class="at-main" id="at-main"></section>' : ''}</div>`;
     document.getElementById('at-home').onclick = () => { EX.key = null; EX.cat = null; EX.q = ''; EX.zoek = false; atRenderBody(); };
     body.querySelectorAll('.at-rail-b[data-c]').forEach(b => b.onclick = () => atOpenCat(b.dataset.c));
-    atRenderList();
+    atRenderList(); atFitSide();
     if (st === 'sel') { atRenderMain(); requestAnimationFrame(() => atFeedScrollTo(EX.key)); }
   }
   document.getElementById('at-plates').onclick = () => { EX.home = false; showMenu(); };
@@ -1893,7 +1900,7 @@ let atScrollRaf = 0;
 window.addEventListener('scroll', () => {
   if (atScrollRaf) return;
   atScrollRaf = requestAnimationFrame(() => {
-    atScrollRaf = 0;
+    atScrollRaf = 0; atFitSide();
     const feed = document.getElementById('at-feed'); if (!feed || Date.now() < atLock) return;
     const line = window.innerHeight * 0.4; let cur = null;
     for (const el of feed.children) { if (el.getBoundingClientRect().top <= line) cur = el; else break; }
@@ -1902,6 +1909,14 @@ window.addEventListener('scroll', () => {
     atMarkList(EX.key); atActivate(EX.key);
   });
 }, { passive: true });
+// lijst links precies tot de onderkant van het scherm: bovenaan korter (onder kop en knoppen), vastgeplakt bij scrollen langer
+function atFitSide() {
+  const side = document.querySelector('.at-lay:not(.ov) .at-side'); if (!side) return;
+  if (window.innerWidth <= 820) { side.style.maxHeight = ''; return; }
+  const top = Math.max(22, side.getBoundingClientRect().top);
+  side.style.maxHeight = Math.max(260, window.innerHeight - top - 16) + 'px';
+}
+window.addEventListener('resize', atFitSide);
 function atStep(d) {
   if (atState() === 'ov') return;
   const ord = atVisible(); if (!ord.length) return;

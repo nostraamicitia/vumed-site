@@ -11,7 +11,7 @@
 //
 // To force-clear every client's cache after a big change, bump CACHE_VERSION.
 
-const CACHE_VERSION = 'vumed-v23';
+const CACHE_VERSION = 'vumed-v24';
 const OFFLINE_FALLBACK = 'dashboard.html';
 // Eigen storingspagina: bij geen netwerk of een 5xx van de host (bv. GitHub-"unicorn"-
 // storing) en géén gecachete kopie van de opgevraagde pagina.
