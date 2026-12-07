@@ -506,6 +506,7 @@ html.dark .at-pl { border-color: #3A3A3C; color: #C7C7CC; } html.dark .at-pl b {
 .at-cat-list { padding: 0 6px 8px; animation: pdIn .25s ease both; }
 .at-grp { font-size: 10.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #8E8E93; padding: 10px 9px 3px; }
 .at-it { display: block; width: 100%; text-align: left; border: none; background: none; font: inherit; padding: 6px 9px; border-radius: 10px; cursor: pointer; color: #1C1C1E; font-size: 14px; font-weight: 800; line-height: 1.3; }
+.at-it em, .at-card .at-nl, .result-note .rn-nl, .opt-btn em { display: none !important; } /* alleen Latijn */
 .at-it em { display: block; font-style: normal; font-weight: 600; font-size: 12.5px; color: #8E8E93; }
 .at-it:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
 .at-it.on { background: var(--c); color: #fff; } .at-it.on em { color: rgba(255,255,255,.9); }
@@ -785,7 +786,7 @@ function sideHTML(k, st) {
   } else {
     right = `<div class="q-num">Vraag ${k + 1} van ${Q.length} <span class="q-type">Wijs aan</span><button class="q-num-ai" id="q-ai" title="Vraag de AI over deze vraag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button></div>
       <div class="q-question">Wijs de <b>${it.lat}</b> aan.</div>
-      <div class="q-sub">${it.nl[0].toUpperCase() + it.nl.slice(1)}. Klik op het juiste nummer in de plaat.</div>`;
+      <div class="q-sub">Klik op het juiste nummer in de plaat.</div>`;
   }
   if (MODE === 'snel') return right;
   right += `<div class="q-btn-row">
@@ -1429,7 +1430,7 @@ function atRenderMain() {
     hoverLayers(no && !pins.includes(no) ? twinsOf(no) : []);
     if (!no) { tip.classList.remove('show'); return; }
     const it = byNo(no), inLijst = EX.all.some(x => x.key === atKey(it.lat));
-    tip.innerHTML = `${it.lat}<em>${it.nl}${inLijst ? '' : ' · geen tentamenstof'}</em>`;
+    tip.innerHTML = `${it.lat}${inLijst ? '' : '<em>geen tentamenstof</em>'}`;
     tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; tip.classList.add('show');
   }, no => {
     const it = byNo(no), k = atKey(it.lat), x = EX.all.find(y => y.key === k); if (!x) return;
