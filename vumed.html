@@ -20,7 +20,9 @@
   <!-- Supabase -->
   <script src="supabase_config.js"></script>
   <script src="supabase-js.min.js"></script>
-  <script src="navbar.js?v=57" data-active="tentamens"></script>
+  <link rel="expect" href="#vm-weergave" blocking="render">
+  <script src="navbar.js?v=58" data-active="tentamens"></script>
+  <script src="paginaschuif.js?v=1" data-kant="links"></script>
   <script src="bg-decor.js?v=4"></script>
   <script src="gift_modal.js?v=30"></script>
   <script src="auth_gate.js?v=14"></script><!-- gedeelde login/signup-popup (gebruikt window._sbInstance) -->
@@ -741,6 +743,7 @@
 <body>
 
 <div id="root"></div>
+<script>window.vumedNavNu && vumedNavNu();</script><div id="vm-weergave" hidden></div>
 
 <script type="text/babel">
 
@@ -2229,7 +2232,7 @@ const ANAT_ALIAS = { arts_en_pati_nt_4: "arts_en_patient_4" };   // vak-slug op 
 /* ── Anatomie-knop op de vakkaart: smalle knop in de vakkleur, opent anatomie.html?vak=<slug> ── */
 function AnatomieMenu({ slug, col }) {
   // Anatomie-knop op de tentamenpagina: gaat meteen naar de anatomiepagina van het vak (daar kies je oefenen/toets/bekijken)
-  const openPage = () => { try { sessionStorage.setItem("vumed_return", "vumed.html"); } catch (e) {} window.location.href = "anatomie.html?vak=" + (ANAT_ALIAS[slug] || slug); };
+  const openPage = () => { try { sessionStorage.setItem("vumed_return", "vumed.html"); sessionStorage.setItem("vumed_anat_van_tent", "1"); } catch (e) {} window.location.href = "anatomie.html?vak=" + (ANAT_ALIAS[slug] || slug); };
   return (
     <div className="anat-menu">
       <button className="year-btn anat-toggle" onClick={openPage}
@@ -4900,7 +4903,14 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+// Meteen (synchroon) renderen en de bewaarde scrollpositie zetten: komt de pagina binnenschuiven vanaf
+// anatomie (paginaschuif.js), dan staan de kaarten er al op de goede plek in plaats van na een sprong.
+{
+  let _y0 = 0; try { _y0 = parseInt(sessionStorage.getItem('vumed_scroll') || '0', 10) || 0; } catch (e) {}
+  const _rootEl = document.getElementById("root");
+  ReactDOM.flushSync(() => ReactDOM.createRoot(_rootEl).render(<App />));
+  if (_y0 > 0) _rootEl.scrollTop = _y0;
+}
 </script>
 <script>
 (function() {

@@ -8,6 +8,8 @@
 <title>Anatomie – VUmed</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script>(function(){var d=localStorage.getItem('vumed_theme')==='dark',e=document.documentElement;if(d)e.classList.add('dark');e.style.colorScheme=d?'dark':'light';})()</script>
+<link rel="expect" href="#vm-weergave" blocking="render">
+<script src="paginaschuif.js?v=1" data-kant="rechts"></script>
 <script src="openai_config.js"></script>
 <script src="anatomie_platen.js?v=89"></script>
 <script src="anatomie_leerdoelen.js?v=11"></script>
@@ -1686,7 +1688,10 @@ function loadHubChrome() {
   if (window.__anatHub) return; window.__anatHub = true;
   window.NAVBAR_ACTIVE = 'tentamens'; window.VUMED_TUT_OFF = true;
   // geen hub-rondleiding op deze pagina; in-/uitgeklapte zijbalk wordt onthouden (zelfde als tentamenpagina)
-  ['navbar.js?v=57', 'bg-decor.js?v=4'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
+  // Bij het laden (Bekijken opent direct): synchroon via document.write, zodat de zijbalk er bij de eerste
+  // weergave al staat en stil blijft tijdens de schuifovergang vanaf de tentamenpagina (paginaschuif.js).
+  if (document.readyState === 'loading') { document.write('<script src="navbar.js?v=58"><\/script><script src="bg-decor.js?v=4"><\/script><script>window.vumedNavNu && vumedNavNu();<\/script>'); return; }
+  ['navbar.js?v=58', 'bg-decor.js?v=4'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
 }
 function startExplore(list) {
   loadHubChrome();
@@ -1725,7 +1730,11 @@ function renderExplore() {
   let tip = document.getElementById('ex-tip');
   if (!tip) { tip = document.createElement('div'); tip.id = 'ex-tip'; tip.className = 'ex-tip'; document.body.appendChild(tip); }
   // terug naar waar je vandaan kwam (tentamenpagina), anders naar vumed.html
-  document.getElementById('at-back').onclick = e => { let ret = null; try { ret = sessionStorage.getItem('vumed_return'); } catch (x) {} if (ret) { e.preventDefault(); location.href = ret; } };
+  // Kwam je via de Anatomie-knop van de tentamenpagina, dan echt terug in de geschiedenis: die pagina staat dan
+  // vaak nog levend in de bfcache (zelfde scrollpositie) en schuift soepel terug van links.
+  document.getElementById('at-back').onclick = e => { let ret = null; try { ret = sessionStorage.getItem('vumed_return'); } catch (x) {}
+    if (VAN_TENT && history.length > 1) { e.preventDefault(); history.back(); return; }
+    if (ret) { e.preventDefault(); location.href = ret; } };
   host.querySelectorAll('.at-mode').forEach(b => b.onclick = () => { const en = atEntries(); if (en.length) startRun(en, b.dataset.m, 'mix'); });
   atRenderBody();
 }
@@ -2324,6 +2333,8 @@ document.getElementById('theme-btn').onclick = () => {
   document.documentElement.classList.toggle('dark', d); document.documentElement.style.colorScheme = d ? 'dark' : 'light';
   localStorage.setItem('vumed_theme', d ? 'dark' : 'light'); pdRefresh();
 };
+// net binnengekomen via de Anatomie-knop op de tentamenpagina? (dan gaat "terug" met history.back())
+let VAN_TENT = false; try { VAN_TENT = sessionStorage.getItem('vumed_anat_van_tent') === '1'; sessionStorage.removeItem('vumed_anat_van_tent'); } catch (x) {}
 showMenu();
 // De anatomiepagina opent altijd in Bekijken (ook na herladen); het platenmenu zit achter "Zelf platen kiezen".
 // Met ?start=1 (Oefenen op het dashboard) meteen de quiz in; terug daaruit komt ook op Bekijken uit.
@@ -2337,5 +2348,6 @@ if (PARAMS.get('start') === '1') {
   startExplore(PLATES);
 }
 </script>
+<div id="vm-weergave" hidden></div>
 </body>
 </html>

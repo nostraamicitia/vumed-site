@@ -447,10 +447,15 @@
     }).catch(function () {});
   }
 
+  // Eén keer injecteren. vumedNavNu() mag een pagina onderaan <body> zelf aanroepen, zodat de zijbalk
+  // er al staat bij de eerste weergave (nodig voor de schuifovergang van paginaschuif.js).
+  var _injected = false;
+  function injectOnce() { if (_injected) return; _injected = true; inject(); }
+  window.vumedNavNu = injectOnce;
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inject);
+    document.addEventListener('DOMContentLoaded', injectOnce);
   } else {
-    inject();
+    injectOnce();
   }
 
   /* ── 4b. Rondleiding (coach marks) ──────────────────────────────────────
