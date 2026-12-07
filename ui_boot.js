@@ -27,6 +27,9 @@
  *                (eerste bron wint, 30 dagen) en na inloggen één keer naar
  *                Supabase gestuurd (rpc set_signup_source → signup_sources).
  *                Alleen accounts van < 3 dagen oud worden toegeschreven.
+ * 10. Meting   — laadt vumed_track.js: vumedTrack(naam, props) + page_view →
+ *                rpc track_events → app_events (eigen Supabase, anoniem
+ *                apparaat-id). Uit te zetten in Instellingen. Rapport in admin.
  */
 (function () {
   'use strict';
@@ -438,4 +441,18 @@
   if (cur0 && !cur0.done) {
     window.addEventListener('load', function () { setTimeout(trySend, 1500); iv = setInterval(trySend, 5000); });
   }
+})();
+
+/* 10. Gebruiksmeting — laadt vumed_track.js (eigen Supabase, geen externe
+   partij). Tot dat binnen is, vangt deze stub vumedTrack()-aanroepen op. */
+(function () {
+  'use strict';
+  try { if (localStorage.getItem('vumed_no_track') === '1') return; } catch (_) { return; }
+  if (!window.vumedTrack) {
+    window.vumedTrack = function () { (window._vtq = window._vtq || []).push([].slice.call(arguments)); };
+  }
+  if (document.querySelector('script[data-vumed-track]')) return;
+  var sc = document.createElement('script');
+  sc.src = 'vumed_track.js?v=1'; sc.async = true; sc.setAttribute('data-vumed-track', '1');
+  (document.head || document.documentElement).appendChild(sc);
 })();

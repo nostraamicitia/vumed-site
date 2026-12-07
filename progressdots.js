@@ -63,7 +63,7 @@
       if (window.VUMED_STATS_OFF || window.VumedStats) return;
       if (document.querySelector('script[data-vumed-stats]')) return;
       var s = document.createElement('script');
-      s.src = 'vumed_stats.js?v=29'; s.async = true; s.setAttribute('data-vumed-stats', '1');
+      s.src = 'vumed_stats.js?v=30'; s.async = true; s.setAttribute('data-vumed-stats', '1');
       (document.head || document.documentElement).appendChild(s);
     } catch (e) {}
   })();
@@ -1736,10 +1736,38 @@
       if (window._restoring) return;
       var n = _answeredCount();
       if (_pdSeen === null) { _pdSeen = n; return; }
-      if (n > _pdSeen) { incDaily(n - _pdSeen); }
+      if (n > _pdSeen) { incDaily(n - _pdSeen); _trkAnswered(); }
       if (n !== _pdSeen) _pdSeen = n;
     } catch (e) {}
   }
+  /* Gebruiksmeting (ui_boot.js §10): exam_start bij het eerste antwoord van
+     dit bezoek, exam_finish bij inleveren, exam_quit als je weggaat na
+     beantwoorden zonder in te leveren (met hoeveel vragen je had). */
+  var _trk = { started: false, finished: false, quitSent: false };
+  function _trkSend(name, extra) {
+    try {
+      if (typeof window.vumedTrack !== 'function') return;
+      var p = { answered: _answeredCount(), total: document.querySelectorAll('.q-block').length };
+      if (window.__MPARAMS) p.mission = 1;
+      for (var k in extra) p[k] = extra[k];
+      window.vumedTrack(name, p);
+    } catch (e) {}
+  }
+  function _trkAnswered() {
+    if (_trk.started) return;
+    _trk.started = true;
+    _trkSend('exam_start');
+  }
+  function _trkFinished() {
+    if (_trk.finished) return;
+    _trk.finished = true;
+    _trkSend('exam_finish');
+  }
+  window.addEventListener('pagehide', function () {
+    if (!_trk.started || _trk.finished || _trk.quitSent) return;
+    _trk.quitSent = true;
+    _trkSend('exam_quit');
+  });
   function incDaily(d) {
     try {
       var k = 'vumed_daily_' + _today();
@@ -3138,6 +3166,7 @@
       // Let the page's own showResults run first: it closes the submit modal and
       // carries per-runtime side effects (Supabase completion upsert, streak RPC).
       try { if (typeof orig === 'function') r = orig.apply(this, arguments); } catch (e) {}
+      try { _trkFinished(); } catch (e) {}
       if (!_tadaaPlayed) {
         _tadaaPlayed = true;
         try { var _ta = new Audio('sound_tadaa.mp3'); _ta.volume = 0.8; _ta.play().catch(function(){}); } catch (e) {}

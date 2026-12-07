@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="dark-theme.css?v=4">
   <script src="supabase_config.js"></script>
   <script src="supabase-js.min.js"></script>
-  <script src="navbar.js?v=56" data-active="instellingen"></script>
+  <script src="navbar.js?v=57" data-active="instellingen"></script>
   <!-- Je eigen avatar op de identiteitskaart (i.p.v. een initiaal) -->
   <script src="avatar_render.js?v=28"></script>
   <script src="bg-decor.js?v=4"></script>
@@ -637,6 +637,14 @@
                 <div class="toggle-thumb"></div>
               </label>
             </div>
+            <div class="toggle-row">
+              <span class="toggle-label">Gebruiksmeting<span class="goal-hint">Helpt ons zien welke onderdelen werken en waar het vastloopt. <a href="privacybeleid.html#meting" style="color:inherit;text-decoration:underline;">Meer info</a></span></span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-metrics">
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+            </div>
             <div class="mode-row">
               <span class="toggle-label">Weergave</span>
               <div class="mode-selector">
@@ -970,7 +978,7 @@ async function confirmDeleteAccount() {
     try {
       // Apparaat-voorkeuren (thema, geluid, rondleiding uit) horen niet bij het
       // account en blijven staan; al het andere gaat weg.
-      var KEEP = ['vumed_theme', 'vumed_sound', 'vumed_sidebar_hidden', 'vumed_tut_off', 'vumed_hide_hearts', 'vumed_hide_bar'];
+      var KEEP = ['vumed_theme', 'vumed_sound', 'vumed_sidebar_hidden', 'vumed_tut_off', 'vumed_hide_hearts', 'vumed_hide_bar', 'vumed_no_track'];
       var keep = {};
       KEEP.forEach(function (k) { var v = localStorage.getItem(k); if (v !== null) keep[k] = v; });
       localStorage.clear();
@@ -1348,6 +1356,19 @@ function setMode(mode) {
     try { localStorage.setItem(p[1], this.checked ? 'off' : 'on'); } catch (e) {}
   });
 });
+
+// ── Gebruiksmeting (ui_boot.js §10 leest vumed_no_track) ─────────────────
+(function () {
+  var tog = document.getElementById('toggle-metrics');
+  if (!tog) return;
+  try { tog.checked = localStorage.getItem('vumed_no_track') !== '1'; } catch (e) { tog.checked = true; }
+  tog.addEventListener('change', function () {
+    try {
+      if (this.checked) localStorage.removeItem('vumed_no_track');
+      else { localStorage.setItem('vumed_no_track', '1'); localStorage.removeItem('vumed_evq'); }
+    } catch (e) {}
+  });
+})();
 
 // ── Dagdoel ───────────────────────────────────────────────────────────────
 // vumed_stats.js owns the goal (user_profiles.daily_goal + a localStorage

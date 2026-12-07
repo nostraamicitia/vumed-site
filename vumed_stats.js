@@ -684,6 +684,7 @@
     n = parseInt(n, 10);
     if (GOALS.indexOf(n) < 0) return { ok: false, reason: 'invalid' };
     state.goal = n; mirrorGoal(); paint();
+    try { if (window.vumedTrack) window.vumedTrack('goal_set', { goal: n }); } catch (e) {}
     await pushGoal(n);
     await checkGoalDay();                   // a lower goal may already be met today
     return { ok: true, goal: n };
@@ -787,6 +788,7 @@
     var el = document.getElementById('vs-block');
     if (state.hearts <= 0) {
       if (el) return;
+      try { if (window.vumedTrack) window.vumedTrack('hearts_empty', {}); } catch (e) {}
       el = document.createElement('div');
       el.id = 'vs-block';
       el.innerHTML =
