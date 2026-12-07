@@ -897,6 +897,35 @@ html.dark .at-sbar { background: rgba(255,255,255,.10); }
 .at-head-loep.btn:hover { color: #1CB0F6; border-color: #1CB0F6; background: #EBF7FF; box-shadow: 0 3px 0 #CDE9FB; transform: translateY(-1px); }
 html.dark .at-head-loep.btn { color: #AEAEB2; }
 html.dark .at-head-loep.btn:hover { color: #7FD0FF; border-color: #1CB0F6; background: rgba(28,176,246,.14); box-shadow: 0 3px 0 #0E5F85; }
+/* ── Spelvorm Tentamenvragen ── */
+body.mode-tv .summary, body.mode-tv .chat-tab, body.mode-tv .streak-label { display: none !important; }
+.tv-wrap { max-width: 720px; margin: 0 auto; padding: 8px 0 60px; }
+.tv-card.tv-in { animation: riseIn .38s cubic-bezier(.22,1,.36,1) backwards; }
+.tv-q { font-size: 16.5px; line-height: 1.6; color: #1C1C1E; font-weight: 600; margin-bottom: 16px; }
+.tv-q .vq-q { font-size: 17px; font-weight: 700; line-height: 1.55; margin: 0 0 12px; }
+.tv-q .vq-q b, .tv-q .vq-q strong { font-weight: 900; }
+.tv-q .vq-ctx { font-size: 14.5px; color: #636366; font-weight: 600; margin-bottom: 10px; }
+.tv-q .vq-img { display: block; max-width: 100%; max-height: min(52vh, 460px); margin: 6px auto 14px; border-radius: 12px; }
+.tv-gap { display: inline-block; min-width: 92px; border-bottom: 2.5px dashed #C7C7CC; margin: 0 3px; height: 1.2em; vertical-align: -3px; transition: all .3s; }
+.tv-q.reveal .tv-gap { min-width: 0; height: auto; border-bottom: 2.5px solid #58CC02; color: #3D8B00; font-weight: 800; padding: 0 3px; vertical-align: baseline; }
+.tv-q.reveal .tv-gap::after { content: attr(data-a); }
+.tv-ans { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), opacity .25s; }
+.tv-ans.show { grid-template-rows: 1fr; opacity: 1; margin-bottom: 14px; }
+.tv-ans-in { overflow: hidden; }
+.tv-ans.show .tv-ans-in { background: #F0FFF4; border: 2px solid #58CC02; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 600; color: #1C6B2E; line-height: 1.7; }
+.tv-ans-in > b:first-child { display: block; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #3D8B00; margin-bottom: 2px; }
+.tv-ans-in b { font-weight: 900; }
+.tv-res { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; animation: riseIn .3s ease; }
+.tv-res.ok { background: #F0FFF4; color: #3D8B00; } .tv-res.no { background: #FFF2F2; color: #C0392B; }
+.tv-res a { margin-left: auto; color: #1CB0F6; font-size: 13px; text-decoration: none; } .tv-res a:hover { text-decoration: underline; }
+.tv-card .q-btn-row { justify-content: center; }
+html.dark .tv-q { color: #EBEBF0; } html.dark .tv-q .vq-ctx { color: #AEAEB2; }
+html.dark .tv-gap { border-bottom-color: #636366; } html.dark .tv-q.reveal .tv-gap { color: #7BD84E; }
+html.dark .tv-ans.show .tv-ans-in { background: rgba(88,204,2,.12); color: #A6E37A; } html.dark .tv-ans-in > b:first-child { color: #7BD84E; }
+html.dark .tv-res.ok { background: rgba(88,204,2,.14); color: #7BD84E; } html.dark .tv-res.no { background: rgba(255,59,48,.14); color: #FF6B60; }
+@media (min-width: 761px) { .at-modes.three { grid-template-columns: repeat(3, 1fr); } }
+body.mode-verken .at-modes .at-mode:nth-child(3) { animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { .tv-card.tv-in, .tv-res { animation: none; } }
 </style>
   <script src="vumed_track.js?v=1" data-vumed-track="1" async></script>
 </head>
@@ -1010,7 +1039,7 @@ function startRun(entries, mode, type) {
     : shuffle(entries);
   if (MODE === 'toets') list = list.slice(0, 20);
   if (MODE === 'snel') { list = []; for (let r = 0; r < 6; r++) list = list.concat(shuffle(entries)); }
-  document.body.classList.remove('on-menu', 'mode-verken'); document.body.classList.toggle('mode-snel', MODE === 'snel');
+  document.body.classList.remove('on-menu', 'mode-verken', 'mode-tv'); document.body.classList.toggle('mode-snel', MODE === 'snel');
   const tipEl = document.getElementById('ex-tip'); if (tipEl) tipEl.classList.remove('show');
   document.getElementById('qhost').innerHTML = ''; delete document.getElementById('qhost').dataset.plate;
   Q = buildQuestions(list, QTYPE); cur = 0; renderedQ = -1; sideLock = 0; state = {}; streak = 0; xp = 0; lastPct = 0;
@@ -1543,7 +1572,7 @@ function updateSummary() {
 }
 
 /* ── inleveren / resultaat ── */
-function openModal() { if (MODE === 'snel') return; document.getElementById('modal').classList.add('show'); }
+function openModal() { if (MODE === 'snel') return; if (MODE === 'tv') { tvResults(); return; } document.getElementById('modal').classList.add('show'); }
 function closeModal() { document.getElementById('modal').classList.remove('show'); }
 /* ── voortgang (lokaal): beste score per plaat + record snelronde ── */
 const BEST_KEY = 'vumed_anat_best_v1', SNEL_KEY = 'vumed_anat_snel_v1_' + (VAK || 'alle'), MENU_KEY = 'vumed_anat_menu_v1_' + (VAK || 'alle');
@@ -1704,18 +1733,152 @@ function startExplore(list) {
   MODE = 'verken'; EX.home = true; EX.list = list; EX.all = buildAtlas(list); EX.q = ''; EX.occ = 0; EX.zoek = false;
   EX.key = null; EX.cat = null;   // starten in het overzicht met de groepen, nog geen plaat
   // alle groepen dicht bij openen; je klapt zelf uit wat je wilt zien
-  document.body.classList.remove('on-menu', 'mode-snel'); document.body.classList.add('mode-verken');
+  document.body.classList.remove('on-menu', 'mode-snel', 'mode-tv'); document.body.classList.add('mode-verken');
   document.getElementById('results-overlay').classList.remove('show');
   renderExplore(); window.scrollTo(0, 0);
 }
 // terug uit een oefenronde: naar Bekijken als je daar vandaan kwam, anders naar het platenmenu
-function backHome() { if (EX.home) startExplore(EX.list); else showMenu(); }
+/* ── Spelvorm Tentamenvragen: alle anatomievragen uit de oude tentamens van dit vak (anatomie_vragen/<vak>.js) ──
+   meerkeuze (één of meer goede antwoorden) = zelf aanklikken en controleren;
+   benoem-/invulvragen = eerst zelf bedenken, dan antwoord tonen en zelf aangeven of je het wist. */
+function tvParse(i) {
+  const q = AV.q[i]; if (!q) return null;
+  const doc = new DOMParser().parseFromString(`<div>${q[3]}</div>`, 'text/html'), root = doc.body.firstChild;
+  const ol = root.querySelector('ol.vq-opts'), ans = root.querySelector('.vq-ans'), dds = root.querySelectorAll('.vq-dd');
+  const base = { i, src: q[0], file: q[1], no: q[2] };
+  if (ol) {
+    const opts = [...ol.querySelectorAll('li')].map(li => { const sp = li.querySelector('span'); if (sp) sp.remove(); return { html: li.innerHTML.trim(), ok: li.classList.contains('ok') }; });
+    const need = opts.filter(o => o.ok).length; ol.remove();
+    if (!need || opts.length < 2) return null;
+    return { ...base, type: 'mc', html: root.innerHTML, opts, need };
+  }
+  if (dds.length) { dds.forEach(b => { b.className = 'tv-gap'; b.dataset.a = b.textContent; b.textContent = ''; }); return { ...base, type: 'self', html: root.innerHTML, ans: '' }; }
+  if (ans && !ans.classList.contains('vq-open')) { const a = ans.innerHTML.replace(/^\s*Antwoord:\s*/i, ''); ans.remove(); return { ...base, type: 'self', html: root.innerHTML, ans: a }; }
+  return null;
+}
+let TV_ALL = null;
+const tvAll = () => TV_ALL || (TV_ALL = AV.q.map((_, i) => tvParse(i)).filter(Boolean));
+let TV = { list: [], cur: 0, st: {} };
+function startTV(list) {
+  list = list || shuffle(tvAll()); if (!list.length) return;
+  clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
+  MODE = 'tv'; TV = { list, cur: 0, st: {} };
+  document.body.classList.remove('on-menu', 'mode-verken', 'mode-snel'); document.body.classList.add('mode-tv');
+  const tipEl = document.getElementById('ex-tip'); if (tipEl) tipEl.classList.remove('show');
+  if (pdRow) { pdRow.remove(); pdRow = null; pdDots = []; }
+  document.querySelector('.streak-bar-wrap').classList.remove('pd-active');
+  document.getElementById('results-overlay').classList.remove('show');
+  document.getElementById('hdr-right-txt').textContent = 'Stoppen';
+  document.getElementById('streak-label').textContent = '';
+  const host = document.getElementById('qhost'); host.innerHTML = ''; delete host.dataset.plate;
+  tvRender(true); window.scrollTo(0, 0);
+}
+function tvBar() {
+  const n = TV.list.length, done = Object.values(TV.st).filter(s => s.done).length;
+  document.getElementById('streak-fill').style.width = (n ? done / n * 100 : 0) + '%';
+}
+function tvRender(fresh) {
+  const q = TV.list[TV.cur], s = TV.st[TV.cur] || (TV.st[TV.cur] = { sel: [] }), n = TV.list.length;
+  const host = document.getElementById('qhost'), L = 'ABCDEFGHIJ';
+  let body = '';
+  if (q.type === 'mc') {
+    body = `${q.need > 1 && !s.done ? `<div class="q-sub">Kies ${q.need} antwoorden.</div>` : ''}<div class="options">${q.opts.map((o, k) => {
+      const sel = s.sel.includes(k); let cls = sel ? 'selected' : '';
+      if (s.done) cls = o.ok ? 'correct' : sel ? 'wrong' : '';
+      return `<button class="opt-btn ${cls}" data-k="${k}" ${s.done ? 'disabled' : ''}><span class="opt-letter">${L[k]}</span><span>${o.html}</span></button>`; }).join('')}</div>
+      <div class="q-btn-row">${s.done ? `<button class="next-btn" id="tv-next">${TV.cur === n - 1 ? 'Bekijk resultaat' : 'Volgende'}</button>`
+        : `<button class="check-btn" id="tv-check" ${s.sel.length ? '' : 'disabled'}>Controleer</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
+  } else {
+    body = `${q.ans ? `<div class="tv-ans ${s.show ? 'show' : ''}"><div class="tv-ans-in"><b>Antwoord</b>${q.ans}</div></div>` : ''}
+      <div class="q-btn-row">${s.done ? `<button class="next-btn" id="tv-next">${TV.cur === n - 1 ? 'Bekijk resultaat' : 'Volgende'}</button>`
+        : s.show ? `<button class="skip-btn tv-no" id="tv-no">Wist ik niet</button><button class="next-btn" id="tv-yes">Wist ik</button>`
+        : `<button class="check-btn tv-show" id="tv-show">Toon antwoord</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
+  }
+  const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : 'no'}">${s.ok ? 'Goed!' : q.type === 'mc' ? (q.need > 1 ? `Niet helemaal: de goede antwoorden zijn groen.` : 'Helaas, het goede antwoord is groen.') : 'Volgende keer beter.'}
+      <a href="${q.file}.html#qblock-${q.no}" target="_blank" rel="noopener">Bekijk in de toets ↗</a></div>` : '';
+  const card = `<div class="tv-card${fresh ? ' tv-in' : ''}" id="tv-card">
+      <div class="q-num">Vraag ${TV.cur + 1} van ${n} <span class="q-type">${q.src} · vraag ${q.no}</span></div>
+      <div class="tv-q${s.show || s.done ? ' reveal' : ''}">${q.html}</div>${body}${res}</div>`;
+  host.innerHTML = `<div class="tv-wrap">${card}</div>`;
+  tvBar(); tvWire();
+}
+function tvWire() {
+  const q = TV.list[TV.cur], s = TV.st[TV.cur], $ = id => document.getElementById(id);
+  document.querySelectorAll('#tv-card .opt-btn').forEach(b => b.onclick = () => tvChoose(+b.dataset.k));
+  if ($('tv-check')) $('tv-check').onclick = tvCheck;
+  if ($('tv-skip')) $('tv-skip').onclick = () => tvGo(1);
+  if ($('tv-next')) $('tv-next').onclick = () => tvGo(1);
+  if ($('tv-show')) $('tv-show').onclick = () => { s.show = true; tvRender(); };
+  if ($('tv-yes')) $('tv-yes').onclick = () => tvRate(true);
+  if ($('tv-no')) $('tv-no').onclick = () => tvRate(false);
+  document.querySelectorAll('#tv-card .tv-q img').forEach(im => im.onerror = () => im.remove());
+}
+function tvChoose(k) {
+  const q = TV.list[TV.cur], s = TV.st[TV.cur]; if (s.done) return;
+  if (q.need === 1) s.sel = [k];
+  else s.sel = s.sel.includes(k) ? s.sel.filter(x => x !== k) : s.sel.concat(k);
+  tvRender();
+}
+function tvCheck() {
+  const q = TV.list[TV.cur], s = TV.st[TV.cur]; if (s.done || !s.sel.length) return;
+  s.done = true; s.ok = q.opts.every((o, k) => o.ok === s.sel.includes(k));
+  if (s.ok) xp += 10;
+  tvRender();
+  const b = document.getElementById('tv-next'); if (b && s.ok) b.classList.add('cb-correct');
+}
+function tvRate(ok) { const s = TV.st[TV.cur]; s.done = true; s.ok = ok; if (ok) xp += 10; tvRender(); if (!ok || TV.cur < TV.list.length - 1) setTimeout(() => { if (TV.st[TV.cur] === s) tvGo(1); }, 650); }
+function tvGo(d) {
+  const n = TV.list.length, next = TV.cur + d;
+  if (next >= n) { tvResults(); return; }
+  TV.cur = Math.max(0, next); tvRender(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function tvKey(e) {
+  if (e.target.closest && e.target.closest('input, textarea')) return;
+  const q = TV.list[TV.cur], s = TV.st[TV.cur] || {};
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    if (s.done) tvGo(1); else if (q.type === 'mc') tvCheck(); else if (!s.show) { s.show = true; tvRender(); } else if (e.key === 'Enter') tvRate(true);
+    return;
+  }
+  if (q.type === 'mc' && !s.done) { const k = 'abcdefghij'.indexOf(e.key.toLowerCase()); if (k >= 0 && k < q.opts.length) tvChoose(k); }
+  else if (q.type === 'self' && s.show && !s.done) { if (e.key === '1' || e.key === 'ArrowLeft') tvRate(false); if (e.key === '2' || e.key === 'ArrowRight') tvRate(true); }
+}
+function tvResults() {
+  const vals = TV.list.map((q, k) => ({ q, s: TV.st[k] || {} }));
+  const c = vals.filter(v => v.s.done && v.s.ok).length, w = vals.filter(v => v.s.done && !v.s.ok).length, n = vals.length;
+  const pct = n ? Math.round(c / n * 100) : 0, wrong = vals.filter(v => !(v.s.done && v.s.ok)).map(v => v.q);
+  const title = pct >= 80 ? 'Sterk gedaan!' : pct >= 55 ? 'Goed bezig' : 'Nog even oefenen';
+  const rc = pct >= 80 ? '#58CC02' : pct >= 55 ? '#FFC800' : '#FF4B4B';
+  document.getElementById('results').innerHTML = `
+    <div class="res-glow" style="--rc:${rc}"></div>
+    <div class="res-eyebrow">Anatomie · ${VAK_NAMES[VAK] || 'Alle platen'}</div>
+    <div class="results-title">${title}</div>
+    <div class="results-sub">Tentamenvragen · ${n} ${n === 1 ? 'vraag' : 'vragen'} uit oude tentamens${n - c - w ? ` · ${n - c - w} overgeslagen` : ''}</div>
+    <div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">van ${n}</div></div></div>
+    <div class="results-stats">
+      <div class="stat-card stat-correct"><div class="stat-n">${c}</div><div class="stat-lbl">Goed</div></div>
+      <div class="stat-card stat-wrong"><div class="stat-n">${w}</div><div class="stat-lbl">Fout</div></div>
+      <div class="stat-card stat-xp"><div class="stat-n">${xp}</div><div class="stat-lbl">XP</div></div>
+    </div>
+    <div class="results-actions">
+      ${wrong.length && wrong.length < n ? `<button class="btn-retry-wrong" id="retry-wrong">Doe deze ${wrong.length} ${wrong.length === 1 ? 'vraag' : 'vragen'} opnieuw</button>` : ''}
+      <button class="btn-back-exam" id="retry-all">Opnieuw (andere volgorde)</button>
+      <button class="btn-back-exam" id="to-menu">Terug naar het menu</button>
+    </div>`;
+  document.getElementById('results-overlay').classList.add('show');
+  resAnimate(rc, pct);
+  const rw = document.getElementById('retry-wrong'); if (rw) rw.onclick = () => { xp = 0; startTV(shuffle(wrong)); };
+  document.getElementById('retry-all').onclick = () => { xp = 0; startTV(); };
+  document.getElementById('to-menu').onclick = () => { document.body.classList.remove('mode-tv'); backHome(); };
+}
+function backHome() { document.body.classList.remove('mode-tv'); if (EX.home) startExplore(EX.list); else showMenu(); }
 const atCur = () => EX.all.find(e => e.key === EX.key);
 const atFiltered = () => { const q = atNorm(EX.q.trim()); return q ? EX.all.filter(e => atNorm(e.lat + ' ' + e.nl).includes(q)) : EX.all; };
 const atEntries = keys => { const out = []; EX.list.forEach(p => p.items.forEach(it => { if (!(LIJST && it.buitenLeerdoel) && (!keys || keys.has(atKey(it.lat)))) out.push({ plate: p, it }); })); return out; };
 const AT_MODES = [
   { id: 'oefen', name: 'Flashcards', icon: '<rect x="3" y="6" width="14" height="15" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/>', col: '#58CC02', dark: '#3A9200' },
   { id: 'toets', name: 'Toets', icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>', col: '#1CB0F6', dark: '#0A7FBF' },
+  { id: 'tv', name: 'Tentamenvragen', icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 13.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.3"/><path d="M12 18.6v.1"/>', col: '#CE82FF', dark: '#9345D4' },
 ];
 function renderExplore() {
   const host = document.getElementById('qhost'); delete host.dataset.plate;
@@ -1728,7 +1891,7 @@ function renderExplore() {
 </div>
       <div class="m-ring"><div class="m-ring-in" style="--pct:${mastery}%"><b>${mastery}%</b><small>beheerst</small></div></div>
     </div></div>
-    <div class="at-modes">${AT_MODES.map(m => `<button class="at-mode" data-m="${m.id}" style="--c:${m.col};--d:${m.dark}">
+    <div class="at-modes${tvAll().length ? ' three' : ''}">${AT_MODES.filter(m => m.id !== 'tv' || tvAll().length).map(m => `<button class="at-mode" data-m="${m.id}" style="--c:${m.col};--d:${m.dark}">
       <span class="at-mode-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
       <b>${m.name}</b></button>`).join('')}</div>
     <div id="at-body"></div>`;
@@ -1740,7 +1903,7 @@ function renderExplore() {
   document.getElementById('at-back').onclick = e => { let ret = null; try { ret = sessionStorage.getItem('vumed_return'); } catch (x) {}
     if (VAN_TENT && history.length > 1) { e.preventDefault(); history.back(); return; }
     if (ret) { e.preventDefault(); location.href = ret; } };
-  host.querySelectorAll('.at-mode').forEach(b => b.onclick = () => { const en = atEntries(); if (en.length) startRun(en, b.dataset.m, 'mix'); });
+  host.querySelectorAll('.at-mode').forEach(b => b.onclick = () => { if (b.dataset.m === 'tv') { xp = 0; startTV(); return; } const en = atEntries(); if (en.length) startRun(en, b.dataset.m, 'mix'); });
   atRenderBody();
 }
 // Drie standen: 'ov' = groepen onder elkaar (gecentreerd); 'cat' = lijst van één groep gecentreerd met links de
@@ -2191,7 +2354,7 @@ const keepScroll = fn => { const y = window.scrollY; fn(); window.scrollTo(0, y)
 function showMenu() {
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
   document.getElementById('results-overlay').classList.remove('show');
-  document.body.classList.add('on-menu'); document.body.classList.remove('mode-snel', 'mode-verken');
+  document.body.classList.add('on-menu'); document.body.classList.remove('mode-snel', 'mode-verken', 'mode-tv');
   const tipEl = document.getElementById('ex-tip'); if (tipEl) tipEl.classList.remove('show');
   const col = VAK_COLORS[VAK] || ['#58CC02', '#3A9200'];
   document.documentElement.style.setProperty('--vak', col[0]); document.documentElement.style.setProperty('--vakd', col[1]);
@@ -2270,6 +2433,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (document.getElementById('results-overlay').classList.contains('show')) return;
+  if (MODE === 'tv') { tvKey(e); return; }
   const q = Q[cur], st = state[cur] || {};
   if (MODE === 'oefen') {
     if (e.target.closest && e.target.closest('input, textarea')) return;
