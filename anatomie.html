@@ -647,6 +647,172 @@ html.dark .at-occ button { background: #3A3A3C; border-color: #48484A; color: #E
 .at-card.open .at-info-body { display: block; animation: pdIn .2s ease both; }
 .at-fi .at-card { padding: 12px 16px; }
 html.dark .at-info { background: #3A3A3C; border-color: #48484A; color: #C7C7CC; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Afwerking: dezelfde bewegingstaal als dashboard / toetsuitslag (progressdots.js)
+   - pd-drop: squash-bounce val voor tegels (fill backwards, zodat :hover/:active blijven werken)
+   - ringen lopen vol, kaarten tillen op bij hover, goed = pop, fout = schud
+   ══════════════════════════════════════════════════════════════════════ */
+@property --pct { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@keyframes ringFill { from { --pct: 0%; } }
+@keyframes pd-drop {
+  0% { opacity: 0; transform: translateY(var(--dy, -22px)) scaleY(1.04) scaleX(.98); animation-timing-function: cubic-bezier(.5,0,.85,.4); }
+  30% { opacity: 1; }
+  46% { transform: translateY(3px) scaleY(.94) scaleX(1.03); animation-timing-function: cubic-bezier(.18,.65,.3,1); }
+  70% { transform: translateY(-3px) scaleY(1.02) scaleX(.99); animation-timing-function: cubic-bezier(.5,0,.6,1); }
+  100% { opacity: 1; transform: none; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.6); } 60% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes shine { 0% { left: -45%; } 30%, 100% { left: 115%; } }
+@keyframes okPop { 0% { transform: scale(1); } 40% { transform: scale(1.035); } 100% { transform: scale(1); } }
+@keyframes noShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+@keyframes icWiggle { 0%, 100% { transform: none; } 30% { transform: rotate(-10deg) scale(1.1); } 60% { transform: rotate(7deg) scale(1.06); } }
+@keyframes plateIn { from { opacity: 0; transform: scale(.975); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ── ringen: vullen zich bij binnenkomst ── */
+.m-ring-in, .score-ring { animation: ringFill 1.1s cubic-bezier(.3,.9,.3,1) .25s backwards; }
+
+/* ── kop (hero): zachte glans die eroverheen trekt ── */
+.m-hero { position: relative; overflow: hidden; isolation: isolate; }
+.m-hero::after { content: ''; position: absolute; top: 0; bottom: 0; left: -45%; width: 28%; transform: skewX(-18deg); pointer-events: none; z-index: -1;
+  background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.22) 50%, rgba(255,255,255,0) 100%); animation: shine 6s ease-in-out 1s infinite; }
+.m-hero::before { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,255,255,.22), rgba(255,255,255,0)); }
+.m-ring-in { box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+
+/* ── Bekijken: alles valt gestaffeld binnen ── */
+body.mode-verken .at-hero { animation: pd-drop .6s backwards; }
+body.mode-verken .at-modes .at-mode { animation: pd-drop .6s backwards; }
+body.mode-verken .at-modes .at-mode:nth-child(1) { animation-delay: .06s; } body.mode-verken .at-modes .at-mode:nth-child(2) { animation-delay: .12s; }
+.at-lay.ov .at-search { animation: riseIn .45s cubic-bezier(.22,1,.36,1) .16s backwards; }
+.at-rows .at-row { animation: pd-drop .6s backwards; }
+.at-rows .at-row:nth-child(1) { animation-delay: .2s; } .at-rows .at-row:nth-child(2) { animation-delay: .25s; } .at-rows .at-row:nth-child(3) { animation-delay: .3s; }
+.at-rows .at-row:nth-child(4) { animation-delay: .35s; } .at-rows .at-row:nth-child(5) { animation-delay: .4s; } .at-rows .at-row:nth-child(n+6) { animation-delay: .45s; }
+.at-lay.ov .at-more { animation: riseIn .45s ease .5s backwards; }
+.at-rail .at-rail-b { animation: popIn .4s cubic-bezier(.3,1.4,.5,1) backwards; }
+.at-rail .at-rail-b:nth-child(2) { animation-delay: .03s; } .at-rail .at-rail-b:nth-child(3) { animation-delay: .06s; } .at-rail .at-rail-b:nth-child(4) { animation-delay: .09s; }
+.at-rail .at-rail-b:nth-child(5) { animation-delay: .12s; } .at-rail .at-rail-b:nth-child(n+6) { animation-delay: .15s; }
+.at-side { animation: riseIn .4s cubic-bezier(.22,1,.36,1) backwards; }
+.at-main { animation: riseIn .45s cubic-bezier(.22,1,.36,1) .05s backwards; }
+
+/* kaarten tillen op en krijgen hun eigen kleur bij hover */
+.at-mode, .at-row, .at-tile, .at-rail-b, .m-mode, .at-cat {
+  transition: transform .18s cubic-bezier(.3,1.3,.5,1), box-shadow .18s ease, border-color .18s ease, background .18s ease; }
+@media (hover: hover) {
+  .at-mode:hover, .at-row:hover, .at-tile:hover { transform: translateY(-2px); border-color: var(--c); background: #fff; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 35%, #E6E6EC); }
+  .at-rail-b:not(.on):hover { transform: translateY(-2px); border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 35%, #E6E6EC); }
+  .m-mode:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #CDE9FB; }
+  .at-mode:hover .at-mode-ic, .at-row:hover .at-row-ic, .at-tile:hover .at-tile-ic, .at-rail-b:hover svg { animation: icWiggle .5s ease; }
+  .at-row:hover .at-row-chev { color: var(--c); transform: translateX(3px); }
+  html.dark .at-mode:hover, html.dark .at-row:hover, html.dark .at-tile:hover { background: #2C2C2E; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 45%, #1C1C1E); }
+  html.dark .at-rail-b:not(.on):hover { background: color-mix(in srgb, var(--c) 12%, #2C2C2E); box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 45%, #1C1C1E); }
+}
+.at-mode:active, .at-row:active, .at-tile:active, .at-rail-b:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; transition-duration: .06s; }
+.at-row-chev { transition: color .18s, transform .18s; }
+.at-rail-b.on { animation: popIn .35s cubic-bezier(.3,1.4,.5,1) backwards; }
+
+/* zoekveld: blauwe gloed bij focus */
+.at-search { transition: border-color .18s, box-shadow .18s; box-shadow: 0 2px 0 #E6E6EC; }
+.at-search:focus { box-shadow: 0 0 0 4px rgba(28,176,246,.16), 0 2px 0 #B7E2FA; }
+html.dark .at-search { box-shadow: 0 2px 0 #1C1C1E; } html.dark .at-search:focus { box-shadow: 0 0 0 4px rgba(28,176,246,.22); }
+
+/* lijst met structuren: zachte overgang, gekozen structuur springt even op */
+.at-it { transition: background .15s ease, color .15s ease, transform .15s ease, padding-left .2s cubic-bezier(.3,1.3,.5,1); }
+@media (hover: hover) { .at-it:not(.on):hover { padding-left: 13px; } }
+.at-it.on { animation: itemPop .3s cubic-bezier(.3,1.4,.5,1); box-shadow: 0 2px 0 var(--d, rgba(0,0,0,.15)); }
+@keyframes itemPop { 0% { transform: scale(.97); } 55% { transform: scale(1.025); } 100% { transform: none; } }
+.at-card { transition: border-color .2s, box-shadow .2s; }
+.at-fi.act .at-card { border-color: color-mix(in srgb, var(--c, #1CB0F6) 55%, #E3E3E8); }
+
+/* ── Vragen: plaat landt zacht, antwoorden reageren ── */
+.q-plate .imgbox { animation: plateIn .5s cubic-bezier(.22,1,.36,1) backwards; }
+.opt-btn { transition: background .18s ease, border-color .18s ease, transform .18s cubic-bezier(.3,1.3,.5,1), box-shadow .18s ease, color .18s ease; }
+@media (hover: hover) { .opt-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 #CDE9FB; } }
+.opt-btn .opt-letter { transition: background .18s, color .18s, transform .2s cubic-bezier(.3,1.5,.5,1); }
+.opt-btn.selected .opt-letter { transform: scale(1.12); }
+.opt-btn.correct { animation: okPop .4s cubic-bezier(.3,1.4,.5,1); }
+.opt-btn.wrong { animation: noShake .42s ease; }
+.next-btn { box-shadow: 0 4px 0 #46A302; }
+.q-type { transition: background .2s; }
+.num { transition: background .15s, border-color .15s, color .15s, transform .18s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
+.num.correct { box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(88,204,2,.25); }
+.num.wrong { box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(255,59,48,.22); }
+
+/* ── Uitslag: zoals de uitslag van de toetsen ── */
+#results-overlay.show { animation: riseIn .3s ease; }
+.results-inner { padding-top: 40px; position: relative; }
+.res-glow { position: absolute; left: 50%; top: 210px; width: 440px; height: 440px; transform: translate(-50%, -50%); pointer-events: none; z-index: 0;
+  background: radial-gradient(closest-side, var(--rc, #58CC02), rgba(255,255,255,0) 72%); opacity: .11; }
+.results-inner > *:not(.res-glow) { position: relative; z-index: 1; }
+.res-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #8E8E93; margin-bottom: 5px; animation: riseIn .4s ease both; }
+.results-title { font-size: 27px; font-weight: 900; letter-spacing: -.01em; animation: popIn .55s cubic-bezier(.2,1.2,.3,1.2) .55s backwards; }
+.results-sub { font-weight: 600; margin-bottom: 26px; animation: riseIn .45s ease .65s backwards; }
+.score-ring { --rc: #58CC02; width: 176px; height: 176px; margin-bottom: 26px; position: relative; box-shadow: 0 6px 18px rgba(0,0,0,.10);
+  background: conic-gradient(var(--rc) var(--pct), #EDEDF2 0); }
+.score-ring::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid var(--rc); opacity: 0; pointer-events: none;
+  animation: ringHalo .8s ease-out 1.3s; }
+@keyframes ringHalo { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
+.score-ring-inner { width: 136px; height: 136px; box-shadow: inset 0 1px 3px rgba(0,0,0,.08); }
+.score-num { font-size: 42px; font-weight: 900; letter-spacing: -.02em; color: var(--rc); }
+.score-den { font-size: 12.5px; font-weight: 700; color: #8E8E93; margin-top: 5px; }
+.results-stats { gap: 10px; }
+.stat-card { --sa: #58CC02; --sb: #46A302; background: var(--sa); border-radius: 18px; padding: 3px; box-shadow: 0 3px 0 var(--sb); animation: pd-drop .6s backwards; }
+.stat-card:nth-child(1) { animation-delay: .75s; } .stat-card:nth-child(2) { animation-delay: .85s; } .stat-card:nth-child(3) { animation-delay: .95s; }
+.stat-wrong { --sa: #FF4B4B; --sb: #D33131; } .stat-xp { --sa: #FFC800; --sb: #E6A800; }
+.stat-card .stat-lbl { order: -1; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: 5px 4px 4px; margin: 0; }
+.stat-card { display: flex; flex-direction: column; text-align: center; }
+.stat-card .stat-n { background: #fff; border-radius: 15px; padding: 12px 6px; font-size: 24px; font-weight: 900; color: var(--sb) !important; }
+.review { margin-top: 6px; }
+.review li { background: #fff; border: 1.5px solid #E5E5EA; border-radius: 14px; padding: 10px 12px; animation: riseIn .4s cubic-bezier(.22,1,.36,1) backwards;
+  animation-delay: calc(1.05s + var(--i, 0) * 40ms); transition: border-color .15s, transform .15s; }
+@media (hover: hover) { .review li:hover { border-color: #FFB4AE; transform: translateX(2px); } }
+.results-actions { animation: riseIn .45s ease 1.1s backwards; }
+.results-actions button { transition: transform .12s, box-shadow .12s, filter .15s; }
+.btn-retry-wrong { position: relative; overflow: hidden; background: #1CB0F6; box-shadow: 0 5px 0 #0E85B5; text-transform: uppercase; letter-spacing: .04em; font-weight: 900; }
+.btn-retry-wrong::after { content: ''; position: absolute; top: 0; bottom: 0; left: -45%; width: 30%; transform: skewX(-18deg); pointer-events: none;
+  background: linear-gradient(105deg, rgba(255,255,255,0), rgba(255,255,255,.35), rgba(255,255,255,0)); animation: shine 3.4s ease-in-out 1.6s infinite; }
+.btn-retry-wrong:hover { filter: brightness(1.06); }
+.btn-retry-wrong:active { transform: translateY(3px); box-shadow: 0 2px 0 #0E85B5; }
+.btn-back-exam { background: #fff; border: 2px solid #E3E3E8 !important; box-shadow: 0 3px 0 #E6E6EC; }
+.btn-back-exam:hover { border-color: #1CB0F6 !important; color: #1CB0F6; }
+.btn-back-exam:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6E6EC; }
+.res-conf { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 310; }
+.res-conf i { position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 2px; opacity: 0; animation: confFall linear forwards; }
+@keyframes confFall { 0% { opacity: 0; transform: translate3d(0,0,0) rotate(0); } 8%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--x), 105vh, 0) rotate(var(--r)); } }
+html.dark .score-ring { background: conic-gradient(var(--rc) var(--pct), #48484A 0); }
+html.dark .stat-card .stat-n { background: #1C1C1E; }
+html.dark .review li { background: #2C2C2E; border-color: #3A3A3C; color: #EBEBF0; }
+html.dark .btn-back-exam { background: #2C2C2E; border-color: #48484A !important; box-shadow: 0 3px 0 #111; color: #EBEBF0; }
+html.dark .res-glow { opacity: .16; }
+
+/* ── menu (Zelf platen kiezen) ── */
+.menu-main .m-hero { animation: pd-drop .6s backwards; }
+.m-modes .m-mode { animation: pd-drop .6s backwards; }
+.m-modes .m-mode:nth-child(2) { animation-delay: .06s; } .m-modes .m-mode:nth-child(3) { animation-delay: .12s; }
+.m-reg { transition: border-color .18s, box-shadow .18s, transform .18s cubic-bezier(.3,1.3,.5,1); box-shadow: 0 3px 0 #E6E6EC; }
+@media (hover: hover) { .m-reg:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #E6E6EC; } }
+.m-reg.on { box-shadow: 0 3px 0 #B7E2FA; }
+.m-tick { transition: background .15s, border-color .15s, transform .2s cubic-bezier(.3,1.6,.5,1); }
+.m-tick.on { transform: scale(1.08); }
+.m-pl { transition: background .15s, border-color .15s, color .15s, transform .12s; } .m-pl:active { transform: scale(.95); }
+.m-btn { position: relative; overflow: hidden; }
+.m-btn:not(:disabled)::after { content: ''; position: absolute; top: 0; bottom: 0; left: -45%; width: 28%; transform: skewX(-18deg); pointer-events: none;
+  background: linear-gradient(105deg, rgba(255,255,255,0), rgba(255,255,255,.32), rgba(255,255,255,0)); animation: shine 3.6s ease-in-out 1s infinite; }
+html.dark .m-reg { box-shadow: 0 3px 0 #1C1C1E; }
+
+/* ── telefoon: kop alleen met pijltjes, zodat voortgangsbalk en hartjes niet over 'Inleveren' vallen ── */
+@media (max-width: 520px) {
+  .site-header .hbtn { font-size: 0; gap: 0; padding: 8px; }
+  .streak-wrap { padding: 0 54px; }
+}
+
+/* ── oude toetsvragen-pop-up: zacht openen ── */
+.vq-ov { animation: riseIn .2s ease; } .vq-box { animation: popIn .32s cubic-bezier(.3,1.25,.5,1); }
+
+/* minder beweging als de gebruiker dat heeft ingesteld */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -1331,7 +1497,10 @@ function showResults() {
     sub = `${MODE === 'toets' ? 'Toets' : 'Flashcards'} · ${plates.length === 1 ? plates[0] : plates.length + ' platen'} · ${vals.length} ${MODE === 'toets' ? 'vragen' : 'kaarten'}`;
     ring = `<div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">van ${vals.length}</div></div></div>`;
   }
+  const rc = MODE === 'snel' ? '#1CB0F6' : pct >= 80 ? '#58CC02' : pct >= 55 ? '#FFC800' : '#FF4B4B';
   document.getElementById('results').innerHTML = `
+    <div class="res-glow" style="--rc:${rc}"></div>
+    <div class="res-eyebrow">Anatomie · ${VAK_NAMES[VAK] || 'Alle platen'}</div>
     <div class="results-title">${title}</div>
     <div class="results-sub">${sub}</div>
     ${ring}
@@ -1340,16 +1509,38 @@ function showResults() {
       <div class="stat-card stat-wrong"><div class="stat-n">${w}</div><div class="stat-lbl">${MODE === 'oefen' ? 'Nog niet' : 'Fout'}</div></div>
       <div class="stat-card stat-xp"><div class="stat-n">${xp}</div><div class="stat-lbl">XP</div></div>
     </div>
-    ${wrongEntries.length ? `<div class="review"><h3>Deze nog oefenen</h3><ul>${wrongEntries.map(({ it, plate }) => `<li><span>${it.no}</span>${it.lat}<em>${plate.short}</em></li>`).join('')}</ul></div>` : ''}
+    ${wrongEntries.length ? `<div class="review"><h3>Deze nog oefenen</h3><ul>${wrongEntries.map(({ it, plate }, i) => `<li style="--i:${Math.min(i, 12)}"><span>${it.no}</span>${it.lat}<em>${plate.short}</em></li>`).join('')}</ul></div>` : ''}
     <div class="results-actions">
       ${wrongEntries.length ? `<button class="btn-retry-wrong" id="retry-wrong">Oefen deze ${wrongEntries.length} ${wrongEntries.length === 1 ? 'structuur' : 'structuren'}</button>` : ''}
       <button class="btn-back-exam" id="retry-all">${MODE === 'snel' ? 'Nog een snelronde' : 'Opnieuw'}</button>
       <button class="btn-back-exam" id="to-menu">Terug naar het menu</button>
     </div>`;
   document.getElementById('results-overlay').classList.add('show');
+  resAnimate(rc, pct);
   const rw = document.getElementById('retry-wrong'); if (rw) rw.onclick = () => startRun(wrongEntries, 'oefen', QTYPE === 'mc' || QTYPE === 'pick' ? QTYPE : 'mix');
   document.getElementById('retry-all').onclick = () => startRun(runEntries, MODE, QTYPE);
   document.getElementById('to-menu').onclick = backHome;
+}
+
+// uitslag: ring in de kleur van de score, getal telt op, confetti bij een sterke score (zoals de toetsuitslag)
+function resAnimate(rc, pct) {
+  const ring = document.querySelector('#results .score-ring'); if (ring) ring.style.setProperty('--rc', rc);
+  document.getElementById('results-overlay').scrollTop = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('#results .score-num, #results .stat-n').forEach((el, i) => {
+    const target = +el.textContent; if (!target || reduce) return;
+    const dur = i ? 700 : 1100, delay = i ? 800 + i * 100 : 250; el.textContent = '0';
+    setTimeout(() => { const t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); setTimeout(() => { el.textContent = target; }, dur + 300); }, delay);
+  });
+  document.querySelectorAll('.res-conf').forEach(n => n.remove());
+  if (reduce || pct < 80 || MODE === 'snel') return;
+  const conf = document.createElement('div'); conf.className = 'res-conf';
+  const cols = ['#58CC02', '#1CB0F6', '#FFC800', '#FF4B4B', '#CE82FF', '#FF9600'];
+  conf.innerHTML = Array.from({ length: 70 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cols[i % cols.length]};--x:${Math.round(Math.random() * 160 - 80)}px;--r:${Math.round(Math.random() * 900 - 450)}deg;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s;animation-delay:${(0.9 + Math.random() * 0.9).toFixed(2)}s"></i>`).join('');
+  document.getElementById('results-overlay').appendChild(conf);
+  setTimeout(() => conf.remove(), 5000);
 }
 
 /* ── menu: spelvorm, soort vragen en platen kiezen ── */
@@ -1415,7 +1606,7 @@ function loadHubChrome() {
   if (window.__anatHub) return; window.__anatHub = true;
   window.NAVBAR_ACTIVE = 'tentamens'; window.VUMED_TUT_OFF = true;
   // geen hub-rondleiding op deze pagina; in-/uitgeklapte zijbalk wordt onthouden (zelfde als tentamenpagina)
-  ['navbar.js?v=56'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
+  ['navbar.js?v=57', 'bg-decor.js?v=4'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
 }
 function startExplore(list) {
   loadHubChrome();
