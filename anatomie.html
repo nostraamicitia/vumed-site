@@ -649,6 +649,7 @@ html.dark .at-occ button { background: #3A3A3C; border-color: #48484A; color: #E
 .at-fi { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 22px; }
 .at-fi:not(.act) .imgbox { cursor: pointer; }
 .at-hl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 2px #1CB0F6) drop-shadow(0 0 4px rgba(28,176,246,.7)); }
+.at-fi.act .at-hl { opacity: 0; transition: opacity .3s; }   /* actief: de .layer.pin neemt het oplichten over (zelfde beeld, zachte overgang) */
 .at-card-h { display: flex; align-items: center; gap: 8px; }
 .at-card-h h2 { flex: 1; min-width: 0; }
 .at-card-h .at-star { font-size: 13px; }
@@ -848,6 +849,7 @@ html.dark .at-head-in { color: #fff; } html.dark .at-head-x { background: #3A3A3
 html.dark .at-fi .at-card { box-shadow: 0 3px 0 #1C1C1E, 0 8px 20px rgba(0,0,0,.25); }
 /* één plaat per blok: de plaat (met kaart) blijft vastgeplakt terwijl je de structuren op die plaat afscrolt */
 .at-fg .at-fi { position: sticky; top: 14px; }
+.at-feed, .at-fg { overflow-anchor: none; }   /* geen automatische scroll-correctie van de browser als een kaart van hoogte verandert */
 .at-fg .at-fi .at-card { position: relative; top: 0; }
 .at-cnt { flex: none; margin-left: auto; font-size: 12px; font-weight: 800; color: #8E8E93; background: #F2F2F7; border-radius: 8px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
 html.dark .at-cnt { background: #3A3A3C; color: #AEAEB2; }
@@ -1898,33 +1900,50 @@ function atCardHTML(e, o) {
       ${e.occ.length > 1 ? `<div class="at-occ">Te zien op ${e.occ.length} platen:${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
       </div></div>`;
 }
-function atFeedItem(e, act) {
-  const o = e.occ[act ? Math.min(EX.occ, e.occ.length - 1) : 0], p = o.plate;
-  let plate;
-  if (act) { setPlate(p.id); plate = plateHTML(); }
-  else plate = `<div class="plate"><div class="imgbox" style="aspect-ratio:${p.W} / ${p.H}"><img loading="lazy" src="anatomie/platen/${p.id}/basis.webp" alt="${p.title}"><img loading="lazy" class="at-hl" src="anatomie/platen/${p.id}/s${o.no}.webp" alt=""></div></div>`;
-  return `<div class="at-platewrap" style="width:min(100%, ${p.W}px, calc(74vh * ${(p.W / p.H).toFixed(3)}))">${plate}</div>${atCardHTML(e, o)}`;
+// De plaat zelf (basisafbeelding) wordt maar één keer gebouwd en blijft staan: actief maken = lagen en nummers erbij,
+// inactief = die er weer af. Zo knippert er niets als je snel langs de platen scrolt.
+function atFeedItem(e, o) {
+  const p = o.plate;
+  return `<div class="at-platewrap" style="width:min(100%, ${p.W}px, calc(74vh * ${(p.W / p.H).toFixed(3)}))"><div class="plate"><div class="imgbox" style="aspect-ratio:${p.W} / ${p.H}"><img src="anatomie/platen/${p.id}/basis.webp" alt="${p.title}"><img class="at-hl" src="anatomie/platen/${p.id}/s${o.no}.webp" alt=""></div></div></div>${atCardHTML(e, o)}`;
 }
 function atBindCard(el, e) {
   const card = el.querySelector('.at-card');
   card.querySelector('.at-info').onclick = () => card.classList.toggle('open');
   card.querySelectorAll('.at-occ button').forEach(b => b.onclick = () => { if (EX.key !== e.key) { EX.key = e.key; saveJ(AT_KEY, e.key); atMarkList(e.key); } EX.occ = +b.dataset.i; atActivate(e.key); });
 }
-function atFeedFill(el, e, act) {
+function atFeedFill(el, e, o) {
   const open = !!el.querySelector('.at-card.open');
-  el.innerHTML = atFeedItem(e, act);
-  el.classList.toggle('act', act);
-  el.dataset.k = e.key; el.dataset.p = e.occ[act ? Math.min(EX.occ, e.occ.length - 1) : 0].plate.id;
+  el.innerHTML = atFeedItem(e, o);
+  el.classList.remove('act');
+  el.dataset.k = e.key; el.dataset.p = o.plate.id; el.dataset.no = o.no;
   el.querySelector('.at-card').classList.toggle('open', open);
   atBindCard(el, e);
-  if (!act) el.querySelector('.imgbox').onclick = () => atSelect(el.dataset.k);
+  el.querySelector('.imgbox').onclick = () => atSelect(el.dataset.k);
 }
 // zelfde plaat, andere structuur: alleen de kaart vervangen (de plaat blijft staan, het nummer verspringt)
 function atSwapCard(el, e, o) {
   const old = el.querySelector('.at-card'), open = old.classList.contains('open');
   old.outerHTML = atCardHTML(e, o);
   el.querySelector('.at-card').classList.toggle('open', open);
-  atBindCard(el, e); el.dataset.k = e.key;
+  atBindCard(el, e); el.dataset.k = e.key; el.dataset.no = o.no;
+  if (!el.classList.contains('act')) el.querySelector('.at-hl').src = `anatomie/platen/${o.plate.id}/s${o.no}.webp`;
+}
+function atUp(el, p) {
+  setPlate(p.id);
+  const box = el.querySelector('.imgbox');
+  box.id = 'imgbox'; box.classList.add('at-plate'); box.onclick = null;
+  box.insertAdjacentHTML('beforeend', ITEMS.map(it => `<img class="layer" data-layer="${it.no}" src="anatomie/platen/${p.id}/s${it.no}.webp" alt="">`).join('') +
+    ITEMS.map(it => `<button class="num" data-no="${it.no}" style="left:${it.n[0]}%;top:${it.n[1]}%">${it.no}</button>`).join(''));
+  el.classList.add('act');
+}
+function atDown(el) {
+  const box = el.querySelector('.imgbox');
+  if (box.id === 'imgbox') detachPlatePointer();
+  el.querySelector('.at-hl').src = `anatomie/platen/${el.dataset.p}/s${el.dataset.no}.webp`;
+  box.querySelectorAll('.layer, .num').forEach(n => n.remove());
+  box.removeAttribute('id'); box.classList.remove('at-plate');
+  box.onclick = () => atSelect(el.dataset.k);
+  el.classList.remove('act');
 }
 // Rechts: per plaat één blok. Opeenvolgende structuren op dezelfde plaat delen die plaat: hij blijft vastgeplakt staan
 // en doorscrollen loopt de nummers af (elke structuur krijgt een stukje scrollruimte, atStepPx).
@@ -1941,7 +1960,7 @@ function atRenderMain() {
     const groups = [];
     list.forEach(x => { const p = x.occ[0].plate, g = groups[groups.length - 1]; if (g && g.p === p) g.xs.push(x); else groups.push({ p, xs: [x] }); });
     main.innerHTML = `<div class="at-feed" id="at-feed">${groups.map(g => `<div class="at-fg" style="--n:${g.xs.length}"><div class="at-fi"></div><div class="at-sp"></div></div>`).join('')}</div>`;
-    main.querySelectorAll('.at-fg').forEach((fg, i) => { fg._keys = groups[i].xs.map(x => x.key); atFeedFill(fg.querySelector('.at-fi'), groups[i].xs[0], false); });
+    main.querySelectorAll('.at-fg').forEach((fg, i) => { fg._keys = groups[i].xs.map(x => x.key); atFeedFill(fg.querySelector('.at-fi'), groups[i].xs[0], groups[i].xs[0].occ[0]); });
     atPadGroups();
   }
   atActivate(e.key);
@@ -1951,20 +1970,26 @@ function atPadGroups() {
   document.querySelectorAll('.at-fg').forEach(fg => { fg.querySelector('.at-sp').style.height = (fg._keys.length - 1) * st + 'px'; });   // scrollruimte binnen het blok (sticky werkt niet over padding)
 }
 const atGroupOf = k => [...document.querySelectorAll('.at-fg')].find(fg => fg._keys && fg._keys.includes(k));
-// maak één structuur in de feed interactief (de vorige plaat wordt weer een losse afbeelding)
-function atActivate(k) {
+// maak één structuur in de feed actief. quick (tijdens scrollen): alleen kaart, teller en oplichting meteen;
+// de interactieve plaat (nummers, hover) pas als het scrollen even stilstaat
+let atUpTimer = 0;
+function atActivate(k, quick) {
   const feed = document.getElementById('at-feed'); if (!feed) return;
   const tip = document.getElementById('ex-tip'); if (tip) tip.classList.remove('show');
   const fg = atGroupOf(k), e = EX.all.find(x => x.key === k);
   if (!fg || !e) return;
+  clearTimeout(atUpTimer);
   const el = fg.querySelector('.at-fi'), o = e.occ[Math.min(EX.occ, e.occ.length - 1)];
   const prev = feed.querySelector('.at-fi.act');
-  if (prev && prev !== el) { const pe = EX.all.find(x => x.key === prev.dataset.k); detachPlatePointer(); prev.querySelector('.imgbox').removeAttribute('id'); if (pe) atFeedFill(prev, pe, false); }
-  if (el.classList.contains('act') && el.dataset.p === o.plate.id) { if (el.dataset.k !== k) { setPlate(o.plate.id); atSwapCard(el, e, o); } }
-  else atFeedFill(el, e, true);
+  if (prev && prev !== el) atDown(prev);
+  if (el.dataset.p !== o.plate.id) { if (el.classList.contains('act')) atDown(el); atFeedFill(el, e, o); }
+  else if (el.dataset.k !== k) atSwapCard(el, e, o);
   const n = fg._keys.length, h = el.querySelector('.at-card-h'), info = h && h.querySelector('.at-info');
   if (info) { let c = h.querySelector('.at-cnt'); if (n > 1) { if (!c) { c = document.createElement('span'); c.className = 'at-cnt'; c.title = 'Structuren op deze plaat: scroll om ze af te lopen'; h.insertBefore(c, info); } c.textContent = `${fg._keys.indexOf(k) + 1} / ${n}`; } else if (c) c.remove(); }
-  const box = document.getElementById('imgbox'); box.classList.add('at-plate');
+  if (!el.classList.contains('act')) {
+    if (quick) { atUpTimer = setTimeout(() => { if (EX.key === k) atActivate(k); }, 160); return; }
+    atUp(el, o.plate);
+  } else setPlate(o.plate.id);
   const pins = twinsOf(o.no);
   el.querySelectorAll('.layer').forEach(l => l.classList.toggle('pin', pins.includes(+l.dataset.layer)));
   const inLijstNo = no => { const it = byNo(no); return !!it && EX.all.some(x => x.key === atKey(it.lat)); };
@@ -2012,7 +2037,7 @@ window.addEventListener('scroll', () => {
     const k = atKeyAtScroll();
     if (!k || k === EX.key) return;
     EX.key = k; EX.occ = 0; saveJ(AT_KEY, EX.key);
-    atMarkList(EX.key); atActivate(EX.key);
+    atMarkList(EX.key); atActivate(EX.key, true);
   });
 }, { passive: true });
 window.addEventListener('resize', () => { if (document.getElementById('at-feed')) atPadGroups(); });
