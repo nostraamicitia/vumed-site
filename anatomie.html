@@ -861,9 +861,10 @@ html.dark .at-fi .at-card { box-shadow: 0 3px 0 #1C1C1E, 0 8px 20px rgba(0,0,0,.
 html.dark .at-it { background: #2C2C2E; border-color: #48484A; box-shadow: 0 2px 0 #1C1C1E; color: #E6E6EA; }
 html.dark .at-it:hover, html.dark .at-it.on { background: rgba(28,176,246,.14); border-color: #1CB0F6; color: #7FD0FF; box-shadow: 0 3px 0 #0E5F85; }
 html.dark .at-lay .at-list, html.dark .at-lay .at-list .at-head { background: #242426; }
-/* termen uit oude toetsvragen: zacht geel kaartje i.p.v. een sterretje (hover/gekozen blijft blauw) */
-.at-it.asked:not(.on):not(:hover) { background: #FFF8E1; border-color: #F5D77A; box-shadow: 0 2px 0 #EFDCA2; color: #6B4E00; }
-html.dark .at-it.asked:not(.on):not(:hover) { background: rgba(255,200,0,.10); border-color: rgba(255,200,0,.42); box-shadow: 0 2px 0 #4A3A00; color: #F5D77A; }
+/* sterretje (oude toetsvragen) altijd rechts in het kaartje, verticaal gecentreerd; naam loopt links door */
+.at-it { display: flex; align-items: center; gap: 6px; }
+.at-it .at-it-t { flex: 1; min-width: 0; }
+.at-it .at-star { margin-left: auto; flex: none; }
 /* verticale carrousel (rol): transform/opacity per term wordt gezet door atDrum() */
 .at-lay .at-list { position: relative; }
 .at-lay .at-list .at-it, .at-lay .at-list .at-grp, .at-lay .at-list .at-cat-run { transform-origin: 50% 50%; will-change: transform, opacity; }
@@ -1831,7 +1832,7 @@ function atRenderList() {
   const box = document.getElementById('at-items'); if (!box) return;
   const zoek = !!EX.q.trim(), list = atVisible();
   if (!list.length) { box.innerHTML = `<div class="at-empty">Niets gevonden voor “${EX.q}”.</div>`; return; }
-  const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}${e.asked ? ' asked' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}"${e.asked ? ` title="In ${e.asked} oude toetsvra${e.asked === 1 ? 'ag' : 'gen'}"` : ''}>${e.lat}<em>${e.nl}</em></button>`;
+  const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}"><span class="at-it-t">${e.lat}</span>${e.asked ? `<span class="at-star" data-vq="${e.key}">★${e.asked > 1 ? `<small>${e.asked}</small>` : ''}</span>` : ''}<em>${e.nl}</em></button>`;
   let html = '';
   if (zoek) {
     AT_GROUPS.forEach(c => { const es = list.filter(e => e.cat === c.id); if (es.length) html += `<div class="at-grp" style="color:${c.dark}">${c.name}</div>` + es.map(row).join(''); });
