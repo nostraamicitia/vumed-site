@@ -1954,8 +1954,8 @@ function atDrum() {
     t = Math.max(0, Math.min(1, t));
     if (!t) { el.style.transform = ''; el.style.opacity = ''; return; }
     const e = t * t * (3 - 2 * t);   // zacht in en uit
-    el.style.transform = `perspective(420px) translateY(${dir * 10 * e}px) rotateX(${dir * 72 * e}deg) scale(${(1 - 0.24 * e).toFixed(3)})`;
-    el.style.opacity = (1 - 0.92 * e).toFixed(3);
+    el.style.transform = `perspective(520px) translateY(${dir * 6 * e}px) rotateX(${dir * 42 * e}deg) scale(${(1 - 0.14 * e).toFixed(3)})`;
+    el.style.opacity = (1 - 0.8 * e).toFixed(3);
   });
 }
 const atDrumSoon = () => { if (!atDrumRaf) atDrumRaf = requestAnimationFrame(atDrum); };
