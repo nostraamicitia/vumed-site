@@ -53,7 +53,7 @@
      Anatomie (Bekijken): naar rechts vegen → terug naar de tentamens. */
   var DREMPEL = 150, MAX = 110;   // px vingerbeweging om door te gaan / maximale meebeweging van de inhoud
   var richting = kant === 'links' ? 1 : -1;   // +1: inhoud naar links (vooruit), -1: inhoud naar rechts (terug)
-  var acc = 0, actief = false, klaar = false, eindT = null, mx = innerWidth / 2, my = innerHeight / 2, doelEl = null, hint = null;
+  var acc = 0, actief = false, klaar = false, eindT = null, mx = innerWidth / 2, my = innerHeight / 2, doelEl = null;
   if (kant === 'links') {
     // geen browser-"vorige pagina"-veeg op de tentamenpagina; wij gebruiken de horizontale veeg zelf
     var o = document.createElement('style');
@@ -97,24 +97,11 @@
     }
     return true;
   }
-  function maakHint() {
-    if (hint) return hint;
-    hint = document.createElement('div');
-    hint.textContent = kant === 'links' ? 'Anatomie →' : '← Tentamens';
-    hint.style.cssText = 'position:fixed;top:50%;z-index:400;pointer-events:none;font:800 13px Nunito,sans-serif;letter-spacing:.02em;' +
-      'padding:9px 14px;border-radius:999px;background:#1CB0F6;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;' +
-      'transform:translateY(-50%);' + (kant === 'links' ? 'right:18px;' : 'left:' + (document.querySelector('.main-sidebar') && innerWidth > 768 ? 276 : 18) + 'px;');
-    document.body.appendChild(hint); return hint;
-  }
   function zet(trans) {
     var p = Math.max(0, acc * richting), d = MAX * (1 - Math.exp(-p / (DREMPEL * 0.9)));   // weerstand: hoe verder, hoe zwaarder
     if (!doelEl) return;
     doelEl.style.transition = trans ? 'transform .32s cubic-bezier(.2,.9,.3,1.2)' : 'none';
     doelEl.style.transform = d > 0.5 ? 'translateX(' + (-richting * d).toFixed(1) + 'px)' : '';
-    var h = maakHint(), f = Math.min(1, p / DREMPEL);
-    h.style.transition = trans ? 'opacity .25s' : 'none';
-    h.style.opacity = (f * 0.95).toFixed(2);
-    h.style.background = f >= 1 ? '#58CC02' : '#1CB0F6';
   }
   function begin(t) {
     if (klaar || !magVegen(t)) return false;
@@ -135,7 +122,7 @@
   }
   function doorgaan() {
     var a = actie(); if (!a) { acc = 0; zet(true); return; }
-    klaar = true; if (hint) hint.style.opacity = '0';
+    klaar = true;
     a();
     // bfcache/annuleren: na terugkomen weer vrij
     setTimeout(function () { klaar = false; acc = 0; if (doelEl) { doelEl.style.transition = ''; doelEl.style.transform = ''; } }, 1500);
@@ -175,5 +162,5 @@
   }, { passive: false });
   addEventListener('touchend', function () { if (tvast) eind(); tvast = null; }, { passive: true });
   addEventListener('touchcancel', function () { if (tvast) { acc = 0; eind(); } tvast = null; }, { passive: true });
-  addEventListener('pageshow', function () { klaar = false; actief = false; acc = 0; if (doelEl) { doelEl.style.transform = ''; doelEl.style.transition = ''; } if (hint) hint.style.opacity = '0'; });
+  addEventListener('pageshow', function () { klaar = false; actief = false; acc = 0; if (doelEl) { doelEl.style.transform = ''; doelEl.style.transition = ''; } });
 })();
