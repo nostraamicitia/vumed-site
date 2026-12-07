@@ -849,6 +849,9 @@ html.dark .at-head-in { color: #fff; } html.dark .at-head-x { background: #3A3A3
 html.dark .at-fi .at-card { box-shadow: 0 3px 0 #1C1C1E, 0 8px 20px rgba(0,0,0,.25); }
 /* één plaat per blok: de plaat (met kaart) blijft vastgeplakt terwijl je de structuren op die plaat afscrolt */
 .at-fg .at-fi { position: sticky; top: 14px; }
+@keyframes atNameIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.at-card.swap .at-card-h h2, .at-card.swap .at-card-h .at-star { animation: atNameIn .32s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) { .at-card.swap .at-card-h h2, .at-card.swap .at-card-h .at-star { animation: none; } }
 .at-feed, .at-fg { overflow-anchor: none; }   /* geen automatische scroll-correctie van de browser als een kaart van hoogte verandert */
 .at-fg .at-fi .at-card { position: relative; top: 0; }
 .at-cnt { flex: none; margin-left: auto; font-size: 12px; font-weight: 800; color: #8E8E93; background: #F2F2F7; border-radius: 8px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
@@ -1943,7 +1946,7 @@ function atFeedFill(el, e, o) {
 function atSwapCard(el, e, o) {
   const old = el.querySelector('.at-card'), open = old.classList.contains('open');
   old.outerHTML = atCardHTML(e, o);
-  el.querySelector('.at-card').classList.toggle('open', open);
+  const nc = el.querySelector('.at-card'); nc.classList.toggle('open', open); nc.classList.add('swap');
   atBindCard(el, e); el.dataset.k = e.key; el.dataset.no = o.no;
   if (!el.classList.contains('act')) el.querySelector('.at-hl').src = `anatomie/platen/${o.plate.id}/s${o.no}.webp`;
 }
@@ -1992,19 +1995,19 @@ const atGroupOf = k => [...document.querySelectorAll('.at-fg')].find(fg => fg._k
 // maak één structuur in de feed actief. quick (tijdens scrollen): alleen kaart, teller en oplichting meteen;
 // de interactieve plaat (nummers, hover) pas als het scrollen even stilstaat
 let atUpTimer = 0;
-function atActivate(k, quick) {
+function atActivate(k, quick, here) {
   const feed = document.getElementById('at-feed'); if (!feed) return;
   const tip = document.getElementById('ex-tip'); if (tip) tip.classList.remove('show');
-  const fg = atGroupOf(k), e = EX.all.find(x => x.key === k);
+  const fg = here ? here.parentElement : atGroupOf(k), e = EX.all.find(x => x.key === k);   // here: op de plaat die al in beeld staat tonen
   if (!fg || !e) return;
   clearTimeout(atUpTimer);
-  const el = fg.querySelector('.at-fi'), o = e.occ[Math.min(EX.occ, e.occ.length - 1)];
+  const el = here || fg.querySelector('.at-fi'), o = e.occ[Math.min(EX.occ, e.occ.length - 1)];
   const prev = feed.querySelector('.at-fi.act');
   if (prev && prev !== el) atDown(prev);
   if (el.dataset.p !== o.plate.id) { if (el.classList.contains('act')) atDown(el); atFeedFill(el, e, o); }
   else if (el.dataset.k !== k) atSwapCard(el, e, o);
   const n = fg._keys.length, h = el.querySelector('.at-card-h'), info = h && h.querySelector('.at-info');
-  if (info) { let c = h.querySelector('.at-cnt'); if (n > 1) { if (!c) { c = document.createElement('span'); c.className = 'at-cnt'; c.title = 'Structuren op deze plaat: scroll om ze af te lopen'; h.insertBefore(c, info); } c.textContent = `${fg._keys.indexOf(k) + 1} / ${n}`; } else if (c) c.remove(); }
+  if (info) { let c = h.querySelector('.at-cnt'); if (n > 1 && fg._keys.includes(k)) { if (!c) { c = document.createElement('span'); c.className = 'at-cnt'; c.title = 'Structuren op deze plaat: scroll om ze af te lopen'; h.insertBefore(c, info); } c.textContent = `${fg._keys.indexOf(k) + 1} / ${n}`; } else if (c) c.remove(); }
   if (!el.classList.contains('act')) {
     if (quick) { atUpTimer = setTimeout(() => { if (EX.key === k) atActivate(k); }, 160); return; }
     atUp(el, o.plate);
@@ -2021,9 +2024,11 @@ function atActivate(k, quick) {
     tip.innerHTML = `${it.lat}${inLijst ? '' : '<em>geen tentamenstof</em>'}`;
     tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; tip.classList.add('show');
   }, no => {
-    const it = byNo(no), k2 = atKey(it.lat), x = EX.all.find(y => y.key === k2); if (!x) return;
-    if (EX.q && !atFiltered().includes(x)) EX.q = '';
-    atSelect(k2, Math.max(0, x.occ.findIndex(y => y.plate === PLATE)), true);
+    const it = byNo(no), k2 = atKey(it.lat), x = EX.all.find(y => y.key === k2); if (!x || k2 === EX.key) return;
+    const oi = Math.max(0, x.occ.findIndex(y => y.plate === PLATE));
+    if (fg._keys.includes(k2) && oi === 0) { atSelect(k2, 0, true); return; }   // zelfde plaatblok: rustig naar dat nummer scrollen, plaat blijft staan
+    // anders: gewoon hier op deze plaat tonen (geen nieuwe plaat laden, niet wegspringen); verder scrollen gaat weer de lijst af
+    EX.key = k2; EX.occ = oi; saveJ(AT_KEY, k2); atMarkList(k2, true); atActivate(k2, false, el);
   });
 }
 // welke structuur hoort bij de huidige scrollstand: het laatste plaatblok waarvan de bovenkant voorbij 40% is,
@@ -2043,9 +2048,27 @@ function atFeedScrollTo(k) {
   const i = fg._keys.indexOf(k), top = fg.getBoundingClientRect().top;
   if (i === 0 && !fg.previousElementSibling && top > 0) return;     // eerste structuur: pagina niet voorbij de kop schuiven
   const want = i === 0 ? AT_STICK : AT_STICK - (i + 0.4) * atStepPx();
-  atLock = Date.now() + 250;
-  window.scrollTo(0, window.scrollY + top - want);
+  atScrollAnim(window.scrollY + top - want);
 }
+// rustig naar de plaat toe rollen (zacht op gang, zacht stoppen); duur groeit mee met de afstand. Zelf scrollen breekt hem af.
+let atAnim = 0;
+function atScrollAnim(to) {
+  cancelAnimationFrame(atAnim); atAnim = 0;
+  to = Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, to));
+  const from = window.scrollY, d = to - from;
+  if (Math.abs(d) < 2) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { atLock = Date.now() + 150; window.scrollTo(0, to); return; }
+  const dur = Math.min(800, 300 + Math.sqrt(Math.abs(d)) * 9), t0 = performance.now();
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  atLock = Date.now() + dur + 150;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, from + d * ease(t));
+    if (t < 1) atAnim = requestAnimationFrame(step); else { atAnim = 0; atLock = Date.now() + 80; }
+  };
+  atAnim = requestAnimationFrame(step);
+}
+['wheel', 'touchstart'].forEach(t => window.addEventListener(t, () => { if (atAnim) { cancelAnimationFrame(atAnim); atAnim = 0; atLock = 0; } }, { passive: true }));
 // doorscrollen: de structuur die bij de scrollstand hoort wordt de actieve (lijst links loopt mee)
 let atScrollRaf = 0;
 window.addEventListener('scroll', () => {
