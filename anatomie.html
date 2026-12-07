@@ -197,6 +197,16 @@ button { font-family: inherit; }
 .q-num { font-weight: 800; }
 /* donkere modus, zoals dark-theme.css + progressdots */
 html.dark body { background: #1C1C1E; color: #fff; }
+/* VUmed-zijbalk (navbar.js) in donker, gelijk aan dark-theme.css */
+html.dark .main-sidebar { background: #1C1C1E !important; border-right-color: #2C2C2E !important; }
+html.dark .ms-nav-item:hover { background: #3A3A3C !important; }
+html.dark .ms-nav-item.active { background: rgba(28,176,246,0.12) !important; border-color: rgba(28,176,246,0.28) !important; }
+html.dark .ms-nav-icon.col-inactive { background: #2C2C2E !important; }
+html.dark .ms-nav-label { color: #8E8E93 !important; }
+html.dark .meer-dropdown-item { color: #8E8E93 !important; }
+html.dark .meer-dropdown-item:hover { background: #3A3A3C !important; color: #FFFFFF !important; }
+html.dark .meer-dropdown-item.current { color: #1CB0F6 !important; }
+html.dark .meer-dropdown-logout { color: #FF3B30 !important; }
 html.dark .site-header, html.dark .summary { background: rgba(28,28,30,0.88); border-color: #2C2C2E; }
 html.dark .q-question, html.dark .result-note .rn-term, html.dark .score-num, html.dark .results-title, html.dark .modal-box h2 { color: #fff; }
 html.dark .q-sub, html.dark .result-note, html.dark .summary-stat { color: #C7C7CC; }
