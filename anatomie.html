@@ -1931,7 +1931,7 @@ function atRenderMain() {
     main.dataset.sig = sig;
     const groups = [];
     list.forEach(x => { const p = x.occ[0].plate, g = groups[groups.length - 1]; if (g && g.p === p) g.xs.push(x); else groups.push({ p, xs: [x] }); });
-    main.innerHTML = `<div class="at-feed" id="at-feed">${groups.map(g => `<div class="at-fg" style="--n:${g.xs.length}"><div class="at-fi"></div></div>`).join('')}</div>`;
+    main.innerHTML = `<div class="at-feed" id="at-feed">${groups.map(g => `<div class="at-fg" style="--n:${g.xs.length}"><div class="at-fi"></div><div class="at-sp"></div></div>`).join('')}</div>`;
     main.querySelectorAll('.at-fg').forEach((fg, i) => { fg._keys = groups[i].xs.map(x => x.key); atFeedFill(fg.querySelector('.at-fi'), groups[i].xs[0], false); });
     atPadGroups();
   }
@@ -1939,7 +1939,7 @@ function atRenderMain() {
 }
 function atPadGroups() {
   const st = atStepPx();
-  document.querySelectorAll('.at-fg').forEach(fg => { fg.style.paddingBottom = (fg._keys.length - 1) * st + 'px'; });
+  document.querySelectorAll('.at-fg').forEach(fg => { fg.querySelector('.at-sp').style.height = (fg._keys.length - 1) * st + 'px'; });   // scrollruimte binnen het blok (sticky werkt niet over padding)
 }
 const atGroupOf = k => [...document.querySelectorAll('.at-fg')].find(fg => fg._keys && fg._keys.includes(k));
 // maak één structuur in de feed interactief (de vorige plaat wordt weer een losse afbeelding)
