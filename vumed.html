@@ -4320,6 +4320,7 @@ function App() {
   const [progressByKey, setProgressByKey] = React.useState({}); // exam_key → answered map (for Foutenreview)
   const [savedList, setSavedList]       = React.useState([]);   // [{exam_key,qnum}] (for Opgeslagen)
   const [curSubject, setCurSubject]     = React.useState(undefined); // undefined = laden, null = onbekend
+  const [authChecked, setAuthChecked]   = React.useState(false);     // sessie gecheckt (ingelogd of gast)
 
   React.useEffect(() => {
     fetch('subjects_meta.json', { cache: 'no-store' })
@@ -4402,6 +4403,7 @@ function App() {
 
     // Restore existing session
     sb.auth.getSession().then(({ data: { session } }) => {
+      setAuthChecked(true);
       if (session?.user) {
         setUser(session.user);
         loadCompletions(sb, session.user.id);
@@ -4489,6 +4491,9 @@ function App() {
       // gesynct door dashboard). Lukt dat niet, dan op het studiejaar.
       if (_yearJumped.current) return;
       if (curSubject === undefined) return;   // blokkalender nog aan het laden
+      if (!authChecked) return;               // sessie nog onbekend
+      // Gast: we weten je jaar niet → geen sprong naar een "huidig vak", gewoon bovenaan.
+      if (!user) { _yearJumped.current = true; return; }
       let n = null;
       try { n = parseInt(String(localStorage.getItem('vumed_study_year') || '').replace('year', ''), 10); } catch (e) {}
       // Zelf-guardende sprong; timer wordt bewust NIET opgeruimd — de cleanup
@@ -4523,7 +4528,7 @@ function App() {
     // Fallback in case layout still shifting
     const t = setTimeout(doScroll, 300);
     return () => clearTimeout(t);
-  }, [completedExams, curSubject]);
+  }, [completedExams, curSubject, authChecked, user]);
 
   async function signOut() {
     const sb = getSB();
