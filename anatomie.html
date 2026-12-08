@@ -560,13 +560,13 @@ html.dark .at-pl { border-color: #3A3A3C; color: #C7C7CC; } html.dark .at-pl b {
 .at-it em { display: block; font-style: normal; font-weight: 600; font-size: 12.5px; color: #8E8E93; }
 .at-it:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
 .at-it.on { background: var(--c); color: #fff; } .at-it.on em { color: rgba(255,255,255,.9); }
-.at-star { color: #FFB020; font-size: 11px; margin-left: 5px; padding: 1px 4px; border-radius: 6px; cursor: help; display: inline-flex; align-items: center; gap: 1px; }
+.at-star { color: #FFB020; font-size: 11px; margin-left: 5px; padding: 1px 4px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 1px; }
 .at-star small { font-size: 10px; font-weight: 900; }
 .at-star:hover { background: #FFF4D6; } .at-it.on .at-star { color: #fff; } .at-it.on .at-star:hover { background: rgba(255,255,255,.22); }
 .at-card .at-asked { border: none; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #FFF4D6; border-radius: 9px; padding: 5px 10px; }
 .at-card .at-asked span { font-weight: 800; color: #1CB0F6; } .at-card .at-asked:hover span { text-decoration: underline; }
 /* oude toetsvragen: hover-lijst en pop-up */
-.at-star, .at-star * { cursor: help !important; }
+.at-star, .at-star * { cursor: pointer !important; }
 .vq-tip { position: fixed; z-index: 400; pointer-events: none; background: #fff; color: #1C1C1E; border: 1.5px solid #ECECF0; border-radius: 14px; padding: 11px 13px 10px; font-size: 12.5px; max-width: 290px;
   opacity: 0; transform: translateY(4px); transition: opacity .14s, transform .14s; box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06); }
 .vq-tip.show { opacity: 1; transform: none; }
