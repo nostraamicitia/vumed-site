@@ -268,16 +268,17 @@ html.dark .result-note .asked { background: rgba(255,200,0,.14); color: #FFC800;
 .fc:hover { border-color: #CDE9FB; }
 .fc.back { cursor: default; border-color: #1CB0F6; box-shadow: 0 4px 0 #B7E2FA; }
 .fc.back.ok { border-color: #58CC02; box-shadow: 0 4px 0 #BDE8A8; } .fc.back.no { border-color: #FF9600; box-shadow: 0 4px 0 #FFD9A8; }
-/* echte omdraai-kaart: voor- en achterkant in één kaart, de hele kaart draait om */
-.fc-card { perspective: 1200px; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
-.fc-card.flipped { cursor: default; }
-.fc-inner { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4,0,.2,1); }
-.fc-card.flipped .fc-inner { transform: rotateY(180deg); }
-.fc-inner > .fc { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.fc-inner > .fc.back { transform: rotateY(180deg); }
-.fc-card:hover:not(.flipped) .fc:not(.back) { border-color: #CDE9FB; }
-.fc-card:focus-visible .fc:not(.back) { border-color: #1CB0F6; }
-.fc-btns.wait { visibility: hidden; }
+/* Oefenen: plaat + vraag samen = één flashcard; de hele kaart draait om (fcFlip) */
+.q-block.fc-deck { background: #fff; border: 2px solid #E3E3E8; border-radius: 24px; box-shadow: 0 5px 0 #E6E6EC; padding: 18px 22px;
+  margin-top: 14px; cursor: pointer; transition: border-color .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.q-block.fc-deck:hover { border-color: #CDE9FB; }
+.q-block.fc-deck.back { cursor: default; border-color: #1CB0F6; box-shadow: 0 5px 0 #B7E2FA; }
+.q-block.fc-deck.back.ok { border-color: #58CC02; box-shadow: 0 5px 0 #BDE8A8; } .q-block.fc-deck.back.no { border-color: #FF9600; box-shadow: 0 5px 0 #FFD9A8; }
+.q-block.fc-deck .plate { padding: 0; background: transparent; }
+.q-block.fc-deck .fc { background: none; border: none; box-shadow: none; padding: 0; min-height: 0; cursor: inherit; }
+html.dark .q-block.fc-deck { background: #2C2C2E; border-color: #48484A; box-shadow: 0 5px 0 #1C1C1E; }
+html.dark .q-block.fc-deck.back { border-color: #1CB0F6; } html.dark .q-block.fc-deck.back.ok { border-color: #58CC02; } html.dark .q-block.fc-deck.back.no { border-color: #FF9600; }
+@media (min-width: 900px) { body:not(.mode-verken) .q-block.fc-deck { gap: 28px; } }
 .fc-top { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; color: #8E8E93; }
 .fc-lvl { margin-left: auto; letter-spacing: 0; text-transform: none; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: #F2F2F7; color: #8E8E93; }
 .fc-lvl.l1 { background: #FFF0E0; color: #C46E00; } .fc-lvl.l2 { background: #FFF7DB; color: #B07800; } .fc-lvl.l3 { background: #E8F8DC; color: #3A9200; }
@@ -1262,30 +1263,37 @@ function flashHTML(k, st) {
   const q = Q[k], it = q.it, back = st.flip || st.done;
   const ai = `<button class="q-num-ai" id="q-ai" title="Vraag de AI over deze kaart"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>`;
   const head = `<div class="q-num">Kaart ${k + 1} van ${Q.length} <span class="q-type">${q.type === 'mc' ? 'Benoem' : 'Wijs aan'}</span>${q.rep ? '<span class="q-type">Herhaling</span>' : ''}${ai}</div>`;
-  const front = `<div class="fc">
+  const card = !back
+    ? `<div class="fc" id="fc">
       <div class="fc-top">Flashcard ${fcLevel(it)}</div>
       <div class="fc-mid">${q.type === 'mc'
         ? `<div class="fc-q">Welke structuur is nummer <span class="fc-no">${it.no}</span>?</div><div class="fc-hint">Hij licht op in de plaat. Bedenk de Latijnse naam en draai de kaart om.</div>`
         : `<div class="fc-q">${it.lat}</div><div class="fc-hint">Waar ligt deze structuur? Zoek hem in de plaat en draai de kaart om.</div>`}</div>
-      <div class="fc-tap">Tik op de kaart om hem om te draaien <kbd>spatie</kbd></div></div>`;
-  const backFace = `<div class="fc back ${st.done ? (st.ok ? 'ok' : 'no') : ''}">
+      <div class="fc-tap">Tik op de kaart om hem om te draaien <kbd>spatie</kbd></div></div>`
+    : `<div class="fc back" id="fc">
       <div class="fc-top">${st.done ? (st.ok ? 'Wist ik' : 'Nog niet') : 'Antwoord'} ${fcLevel(it)}</div>
       <div class="fc-mid"><div class="fc-term"><small>${it.no}</small>${it.lat}</div>
         ${(it.facts || []).length ? `<ul>${it.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
         ${it.asked ? `<div class="asked">★ in ${it.asked} ${it.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}</div></div>`;
-  // bij st.anim eerst nog de voorkant tonen; fcFlip draait hem daarna om (transitie)
-  const card = `<div class="fc-card ${back && !st.anim ? 'flipped' : ''}" id="fc" ${back ? '' : 'role="button" tabindex="0" aria-label="Draai de kaart om"'}>
-      <div class="fc-inner">${front}${backFace}</div></div>`;
-  const btns = st.done
-    ? `<div class="fc-btns"><button class="fc-next" id="fc-next">Volgende <kbd>spatie</kbd></button></div>`
-    : `<div class="fc-btns ${back ? '' : 'wait'}"><button class="fc-nee" id="fc-nee" ${back ? '' : 'tabindex="-1"'}>Nog niet <kbd>1</kbd></button><button class="fc-ja" id="fc-ja" ${back ? '' : 'tabindex="-1"'}>Wist ik <kbd>2</kbd></button></div>`;
+  const btns = !back ? ''
+    : st.done ? `<div class="fc-btns"><button class="fc-next" id="fc-next">Volgende <kbd>spatie</kbd></button></div>`
+    : `<div class="fc-btns"><button class="fc-nee" id="fc-nee">Nog niet <kbd>1</kbd></button><button class="fc-ja" id="fc-ja">Wist ik <kbd>2</kbd></button></div>`;
   return head + card + btns;
 }
+// hele kaart (plaat + vraag) draait om: tot 90° kantelen, dan achterkant tonen en terugdraaien
+let fcBusy = false;
 function fcFlip() {
-  const st = state[cur] = state[cur] || {}; if (st.flip || st.done) return;
-  st.flip = true; st.anim = true; render(); st.anim = false;
-  const fc = document.getElementById('fc');
-  if (fc) { fc.offsetWidth; fc.classList.add('flipped'); }
+  const st = state[cur] = state[cur] || {}; if (st.flip || st.done || fcBusy) return;
+  const el = document.getElementById('qblock');
+  const P = 'perspective(1800px) ';
+  if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { st.flip = true; render(); return; }
+  fcBusy = true;
+  const a1 = el.animate([{ transform: P + 'rotateY(0)' }, { transform: P + 'rotateY(90deg)' }], { duration: 230, easing: 'cubic-bezier(.5,0,1,1)', fill: 'forwards' });
+  a1.onfinish = () => {
+    st.flip = true; render();
+    el.animate([{ transform: P + 'rotateY(-90deg)' }, { transform: P + 'rotateY(0)' }], { duration: 300, easing: 'cubic-bezier(0,0,.3,1)' });
+    a1.cancel(); fcBusy = false;
+  };
 }
 // kaart invoegen op plek pos; state-indexen erachter schuiven mee
 function insertQ(pos, q) {
@@ -1502,14 +1510,18 @@ function wire() {
   if (MODE === 'oefen') {
     attachPlatePointer(no => hoverLayers(no ? [no] : []), no => hoverLayers([no]));
     document.getElementById('imgbox').classList.add('no-click');
-    const fc = document.getElementById('fc'); if (fc && !(state[cur] || {}).flip) fc.onclick = fcFlip;
+    const qb = document.getElementById('qblock'), sf = state[cur] || {};
+    qb.classList.add('fc-deck'); qb.classList.toggle('back', !!(sf.flip || sf.done));
+    qb.classList.toggle('ok', !!(sf.done && sf.ok)); qb.classList.toggle('no', !!(sf.done && !sf.ok));
+    qb.onclick = sf.flip || sf.done ? null : fcFlip;
     const b = id => document.getElementById(id);
-    if (b('fc-ja')) b('fc-ja').onclick = () => fcRate(true);
-    if (b('fc-nee')) b('fc-nee').onclick = () => fcRate(false);
-    if (b('fc-next')) b('fc-next').onclick = () => go(cur + 1);
+    if (b('fc-ja')) b('fc-ja').onclick = ev => { ev.stopPropagation(); fcRate(true); };
+    if (b('fc-nee')) b('fc-nee').onclick = ev => { ev.stopPropagation(); fcRate(false); };
+    if (b('fc-next')) b('fc-next').onclick = ev => { ev.stopPropagation(); go(cur + 1); };
     if (b('q-ai')) b('q-ai').onclick = ev => { ev.stopPropagation(); openChat(true); };
     return;
   }
+  const qb0 = document.getElementById('qblock'); qb0.classList.remove('fc-deck', 'back', 'ok', 'no'); qb0.onclick = null;
   document.querySelectorAll('.opt-btn').forEach(b => b.onclick = () => choose(+b.dataset.opt));
   document.querySelectorAll('.num').forEach(b => b.onclick = q.type === 'pick' ? ev => { ev.stopPropagation(); choose(+b.dataset.no); } : null);
   // Wijs aan: over de plaat bewegen laat de structuur oplichten, klikken op het orgaan = antwoord kiezen
