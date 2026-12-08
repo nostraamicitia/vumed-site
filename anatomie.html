@@ -1413,8 +1413,12 @@ function noteInner(it, st) {
 let sideLock = 0;
 function lockSideHeight() {
   const side = document.getElementById('qside'); if (!side) return;
+  // meten op de volle kolombreedte: bij Wijs aan is #qside zelf smaller (zo breed als de tekst), anders wordt alles hoger gemeten
+  side.style.justifySelf = 'stretch';
+  const colW = side.getBoundingClientRect().width;
+  side.style.justifySelf = '';
   const probe = document.createElement('div');
-  probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${side.getBoundingClientRect().width}px`;
+  probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${colW}px`;
   document.body.appendChild(probe);
   let max = 0;
   Q.forEach((q, k) => {
