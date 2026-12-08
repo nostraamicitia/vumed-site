@@ -380,13 +380,14 @@ body.chat-open .nb-fill { animation-play-state: paused; }
 .q-plate .plate, html.dark .q-plate .plate { border: none; }
 /* Brede schermen: plaat links (past in de hoogte van het scherm), vraag rechts. Smal scherm en telefoon: onder elkaar. */
 @media (min-width: 900px) {
-  body:not(.mode-verken) .exam-main { max-width: 1180px; padding-left: 28px; padding-right: 28px; }
+  body:not(.mode-verken) .exam-main { max-width: 1320px; padding-left: 28px; padding-right: 28px; }
   body:not(.mode-verken) .q-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 36px; align-items: center; }
-  body:not(.mode-verken) .q-plate { justify-self: end; width: min(100%, calc((100dvh - 200px) * var(--ar, 1) + 22px)); }
-  body:not(.mode-verken) #qside { text-align: left; }
+  body:not(.mode-verken) .q-plate { justify-self: end; width: min(100%, calc((100dvh - 150px) * var(--ar, 1) + 22px)); }
+  /* vraagkant: vaste hoogte (sideLock), inhoud altijd verticaal in het midden naast de plaat */
+  body:not(.mode-verken) #qside { text-align: left; display: flex; flex-direction: column; justify-content: center; }
   body:not(.mode-verken) #qside .q-num { justify-content: flex-start; }
   body:not(.mode-verken) #qside .q-btn-row { justify-content: center; }   /* Controleer en Sla over gecentreerd onder de antwoorden */
-  body.chat-open:not(.mode-verken) .exam-main { margin-left: max(384px, calc((100vw - 1180px) / 2)); }
+  body.chat-open:not(.mode-verken) .exam-main { margin-left: max(384px, calc((100vw - 1320px) / 2)); }
 }
 
 /* overgang tussen vragen: wegschuiven + gestaffeld landen */
@@ -1603,7 +1604,7 @@ function check() {
   const st = state[cur]; if (!st || !st.sel || st.done) return;
   const q = Q[cur]; st.done = true; st.ok = same(byNo(st.sel), q.it);
   streak = st.ok ? streak + 1 : 0;
-  autoQ = cur;
+  autoQ = st.ok || MODE === 'snel' ? cur : -1;   // fout antwoord: niet vanzelf door, eerst rustig de uitleg/het goede antwoord bekijken
   if (q.type === 'mc' && MODE === 'oefen') st.morphing = true;
   render();
   if (st.morphing) setTimeout(() => morphToCard(cur, q.it, st), 650);
@@ -1617,7 +1618,8 @@ function check() {
   } else updateBar();
   // timer-balkje in de Volgende-knop: als hij vol is, door naar de volgende vraag
   const here = cur, fillEl = document.getElementById('nb-fill');
-  if (fillEl) {
+  if (autoQ !== here) clearTimeout(advanceTimer);
+  else if (fillEl) {
     fillEl.style.animationDuration = AUTO_MS + 'ms';
     fillEl.addEventListener('animationend', () => { if (cur === here && autoQ === here) go(cur + 1); }, { once: true });
   } else {
