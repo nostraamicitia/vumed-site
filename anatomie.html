@@ -1321,7 +1321,7 @@ function flashHTML(k, st) {
     ? `<div class="fc" id="fc">
       <div class="fc-top">Flashcard ${fcLevel(it)}</div>
       <div class="fc-mid">${q.type === 'mc'
-        ? `<div class="fc-q">Welke structuur is nummer <span class="fc-no">${it.no}</span>?</div><div class="fc-hint">Hij licht op in de plaat. Bedenk de Latijnse naam en draai de kaart om.</div>`
+        ? `<div class="fc-q">Welke structuur is <span style="white-space:nowrap">nummer <span class="fc-no">${it.no}</span>?</span></div><div class="fc-hint">Hij licht op in de plaat. Bedenk de Latijnse naam en draai de kaart om.</div>`
         : `<div class="fc-q">${it.lat}</div><div class="fc-hint">Waar ligt deze structuur? Zoek hem in de plaat en draai de kaart om.</div>`}</div>
       <div class="fc-tap">Tik op de kaart om hem om te draaien <kbd>spatie</kbd></div></div>`
     : `<div class="fc back" id="fc">
