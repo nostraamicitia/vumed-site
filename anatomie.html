@@ -615,15 +615,48 @@ html.dark .vq-tip .vq-tip-ico { background: rgba(255,200,0,.14); box-shadow: non
 .vq-opts li span { flex: none; width: 26px; height: 26px; border-radius: 8px; background: #F2F2F7; color: #636366; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 900; }
 .vq-opts li.ok { border-color: #58CC02; background: #F0FFF4; color: #1C6B2E; font-weight: 800; box-shadow: 0 2px 0 #C9EFB0; } .vq-opts li.ok span { background: #58CC02; color: #fff; }
 .vq-ans { font-size: 14px; font-weight: 700; background: #F0FFF4; color: #1C6B2E; border: 1.5px solid #C9EFB0; border-radius: 12px; padding: 9px 12px; margin-top: 8px; line-height: 1.5; }
-.vq-item .tv-q { font-size: 15.5px; margin-bottom: 12px; }
-.vq-item .tv-q .q-question, .vq-item .tv-q .q-text, .vq-item .tv-q .q-context { font-size: 15.5px; margin-bottom: 10px; }
-.vq-item .options { margin-bottom: 12px; } .vq-item .opt-btn { padding: 10px 12px; font-size: 14px; }
-.vq-item .tv-res { margin-top: 12px; padding: 9px 12px; font-size: 13.5px; }
-.vq-item .dnd-pairs { margin-bottom: 12px; }
-.vq-head.vq-head-min { justify-content: flex-end; padding: 10px 12px 0; border: none; background: #F7F7FA; }
-html.dark .vq-head.vq-head-min { background: #141416; }
-.vq-head-min + .vq-body { padding-top: 6px; }
-.vq-item .vq-again { padding: 6px 14px; font-size: 13px; }
+.vq-head.vq-head-min { justify-content: flex-end; padding: 10px 12px 0; border: none; background: #fff; }
+/* pop-up-vragen in dezelfde opmaak als de toetspagina (q-block, q-num, opt-btn, dnd, dd-select) */
+.vq-box .vq-body { background: #fff; padding: 0 26px 10px; gap: 0; display: block; }
+.vq-box .vq-item { background: none; border: none; border-radius: 0; box-shadow: none; padding: 18px 4px 28px; border-bottom: 1px solid #E5E5EA; }
+.vq-box .vq-item:last-child { border-bottom: none; }
+.vq-box .vq-src { font-size: 11px; font-weight: 700; color: #8E8E93; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 10px; gap: 8px; }
+.vq-box .vq-src span, .vq-box .vq-src em { background: none; color: inherit; padding: 0; border-radius: 0; }
+.vq-box .vq-src em::before { content: '·'; margin-right: 8px; }
+.vq-box .vq-src a { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 700; color: #1CB0F6; background: none; border: none; padding: 0; }
+.vq-box .vq-src a:hover { background: none; text-decoration: underline; }
+.vq-box .tv-q { font-size: 15px; line-height: 1.7; font-weight: 400; color: #1C1C1E; margin-bottom: 0; }
+.vq-box .tv-q .q-question, .vq-box .tv-q .q-text, .vq-box .tv-q .q-context { font-size: 15px; line-height: 1.7; font-weight: 400; color: #1C1C1E; margin-bottom: 16px; }
+.vq-box .tv-q .q-context { margin-bottom: 20px; }
+.vq-box .tv-q .q-image { max-height: 340px; border: 1px solid rgba(60,60,67,.1); margin-bottom: 16px; object-fit: contain; }
+.vq-box .tv-q .q-dropdown-sentence { font-size: 16px; line-height: 2.1; font-weight: 400; margin-bottom: 8px; }
+.vq-box .q-sub { font-size: 13px; color: #636366; margin: 0 0 10px; }
+.vq-box .tv-hint { font-size: 13px; color: #8E8E93; font-weight: 400; margin: 0 0 10px; }
+.vq-box .options { margin-bottom: 14px; }
+.vq-box .opt-btn { padding: 12px 14px; font-size: 14px; line-height: 1.5; font-weight: 400; box-shadow: none; }
+.vq-box .opt-letter { font-size: 12px; font-weight: 700; }
+.vq-box .q-btn-row { justify-content: center; }
+.vq-box .check-btn, .vq-box .vq-again { padding: 10px 22px; background: #fff; color: #3C3C43; border: 1.5px solid #D1D1D6; border-radius: 12px; font-size: 14px; font-weight: 700; font-family: inherit; box-shadow: none; }
+.vq-box .check-btn:hover, .vq-box .vq-again:hover { background: #1CB0F6; color: #fff; border-color: #1CB0F6; }
+.vq-box .dnd-pool { background: #fff; border: 2px dashed #D1D1D6; }
+.vq-box .dnd-card { font-size: 13px; font-weight: 400; }
+.vq-box .dnd-label { background: #fff; font-size: 14px; font-weight: 400; }
+.vq-box .dnd-label.dnd-correct, .vq-box .dnd-zone.dnd-correct { background: #F0FFF4; }
+.vq-box .dnd-zone { padding: 8px 12px; background: #fff; }
+.vq-box .dd-select { font-size: 14px; font-weight: 600; color: #3C3C43; }
+.vq-box .dd-select.dd-correct { color: #3D8B00; }
+.vq-box .cat-term { font-weight: 400; }
+html.dark .vq-head.vq-head-min, html.dark .vq-box .vq-body { background: #1C1C1E; }
+html.dark .vq-box .vq-item { background: none; box-shadow: none; border-bottom-color: #2C2C2E; }
+html.dark .vq-box .vq-src span, html.dark .vq-box .vq-src em { background: none; color: #8E8E93; }
+html.dark .vq-box .vq-src a { background: none; color: #7FD3FF; }
+html.dark .vq-box .tv-q, html.dark .vq-box .tv-q .q-question, html.dark .vq-box .tv-q .q-text, html.dark .vq-box .tv-q .q-context, html.dark .vq-box .tv-q .q-dropdown-sentence { color: #EBEBF0; }
+html.dark .vq-box .q-sub { color: #AEAEB2; }
+html.dark .vq-box .check-btn, html.dark .vq-box .vq-again { background: #2C2C2E; color: #EBEBF0; border-color: #48484A; }
+html.dark .vq-box .check-btn:hover, html.dark .vq-box .vq-again:hover { background: #1CB0F6; color: #fff; border-color: #1CB0F6; }
+html.dark .vq-box .dnd-pool { background: #1C1C1E; border-color: #48484A; }
+html.dark .vq-box .dnd-label, html.dark .vq-box .dnd-zone { background: #2C2C2E; }
+html.dark .vq-box .dd-select { color: #EBEBF0; } html.dark .vq-box .dd-select.dd-correct { color: #7BD84E; }
 .vq-ans.vq-open { background: #F7F7FA; color: #636366; border-color: #ECECF0; }
 html.dark .vq-ov { background: rgba(0,0,0,.6); }
 html.dark .vq-box { background: #1C1C1E; color: #F2F2F7; border-color: #2C2C2E; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
