@@ -2214,6 +2214,8 @@ function ResetPasswordModal({ onClose }) {
 }
 
 /* Vakken met anatomie-platen (anatomie_platen.js → anatomie.html?vak=<slug>). */
+/* Anatomie is nog niet gelanceerd: alleen zichtbaar op staging en lokaal, niet op live. */
+const ANATOMIE_ZICHTBAAR = (h => h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h.includes("staging"))(location.hostname);
 const ANATOMIE_VAKKEN = new Set(["metabole_systemen", "bouw_en_bewegen", "circulatie_en_volumeregulatie", "homeostase"]);
 
 /* ── Anatomie-menu op de vakkaart ──────────────────────────────────────
@@ -3414,7 +3416,7 @@ function SubjectCard({ subject, completedExams, onExamSelect, meta, custom, subj
             );
           })}
         </div>
-        {slug && ANATOMIE_VAKKEN.has(slug) && <AnatomieMenu slug={slug} col={col} />}
+        {ANATOMIE_ZICHTBAAR && slug && ANATOMIE_VAKKEN.has(slug) && <AnatomieMenu slug={slug} col={col} />}
       </div>
     </div>
   );
