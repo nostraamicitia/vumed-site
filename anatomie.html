@@ -272,8 +272,9 @@ html.dark .result-note .asked { background: rgba(255,200,0,.14); color: #FFC800;
 .q-block.fc-deck { background: #fff; border: 2px solid #E3E3E8; border-radius: 24px; box-shadow: 0 5px 0 #E6E6EC; padding: 18px 22px;
   margin-top: 14px; cursor: pointer; transition: border-color .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; will-change: transform; }
 .q-block.fc-deck:hover { border-color: #CDE9FB; }
-.q-block.fc-deck.back { cursor: default; border-color: #1CB0F6; box-shadow: 0 5px 0 #B7E2FA; }
+.q-block.fc-deck.back { border-color: #1CB0F6; box-shadow: 0 5px 0 #B7E2FA; }
 .q-block.fc-deck.back.ok { border-color: #58CC02; box-shadow: 0 5px 0 #BDE8A8; } .q-block.fc-deck.back.no { border-color: #FF9600; box-shadow: 0 5px 0 #FFD9A8; }
+.q-block.fc-deck.ok, .q-block.fc-deck.no { cursor: default; }
 .q-block.fc-deck .plate { padding: 0; background: transparent; }
 .q-block.fc-deck .fc { background: none; border: none; box-shadow: none; padding: 0; min-height: 0; cursor: inherit; }
 html.dark .q-block.fc-deck { background: #2C2C2E; border-color: #48484A; box-shadow: 0 5px 0 #1C1C1E; }
@@ -1316,17 +1317,21 @@ function flashHTML(k, st) {
 // hele kaart (plaat + vraag) draait om: tot 90° kantelen, dan achterkant tonen en terugdraaien
 let fcBusy = false;
 function fcFlip() {
-  const st = state[cur] = state[cur] || {}; if (st.flip || st.done || fcBusy) return;
+  const st = state[cur] = state[cur] || {}; if (st.done || fcBusy) return;   // heen en weer omdraaien kan zo vaak je wilt
   const el = document.getElementById('qblock');
   const P = 'perspective(1800px) ';
-  if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { st.flip = true; render(); return; }
+  if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { st.flip = !st.flip; render(); return; }
   fcBusy = true;
   const a1 = el.animate([{ transform: P + 'rotateY(0)' }, { transform: P + 'rotateY(90deg)' }], { duration: 230, easing: 'cubic-bezier(.5,0,1,1)', fill: 'forwards' });
-  a1.onfinish = () => {
-    st.flip = true; render();
+  // wissel op het kantelpunt; ook via een timer, zodat de kaart nooit halfgedraaid blijft hangen als onfinish uitblijft
+  let swapped = false;
+  const swap = () => {
+    if (swapped) return; swapped = true;
+    st.flip = !st.flip; render();
     el.animate([{ transform: P + 'rotateY(-90deg)' }, { transform: P + 'rotateY(0)' }], { duration: 300, easing: 'cubic-bezier(0,0,.3,1)' });
     a1.cancel(); fcBusy = false;
   };
+  a1.onfinish = swap; setTimeout(swap, 280);
 }
 // kaart invoegen op plek pos; state-indexen erachter schuiven mee
 function insertQ(pos, q) {
@@ -1546,7 +1551,7 @@ function wire() {
     const qb = document.getElementById('qblock'), sf = state[cur] || {};
     qb.classList.add('fc-deck'); qb.classList.toggle('back', !!(sf.flip || sf.done));
     qb.classList.toggle('ok', !!(sf.done && sf.ok)); qb.classList.toggle('no', !!(sf.done && !sf.ok));
-    qb.onclick = sf.flip || sf.done ? null : fcFlip;
+    qb.onclick = sf.done ? null : fcFlip;
     const b = id => document.getElementById(id);
     if (b('fc-ja')) b('fc-ja').onclick = ev => { ev.stopPropagation(); fcRate(true); };
     if (b('fc-nee')) b('fc-nee').onclick = ev => { ev.stopPropagation(); fcRate(false); };
@@ -3012,7 +3017,7 @@ document.addEventListener('keydown', e => {
   const q = Q[cur], st = state[cur] || {};
   if (MODE === 'oefen') {
     if (e.target.closest && e.target.closest('input, textarea')) return;
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (st.done) go(cur + 1); else if (!st.flip) fcFlip(); else if (e.key === 'Enter') fcRate(true); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (st.done) go(cur + 1); else if (e.key === ' ' || !st.flip) fcFlip(); else fcRate(true); }
     else if (st.flip && !st.done && (e.key === '1' || e.key === 'ArrowLeft')) fcRate(false);
     else if (st.flip && !st.done && (e.key === '2' || e.key === 'ArrowRight')) fcRate(true);
     return;
