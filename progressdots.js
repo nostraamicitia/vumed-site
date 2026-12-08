@@ -1379,6 +1379,11 @@
       '.streak-bar-wrap.pd-merge .pd-dot::before { width: 100%; height: 14px; border-radius: 6px; }' +
       '.streak-bar-wrap.pd-merge .streak-bar-bg { opacity: 1; }' +
       '.pd-dot:hover::before { filter: brightness(1.08); }' +
+      /* veel vragen: bij hover (of tik) wordt de bolletjesrij breder, zodat elk bolletje groot genoeg blijft om te zien en aan te klikken */
+      '.pd-dots { transition: opacity .30s ease, left .32s cubic-bezier(.22,1,.36,1), right .32s cubic-bezier(.22,1,.36,1); border-radius: 999px; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge) .pd-dots, .streak-bar-wrap.pd-tap .pd-dots { left: calc(var(--pd-grow, 0px) * -1); right: calc(var(--pd-grow, 0px) * -1); background: var(--pd-bgc, #fff); }' +
+      'html.dark .pd-dots { --pd-bgc: #1C1C1E; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dot::before, .streak-bar-wrap.pd-tap .pd-dot::before { width: var(--pd-szh, var(--pd-sz, 12px)); height: var(--pd-szh, var(--pd-sz, 12px)); }' +
       /* hover-revealed "Examen resetten" pill under the bar */
       '.pd-reset-wrap {' +
       '  position: absolute; top: 100%; left: 0; right: 0;' +
@@ -3349,6 +3354,13 @@
       var slot = w / N;
       var sz = Math.max(5, Math.min(slot - 2, 18));
       dotsRow.style.setProperty('--pd-sz', sz.toFixed(1) + 'px');
+      // hover: rij zo breed dat elk bolletje een vak van ~16px krijgt (binnen het scherm), anders blijft hij gelijk
+      var r = bg.getBoundingClientRect();
+      var room = Math.max(0, Math.min(r.left, window.innerWidth - r.right) - 12);
+      var grow = Math.max(0, Math.min((N * 16 - w) / 2, room));
+      var szh = Math.max(5, Math.min((w + 2 * grow) / N - 3, 18));
+      dotsRow.style.setProperty('--pd-grow', grow.toFixed(1) + 'px');
+      dotsRow.style.setProperty('--pd-szh', (grow > 0 ? szh : sz).toFixed(1) + 'px');
     }
     // --pd-sz is read from the dots row; expose it there for the dots' ::before.
     // (custom props inherit, so setting on the row reaches every .pd-dot::before)

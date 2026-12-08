@@ -1746,6 +1746,11 @@ function pdInjectCss() {
     '.streak-bar-wrap.pd-merge .pd-dot::before { width: 100%; height: 14px; border-radius: 6px; }' +
     '.streak-bar-wrap.pd-merge .streak-bar-bg { opacity: 1; }' +
     '.pd-dot:hover::before { filter: brightness(1.08); }' +
+    /* veel vragen: bij hover (of tik) wordt de bolletjesrij breder, zodat elk bolletje groot genoeg blijft om te zien en aan te klikken */
+    '.pd-dots { transition: opacity .30s ease, left .32s cubic-bezier(.22,1,.36,1), right .32s cubic-bezier(.22,1,.36,1); border-radius: 999px; }' +
+    '.streak-bar-wrap.pd-active:hover:not(.pd-merge) .pd-dots, .streak-bar-wrap.pd-tap .pd-dots { left: calc(var(--pd-grow, 0px) * -1); right: calc(var(--pd-grow, 0px) * -1); background: var(--pd-bgc, #fff); }' +
+    'html.dark .pd-dots { --pd-bgc: #1C1C1E; }' +
+    '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dot::before, .streak-bar-wrap.pd-tap .pd-dot::before { width: var(--pd-szh, var(--pd-sz, 12px)); height: var(--pd-szh, var(--pd-sz, 12px)); }' +
     '.streak-bar-wrap.pd-tap .pd-dots { opacity: 1; pointer-events: auto; }' +
     '.streak-bar-wrap.pd-tap .pd-dot::before { transform: translate(-50%, -50%) scale(1); }' +
     '.streak-bar-wrap.pd-tap .streak-bar-bg { opacity: 0; }';
@@ -1762,6 +1767,13 @@ function pdSize() {
   const w = document.getElementById('bar-bg').getBoundingClientRect().width || 560;
   const sz = Math.max(5, Math.min(w / Q.length - 2, 18));
   pdRow.style.setProperty('--pd-sz', sz.toFixed(1) + 'px');
+  // hover: rij zo breed dat elk bolletje een vak van ~16px krijgt (binnen het scherm), anders blijft hij gelijk
+  const r = document.getElementById('bar-bg').getBoundingClientRect();
+  const room = Math.max(0, Math.min(r.left, innerWidth - r.right) - 12);
+  const grow = Math.max(0, Math.min((Q.length * 16 - w) / 2, room));
+  const szh = Math.max(5, Math.min((w + 2 * grow) / Q.length - 3, 18));
+  pdRow.style.setProperty('--pd-grow', grow.toFixed(1) + 'px');
+  pdRow.style.setProperty('--pd-szh', (grow > 0 ? szh : sz).toFixed(1) + 'px');
 }
 function pdBuild(noIntro) {
   pdInjectCss();
