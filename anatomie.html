@@ -837,6 +837,13 @@ html.dark .at-search { box-shadow: 0 2px 0 #1C1C1E; } html.dark .at-search:focus
 .opt-btn.wrong { animation: noShake .42s ease; }
 .next-btn { box-shadow: 0 4px 0 #46A302; }
 #qside .next-btn { min-width: 170px; }   /* even breed als de timer-variant, springt niet */
+/* zonder timer (fout antwoord): zelfde look als de timer-knop — wit, groene rand + tekst, 3D-lip; hover = groen gevuld */
+#qside .next-btn:not(.auto) { background: #fff; color: #58CC02; border: 2px solid #58CC02; box-shadow: 0 3px 0 #46A302;
+  transition: background .18s ease, color .18s ease, transform .14s ease, box-shadow .15s ease; }
+#qside .next-btn:not(.auto):hover { background: #58CC02; color: #fff; filter: none; }
+#qside .next-btn:not(.auto):active { box-shadow: 0 1px 0 #46A302; transform: translateY(2px) scale(.98); }
+html.dark #qside .next-btn:not(.auto) { background: #2C2C2E; }
+html.dark #qside .next-btn:not(.auto):hover { background: #58CC02; color: #fff; }
 .q-type { transition: background .2s; }
 .num { transition: background .15s, border-color .15s, color .15s, transform .18s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
 .num.correct { box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(88,204,2,.25); }
