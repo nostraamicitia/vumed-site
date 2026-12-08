@@ -600,7 +600,7 @@ html.dark .vq-src span, html.dark .at-card .at-asked, html.dark .at-star:hover {
 .at-more { border: none; background: none; font: inherit; font-size: 13px; font-weight: 800; color: #1CB0F6; cursor: pointer; padding: 2px; align-self: center; }
 .at-more:hover { text-decoration: underline; }
 .at-empty { padding: 24px 12px; text-align: center; color: #8E8E93; font-weight: 700; font-size: 13.5px; }
-.at-platewrap { margin: 0 auto; max-width: 100%; transition: width .3s cubic-bezier(.22,1,.36,1); }   /* plaat niet groter dan zijn echte pixels: anders wordt hij wazig */
+.at-platewrap { margin: 0 auto; max-width: 100%; transition: width .55s cubic-bezier(.22,1,.36,1); }   /* plaat niet groter dan zijn echte pixels: anders wordt hij wazig */
 .at-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .at-card { border-radius: 18px; padding: 16px 18px; background: #fff; border: 2px solid #E3E3E8; box-shadow: 0 3px 0 #E6E6EC; font-size: 14px; line-height: 1.5; color: #1C1C1E; }
 .at-badge { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--c); border-radius: 7px; padding: 2px 8px; margin-bottom: 6px; }
@@ -1023,7 +1023,12 @@ body.mode-verken .at-modes .at-mode:nth-child(3) { animation-delay: .18s; }
 .at-info:hover { color: #1CB0F6; border-color: #1CB0F6; background: #EBF7FF; box-shadow: 0 2px 0 #CDE9FB; }
 .at-info:active { transform: translateY(2px); box-shadow: none; }
 .at-card.open .at-info { background: #1CB0F6; border-color: #1CB0F6; color: #fff; box-shadow: 0 2px 0 #0E85B5; }
-.at-info-body { padding-top: 4px; }
+/* uitklappen: hoogte loopt vloeiend mee (0fr → 1fr), gelijk met het krimpen van de plaat */
+.at-info-body, .at-card.open .at-info-body { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; animation: none; transition: grid-template-rows .55s cubic-bezier(.22,1,.36,1), opacity .4s ease, margin-top .55s cubic-bezier(.22,1,.36,1); }
+.at-card.open .at-info-body { grid-template-rows: 1fr; opacity: 1; margin-top: 8px; }
+.at-info-in { overflow: hidden; min-height: 0; }
+.at-info-in::before, .at-info-in::after { content: ''; display: block; height: 4px; }   /* ruimte als inhoud, zodat hij dicht echt 0 hoog is */
+@media (prefers-reduced-motion: reduce) { .at-info-body, .at-platewrap { transition: none !important; } }
 .at-badge { border-radius: 8px; padding: 3px 9px; box-shadow: 0 2px 0 var(--d); margin-bottom: 4px; }
 .at-card ul { margin: 8px 0 0 18px; font-weight: 600; }
 .at-card .at-asked { margin-top: 12px; display: flex; width: 100%; justify-content: space-between; font-size: 13px; font-weight: 800; color: #B07800;
@@ -2499,11 +2504,11 @@ function atCardHTML(e, o) {
   return `<div class="at-card" style="--c:${c.col};--d:${c.dark}">
       <div class="at-card-h"><h2>${e.lat}</h2>${e.asked ? `<span class="at-star" data-vq="${e.key}">★${e.asked > 1 ? `<small>${e.asked}</small>` : ''}</span>` : ''}
         <button class="at-info" title="Meer info" aria-label="Meer info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>
-      <div class="at-info-body">
+      <div class="at-info-body"><div class="at-info-in">
       ${e.facts.length ? `<ul>${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
       ${e.asked ? `<button class="asked at-asked" data-vq="${e.key}">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}<span>Bekijk ›</span></button>` : ''}
       ${e.occ.length > 1 ? `<div class="at-lbl">Te zien op ${e.occ.length} platen</div><div class="at-occ">${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
-      </div></div>`;
+      </div></div></div>`;
 }
 // De plaat zelf (basisafbeelding) wordt maar één keer gebouwd en blijft staan: actief maken = lagen en nummers erbij,
 // inactief = die er weer af. Zo knippert er niets als je snel langs de platen scrolt.
@@ -2513,8 +2518,8 @@ function atFeedItem(e, o) {
 }
 // infokaart uitgeklapt: plaat krimpt met ongeveer de helft van de extra hoogte (de rest schuift hij omlaag)
 function atFitPlate(el) {
-  const card = el.querySelector('.at-card'), body = card && card.querySelector('.at-info-body');
-  el.style.setProperty('--kh', card && card.classList.contains('open') && body ? Math.round(body.offsetHeight * .5) + 'px' : '0px');
+  const card = el.querySelector('.at-card'), body = card && card.querySelector('.at-info-in');
+  el.style.setProperty('--kh', card && card.classList.contains('open') && body ? Math.round((body.scrollHeight + 8) * .5) + 'px' : '0px');
 }
 function atBindCard(el, e) {
   const card = el.querySelector('.at-card');
