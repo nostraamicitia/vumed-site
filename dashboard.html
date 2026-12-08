@@ -923,7 +923,7 @@ function studyYear() { return localStorage.getItem('vumed_study_year') || 'year1
 
 function todayStr() { return new Date().toISOString().slice(0,10); }
 
-/* Recurring calendar: block_starts are MM-DD, resolved to the current academic
+/* Recurring calendar: start/exam dates are MM-DD, resolved to the current academic
    year. Aug-Dec → the year that starts this September; Jan-Jul → next year. */
 function academicYearStart(now) {
   now = now || new Date();
@@ -936,18 +936,20 @@ function resolveMMDD(mmdd, ayStart) {
   return new Date(yr, m - 1, d);
 }
 function resolveBlocks(yr) {
-  const starts = CAL.block_starts || [];
-  const subs = CAL[yr] || [];
+  // blockcalendar.json: per jaar [{subject, start:'MM-DD', exam:'MM-DD'}] uit het VU-rooster.
   const ayStart = academicYearStart();
-  const n = Math.min(starts.length, subs.length);
-  let blocks = [];
-  for (let i = 0; i < n; i++) blocks.push({ subject: subs[i], start: resolveMMDD(starts[i], ayStart) });
-  blocks = blocks.filter(b => SUBJ_IDX[b.subject]);
+  let blocks = (CAL[yr] || [])
+    .filter(e => e && e.subject && e.start && SUBJ_IDX[e.subject])
+    .map(e => ({ subject: e.subject, start: resolveMMDD(e.start, ayStart),
+                 exam: e.exam ? resolveMMDD(e.exam, ayStart) : null }));
   blocks.sort((a,b) => a.start - b.start);
   const yearEnd = resolveMMDD(CAL.year_end || '06-30', ayStart);
   for (let i = 0; i < blocks.length; i++) {
-    blocks[i].end = (i + 1 < blocks.length) ? blocks[i+1].start : yearEnd;
-    blocks[i].exam = blocks[i].end;   // block exam ≈ its final week
+    const next = (i + 1 < blocks.length) ? blocks[i+1].start : yearEnd;
+    if (!blocks[i].exam) blocks[i].exam = next;
+    // Blok loopt t/m de tentamendag (dag erna = afgelopen), nooit voorbij de start van het volgende.
+    const afterExam = new Date(blocks[i].exam.getFullYear(), blocks[i].exam.getMonth(), blocks[i].exam.getDate() + 1);
+    blocks[i].end = afterExam < next ? afterExam : next;
   }
   return blocks;
 }

@@ -3240,12 +3240,15 @@ function currentBlockSubject(cal, yr) {
   const now = new Date();
   const ay = (now.getMonth() + 1) >= 7 ? now.getFullYear() : now.getFullYear() - 1;
   const res = (mmdd) => { const p = mmdd.split('-'); const m = +p[0], d = +p[1]; return new Date(m >= 8 ? ay : ay + 1, m - 1, d); };
-  const starts = cal.block_starts || [], subs = cal[yr] || [];
-  let blocks = [];
-  for (let i = 0; i < Math.min(starts.length, subs.length); i++) if (subs[i]) blocks.push({ subject: subs[i], start: res(starts[i]) });
+  let blocks = (cal[yr] || []).filter(e => e && e.subject && e.start)
+    .map(e => ({ subject: e.subject, start: res(e.start), exam: e.exam ? res(e.exam) : null }));
   blocks.sort((a, b) => a.start - b.start);
   const yearEnd = res(cal.year_end || '06-30');
-  blocks.forEach((b, i) => { b.end = i + 1 < blocks.length ? blocks[i + 1].start : yearEnd; });
+  blocks.forEach((b, i) => {
+    const next = i + 1 < blocks.length ? blocks[i + 1].start : yearEnd;
+    const after = b.exam ? new Date(b.exam.getFullYear(), b.exam.getMonth(), b.exam.getDate() + 1) : next;
+    b.end = after < next ? after : next;
+  });
   const act = blocks.find(b => b.start <= now && now < b.end); if (act) return act.subject;
   const up = blocks.find(b => b.start > now); if (up) return up.subject;
   return blocks.length ? blocks[blocks.length - 1].subject : null;
