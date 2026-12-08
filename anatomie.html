@@ -983,6 +983,37 @@ html.dark .cat-row { background: #2C2C2E; border-color: #48484A; color: #EBEBF0;
 @media (min-width: 761px) { .at-modes.three { grid-template-columns: repeat(3, 1fr); } }
 body.mode-verken .at-modes .at-mode:nth-child(3) { animation-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .tv-card.tv-in, .tv-res { animation: none; } }
+/* ── Bekijken: infokaart in de huisstijl (dikke rand + onderschaduw, hoofdletterlabels, pillen) ── */
+.at-card-h { gap: 6px; }
+.at-card-h .at-star { margin: 0; font-size: 12px; font-weight: 900; color: #B07800; background: #FFF4D6; border-radius: 8px; padding: 3px 8px; gap: 3px; }
+.at-card-h .at-star small { font-size: 12px; }
+.at-card-h .at-star:hover { background: #FFE9A8; }
+.at-card-h .at-cnt { margin-left: 0; }
+.at-info { width: 34px; height: 34px; border-radius: 11px; border: 2px solid #E3E3E8; box-shadow: 0 2px 0 #E6E6EC; transition: background .15s, color .15s, transform .12s; }
+.at-info:hover { color: #1CB0F6; border-color: #1CB0F6; background: #EBF7FF; box-shadow: 0 2px 0 #CDE9FB; }
+.at-info:active { transform: translateY(2px); box-shadow: none; }
+.at-card.open .at-info { background: #1CB0F6; border-color: #1CB0F6; color: #fff; box-shadow: 0 2px 0 #0E85B5; }
+.at-info-body { padding-top: 4px; }
+.at-badge { border-radius: 8px; padding: 3px 9px; box-shadow: 0 2px 0 var(--d); margin-bottom: 4px; }
+.at-card ul { margin: 8px 0 0 18px; font-weight: 600; }
+.at-card .at-asked { margin-top: 12px; display: flex; width: 100%; justify-content: space-between; font-size: 13px; font-weight: 800; color: #B07800;
+  background: #FFF8E1; border: 2px solid #FFE08A; border-radius: 12px; padding: 8px 12px; box-shadow: 0 2px 0 #F5D36B; transition: transform .12s, box-shadow .12s; }
+.at-card .at-asked span { color: #B07800; font-weight: 900; }
+.at-card .at-asked:hover { background: #FFF2C4; } .at-card .at-asked:hover span { text-decoration: none; }
+.at-card .at-asked:active { transform: translateY(2px); box-shadow: none; }
+.at-lbl { font-size: 10.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #8E8E93; margin-top: 14px; padding-top: 12px; border-top: 2px solid #F0F0F3; }
+.at-card .at-pl { margin-top: 6px; padding-top: 0; border-top: none; }
+.at-card .at-occ { flex-direction: column; align-items: stretch; gap: 6px; margin-top: 6px; }
+.at-card .at-occ button { text-align: left; font-size: 13px; padding: 7px 11px; border-radius: 10px; border: 2px solid #E3E3E8; box-shadow: 0 2px 0 #E6E6EC; transition: background .15s, border-color .15s, transform .12s; }
+.at-card .at-occ button:hover { background: #EBF7FF; border-color: #1CB0F6; }
+.at-card .at-occ button:active { transform: translateY(2px); box-shadow: none; }
+.at-card .at-occ button.on { background: #EBF7FF; border-color: #1CB0F6; color: #0E7CB8; box-shadow: 0 2px 0 #B7E2FA; }
+html.dark .at-card-h .at-star, html.dark .at-card .at-asked { background: rgba(255,200,0,.14); border-color: rgba(255,200,0,.3); box-shadow: 0 2px 0 rgba(255,200,0,.18); color: #FFC94D; }
+html.dark .at-card .at-asked span { color: #FFC94D; }
+html.dark .at-info { box-shadow: 0 2px 0 #1C1C1E; }
+html.dark .at-lbl { border-color: #3A3A3C; color: #AEAEB2; }
+html.dark .at-card .at-occ button { box-shadow: 0 2px 0 #1C1C1E; }
+html.dark .at-card .at-occ button.on { background: rgba(28,176,246,.2); border-color: #1CB0F6; color: #fff; }
 </style>
   <script src="vumed_track.js?v=1" data-vumed-track="1" async></script>
 </head>
@@ -2221,9 +2252,9 @@ function atCardHTML(e, o) {
       <div class="at-info-body">
       <div class="at-badge">${c.name}</div>
       ${e.facts.length ? `<ul>${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
-      ${e.asked ? `<button class="asked at-asked" data-vq="${e.key}">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}<span>bekijk</span></button>` : ''}
-      <div class="at-pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span><b>${p.title}</b>${p.view ? ' · ' + p.view : ''}</span></div>
-      ${e.occ.length > 1 ? `<div class="at-occ">Te zien op ${e.occ.length} platen:${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
+      ${e.asked ? `<button class="asked at-asked" data-vq="${e.key}">★ in ${e.asked} ${e.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}<span>Bekijk ›</span></button>` : ''}
+      ${e.occ.length > 1 ? '' : `<div class="at-lbl">Plaat</div><div class="at-pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span><b>${p.title}</b>${p.view ? ' · ' + p.view : ''}</span></div>`}
+      ${e.occ.length > 1 ? `<div class="at-lbl">Te zien op ${e.occ.length} platen</div><div class="at-occ">${e.occ.map((x, i) => `<button class="${x === o ? 'on' : ''}" data-i="${i}">${x.plate.short}${x.plate.view ? ' · ' + x.plate.view.toLowerCase() : ''}</button>`).join('')}</div>` : ''}
       </div></div>`;
 }
 // De plaat zelf (basisafbeelding) wordt maar één keer gebouwd en blijft staan: actief maken = lagen en nummers erbij,
