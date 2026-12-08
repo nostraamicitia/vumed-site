@@ -2425,11 +2425,9 @@ const atState = () => EX.key ? 'sel' : (EX.cat || EX.q.trim()) ? 'cat' : 'ov';
 const atOverview = () => atState() === 'ov';
 const atVisible = () => { const q = EX.q.trim(); return q ? atFiltered() : EX.all.filter(e => e.cat === EX.cat); };
 const AT_ICON = (c, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg>`;
-// groep openen = meteen alle platen van die groep onder elkaar, beginnend bij de eerste structuur
+// groep openen = alleen de lijst van die groep tonen; er wordt nog geen structuur gekozen
 function atOpenCat(c) {
-  EX.cat = c; EX.q = ''; EX.occ = 0; EX.zoek = false;
-  const first = EX.all.find(e => e.cat === c); EX.key = first ? first.key : null;
-  if (EX.key) saveJ(AT_KEY, EX.key);
+  EX.cat = c; EX.q = ''; EX.occ = 0; EX.zoek = false; EX.key = null;
   atRenderBody(); window.scrollTo(0, 0);
 }
 function atRenderBody(focusSearch) {
