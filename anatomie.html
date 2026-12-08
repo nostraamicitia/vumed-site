@@ -400,6 +400,8 @@ body.chat-open .nb-fill { animation-play-state: paused; }
   body:not(.mode-verken) #qside { text-align: left; display: flex; flex-direction: column; justify-content: center; }
   body:not(.mode-verken) #qside .q-num { justify-content: flex-start; }
   body:not(.mode-verken) #qside .q-btn-row { justify-content: center; }   /* Controleer en Sla over gecentreerd onder de antwoorden */
+  /* Wijs aan (geen antwoordopties): vraagkant zo breed als de tekst, zodat de knoppen midden onder de tekst staan */
+  body:not(.mode-verken) #qside:not(:has(.options)) { justify-self: start; }
   body.chat-open:not(.mode-verken) .exam-main { margin-left: max(384px, calc((100vw - 1320px) / 2)); }
 }
 
@@ -834,6 +836,7 @@ html.dark .at-search { box-shadow: 0 2px 0 #1C1C1E; } html.dark .at-search:focus
 .opt-btn.correct { animation: okPop .4s cubic-bezier(.3,1.4,.5,1); }
 .opt-btn.wrong { animation: noShake .42s ease; }
 .next-btn { box-shadow: 0 4px 0 #46A302; }
+#qside .next-btn { min-width: 170px; }   /* even breed als de timer-variant, springt niet */
 .q-type { transition: background .2s; }
 .num { transition: background .15s, border-color .15s, color .15s, transform .18s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
 .num.correct { box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(88,204,2,.25); }
