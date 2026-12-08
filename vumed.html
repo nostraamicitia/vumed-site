@@ -281,9 +281,9 @@
     .nav-pill:active { transform: translateY(1px) scale(0.96) !important; }
 
     /* ── Auth button hover (Duolingo style) ── */
-    .auth-primary        { transition: transform 0.1s, box-shadow 0.1s, background 0.15s; }
-    .auth-primary:hover  { background: #22c3ff !important; }
-    .auth-primary:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #0e85b5 !important; }
+    .auth-primary        { transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease; }
+    .auth-primary:hover  { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 6px 18px rgba(28,176,246,0.36) !important; }
+    .auth-primary:active { transform: translateY(2px) !important; border-bottom-width: 1px !important; box-shadow: 0 2px 6px rgba(28,176,246,0.25) !important; }
     .modal-submit        { transition: transform 0.1s, box-shadow 0.1s, background 0.15s; }
     .modal-submit:hover  { background: #22c3ff !important; }
     .modal-submit:active { transform: translateY(3px) !important; box-shadow: 0 2px 0 #0e85b5 !important; }
@@ -685,7 +685,7 @@
       /* ...and lift the (guest-only) Inloggen button off them — vertically centred
          in the 110px header it lands right on top of the "Jaar 3" pill. */
       .auth-area { top: 6px !important; right: 12px !important; }
-      .auth-primary { padding: 8px 18px !important; font-size: 14px !important; }
+      .auth-primary { padding: 8px 17px !important; font-size: 14px !important; }
 
       /* Give the cards the screen back (desktop reserves 32px a side) */
       .vm-main   { padding-left: 14px !important; padding-right: 14px !important; }
@@ -1599,19 +1599,18 @@ const S = {
   /* ── Auth header area ── */
   authArea: { display: "flex", flexDirection: "row", alignItems: "center", gap: 18, position: "absolute", right: 20 },
   authBtn: {
-    padding: "11px 26px",
+    padding: "10px 22px",
     border: "none",
-    borderBottom: "4px solid #0e85b5",
-    borderRadius: 15,
+    borderBottom: "3px solid #0e85b5",
+    borderRadius: 999,
     cursor: "pointer",
     fontSize: 15,
-    fontWeight: 700,
+    fontWeight: 800,
     fontFamily: "inherit",
-    letterSpacing: "0.4px",
-    textTransform: "uppercase",
-    background: "#1CB0F6",
+    letterSpacing: "0.2px",
+    background: "linear-gradient(180deg, #2bbcff 0%, #1CB0F6 100%)",
     color: "#fff",
-    boxShadow: "none",
+    boxShadow: "0 4px 14px rgba(28,176,246,0.28)",
   },
   logoutBtn: {
     padding: "9px 18px",

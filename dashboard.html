@@ -83,15 +83,17 @@
     html.vumed-guest #vumed-stats { display: none !important; }
     .dash-auth {
       display: none; position: fixed; top: 10px; right: 18px; z-index: 70;
-      padding: 10px 24px; border: none; border-bottom: 4px solid #0e85b5;
-      border-radius: 15px; background: #1CB0F6; color: #fff;
+      padding: 9px 21px; border: none; border-bottom: 3px solid #0e85b5;
+      border-radius: 999px; background: linear-gradient(180deg, #2bbcff 0%, #1CB0F6 100%); color: #fff;
       font-family: 'Nunito', Arial, sans-serif; font-size: 14.5px; font-weight: 800;
-      letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
-      transition: background 0.15s;
+      letter-spacing: 0.2px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(28,176,246,0.28);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
     }
     html.vumed-guest .dash-auth { display: block; }
-    .dash-auth:hover { background: #22c3ff; }
-    @media (max-width: 768px) { .dash-auth { top: 8px; right: 12px; padding: 8px 18px; font-size: 13px; } }
+    .dash-auth:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 6px 18px rgba(28,176,246,0.36); }
+    .dash-auth:active { transform: translateY(2px); border-bottom-width: 1px; box-shadow: 0 2px 6px rgba(28,176,246,0.25); }
+    @media (max-width: 768px) { .dash-auth { top: 8px; right: 12px; padding: 8px 17px; font-size: 13px; } }
 
     /* ── Studiejaar-toggle: segmented pills (same design as the tentamenpagina) ── */
     .yr-nav { display: flex; justify-content: center; gap: 4px; width: fit-content;
