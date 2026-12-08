@@ -619,6 +619,9 @@ html.dark .vq-tip .vq-tip-ico { background: rgba(255,200,0,.14); box-shadow: non
 .vq-item .options { margin-bottom: 12px; } .vq-item .opt-btn { padding: 10px 12px; font-size: 14px; }
 .vq-item .tv-res { margin-top: 12px; padding: 9px 12px; font-size: 13.5px; }
 .vq-item .dnd-pairs { margin-bottom: 12px; }
+.vq-head.vq-head-min { justify-content: flex-end; padding: 10px 12px 0; border: none; background: #F7F7FA; }
+html.dark .vq-head.vq-head-min { background: #141416; }
+.vq-head-min + .vq-body { padding-top: 6px; }
 .vq-item .vq-again { padding: 6px 14px; font-size: 13px; }
 .vq-ans.vq-open { background: #F7F7FA; color: #636366; border-color: #ECECF0; }
 html.dark .vq-ov { background: rgba(0,0,0,.6); }
@@ -2493,7 +2496,7 @@ function vqOpen(k) {
   vqTip(null, false);
   const ST = {}; e.qs.forEach(i => ST[i] = { p: tvParse(i), sel: [] });
   const ov = document.createElement('div'); ov.className = 'vq-ov';
-  ov.innerHTML = `<div class="vq-box" role="dialog" aria-modal="true"><div class="vq-head"><div class="vq-ico">★</div><h3>${e.lat}<small>In <b>${e.qs.length} oude toetsvra${e.qs.length === 1 ? 'ag' : 'gen'}</b> van ${VAK_NAMES[VAK] || 'dit vak'}</small></h3><button class="vq-x" aria-label="Sluiten">×</button></div>
+  ov.innerHTML = `<div class="vq-box" role="dialog" aria-modal="true"><div class="vq-head vq-head-min"><button class="vq-x" aria-label="Sluiten">×</button></div>
     <div class="vq-body">${e.qs.map(i => vqItemHtml(i, ST[i])).join('')}</div></div>`;
   const body = ov.querySelector('.vq-body');
   const wire = el => {
