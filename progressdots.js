@@ -1383,6 +1383,7 @@
       '.pd-dots { transition: opacity .30s ease, left .32s cubic-bezier(.22,1,.36,1), right .32s cubic-bezier(.22,1,.36,1); border-radius: 999px; }' +
       '.streak-bar-wrap.pd-active:hover:not(.pd-merge) .pd-dots, .streak-bar-wrap.pd-tap .pd-dots { left: calc(var(--pd-grow, 0px) * -1); right: calc(var(--pd-grow, 0px) * -1); background: var(--pd-bgc, #fff); }' +
       'html.dark .pd-dots { --pd-bgc: #1C1C1E; }' +
+      '.streak-bar-wrap.pd-active:hover, .streak-bar-wrap.pd-tap { z-index: 61; }' +   /* boven het hartje-tellertje (z 60) */
       '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dot::before, .streak-bar-wrap.pd-tap .pd-dot::before { width: var(--pd-szh, var(--pd-sz, 12px)); height: var(--pd-szh, var(--pd-sz, 12px)); }' +
       /* hover-revealed "Examen resetten" pill under the bar */
       '.pd-reset-wrap {' +
@@ -3356,7 +3357,7 @@
       dotsRow.style.setProperty('--pd-sz', sz.toFixed(1) + 'px');
       // hover: rij zo breed dat elk bolletje een vak van ~16px krijgt (binnen het scherm), anders blijft hij gelijk
       var r = bg.getBoundingClientRect();
-      var room = Math.max(0, Math.min(r.left, window.innerWidth - r.right) - 12);
+      var room = Math.max(0, Math.min(r.left, window.innerWidth - r.right) - (window.innerWidth > 700 ? 116 : 12));   // Menu/Inleveren vrijlaten
       var grow = Math.max(0, Math.min((N * 16 - w) / 2, room));
       var szh = Math.max(5, Math.min((w + 2 * grow) / N - 3, 18));
       dotsRow.style.setProperty('--pd-grow', grow.toFixed(1) + 'px');
