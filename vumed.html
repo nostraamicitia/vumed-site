@@ -46,6 +46,13 @@
     /* Tall enough that the year pills (bottom ≈ 95px) never poke out under the
        sticky header while content scrolls beneath it. */
     html:not(.vumed-guest) header > div { height: 110px !important; }
+    /* Guests (no stats bar): lift the year pills to the top and shrink the
+       header, so the Inloggen button and pills share one compact row. Desktop
+       only — on phones the button sits above the pills (see mobile block). */
+    @media (min-width: 769px) {
+      html.vumed-guest header > div { height: 76px !important; }
+      html.vumed-guest .yr-tabs { top: 14px !important; }
+    }
     body {
       font-family: 'Nunito', 'Varela Round', 'Arial Rounded MT Bold', Arial, sans-serif;
       background: #FFFFFF;
@@ -1602,7 +1609,7 @@ const S = {
     padding: "10px 22px",
     border: "none",
     borderBottom: "3px solid #0e85b5",
-    borderRadius: 999,
+    borderRadius: 12,
     cursor: "pointer",
     fontSize: 15,
     fontWeight: 800,
