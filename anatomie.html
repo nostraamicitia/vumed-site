@@ -2166,7 +2166,7 @@ function tvCardHtml(k, fresh) {
         : `<button class="check-btn tv-show">Toon antwoord</button>`}</div>`}`;
   }
   const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : s.ok === false ? 'no' : 'mid'}">${s.ok ? 'Goed!' : s.ok !== false ? 'Beantwoord.' : q.type === 'open' || q.type === 'self' ? 'Volgende keer beter.'
-      : q.type === 'mc' ? (q.need > 1 ? 'Niet helemaal: de goede antwoorden zijn groen.' : 'Helaas, het goede antwoord is groen.') : 'Niet helemaal: het goede antwoord staat er in het groen bij.'}
+      : q.type === 'mc' ? (q.need > 1 ? 'Niet helemaal: de goede antwoorden zijn groen.' : '') : 'Niet helemaal: het goede antwoord staat er in het groen bij.'}
       <a href="${q.file}.html#qblock-${q.no}" target="_blank" rel="noopener">Bekijk in de toets ↗</a></div>` : '';
   return `<div class="tv-card${fresh ? ' tv-in' : ''}" id="tv-card-${k}" data-k="${k}">
       <div class="q-num">Vraag ${k + 1} van ${n} <span class="q-type">${q.src} · vraag ${q.no}</span>${TV_AI.replace(' id="q-ai"', '')}</div>
