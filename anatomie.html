@@ -1994,7 +1994,7 @@ function tvDndHtml(q, s) {
     <div class="dnd-pairs">${q.labels.map(([l, lab]) => {
       const v = placed[l], ok = s.done && v === q.ans[l];
       const st = s.done ? (ok ? ' dnd-correct' : ' dnd-wrong') : '';
-      return `<div class="dnd-pair"><div class="dnd-label${st}">${lab}</div>
+      return `<div class="dnd-pair"><div class="dnd-label${st}"><span>${lab}</span></div>
         <div class="dnd-zone${v != null ? ' dnd-filled' : ''}${st}" data-zone="${l}">${v != null ? card(v, s.done ? (ok ? ' correct' : ' wrong') : '') : '<span class="dnd-hint">Sleep hier naartoe</span>'}
         ${s.done && !ok ? `<span class="tv-fix">${tvEsc(q.ans[l])}</span>` : ''}</div></div>`; }).join('')}</div>`;
 }
