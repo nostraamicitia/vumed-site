@@ -606,6 +606,12 @@ html.dark .vq-tip .vq-tip-ico { background: rgba(255,200,0,.14); box-shadow: non
 .vq-opts li span { flex: none; width: 26px; height: 26px; border-radius: 8px; background: #F2F2F7; color: #636366; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 900; }
 .vq-opts li.ok { border-color: #58CC02; background: #F0FFF4; color: #1C6B2E; font-weight: 800; box-shadow: 0 2px 0 #C9EFB0; } .vq-opts li.ok span { background: #58CC02; color: #fff; }
 .vq-ans { font-size: 14px; font-weight: 700; background: #F0FFF4; color: #1C6B2E; border: 1.5px solid #C9EFB0; border-radius: 12px; padding: 9px 12px; margin-top: 8px; line-height: 1.5; }
+.vq-item .tv-q { font-size: 15.5px; margin-bottom: 12px; }
+.vq-item .tv-q .q-question, .vq-item .tv-q .q-text, .vq-item .tv-q .q-context { font-size: 15.5px; margin-bottom: 10px; }
+.vq-item .options { margin-bottom: 12px; } .vq-item .opt-btn { padding: 10px 12px; font-size: 14px; }
+.vq-item .tv-res { margin-top: 12px; padding: 9px 12px; font-size: 13.5px; }
+.vq-item .dnd-pairs { margin-bottom: 12px; }
+.vq-item .tv-res .vq-again { margin-left: auto; padding: 5px 12px; font-size: 13px; }
 .vq-ans.vq-open { background: #F7F7FA; color: #636366; border-color: #ECECF0; }
 html.dark .vq-ov { background: rgba(0,0,0,.6); }
 html.dark .vq-box { background: #1C1C1E; color: #F2F2F7; border-color: #2C2C2E; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
@@ -2078,10 +2084,10 @@ function tvDdSync(q, s) {
     } else sel.onchange = () => { s.dd[k] = sel.value; tvSave(); const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
   });
 }
-function tvDndWire(q, s) {
-  const box = document.getElementById('tv-dnd'); if (!box || s.done) return;
+function tvDndWire(q, s, box = document.getElementById('tv-dnd'), after = () => { tvSave(); const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); }) {
+  if (!box || s.done) return;
   s.placed = s.placed || {};
-  const redraw = () => { box.innerHTML = tvDndHtml(q, s); tvDndWire(q, s); tvSave(); const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
+  const redraw = () => { box.innerHTML = tvDndHtml(q, s); tvDndWire(q, s, box, after); after(); };
   const from = v => Object.keys(s.placed).find(l => s.placed[l] === v);
   const put = (v, zone) => {                    // zone = letter, of null = terug naar de pool
     const old = from(v); if (old) delete s.placed[old];
@@ -2449,12 +2455,72 @@ function vqTip(el, show) {
   vqTipEl.style.setProperty('--ax', Math.max(14, Math.min(tw - 14, cx - left)) + 'px');
   vqTipEl.classList.add(above ? 'above' : 'below');
 }
+// Elke vraag in de pop-up is te maken: aanklikken/kiezen/slepen en controleren, of eerst zelf bedenken en dan het antwoord tonen
+function vqItemHtml(i, s) {
+  const q = AV.q[i], p = s.p, L = 'ABCDEFGHIJ';
+  const src = `<div class="vq-src"><span>${q[0]}</span><em>Vraag ${q[2]}</em><a href="${q[1]}.html#qblock-${q[2]}" target="_blank" rel="noopener">Open in de toets ↗</a></div>`;
+  if (!p) return `<div class="vq-item">${src}${q[3]}</div>`;
+  const row = s.done ? ''
+    : `<div class="q-btn-row"><button class="check-btn vq-check" ${tvReady(p, s) ? '' : 'disabled'}>Controleer antwoord</button></div>`;
+  let body = '';
+  if (p.type === 'mc') {
+    body = `${p.need > 1 && !s.done ? `<div class="q-sub">Kies ${p.need} antwoorden.</div>` : ''}<div class="options">${p.opts.map((o, k) => {
+      const sel = s.sel.includes(k); let cls = sel ? 'selected' : '';
+      if (s.done) cls = o.ok ? 'correct' : sel ? 'wrong' : '';
+      return `<button class="opt-btn ${cls}" data-k="${k}" ${s.done ? 'disabled' : ''}><span class="opt-letter">${L[k]}</span><span class="opt-txt">${o.html}</span></button>`; }).join('')}</div>${row}`;
+  } else if (p.type === 'dd') body = row;
+  else if (p.type === 'dnd') body = `<div class="vq-dnd">${tvDndHtml(p, s)}</div>${row}`;
+  else if (p.type === 'open') {
+    body = `<textarea class="open-input vq-open-in" placeholder="Typ hier je antwoord..." ${s.show ? 'disabled' : ''}>${tvEsc(s.txt || '')}</textarea>
+      ${s.show ? `<div class="tv-model"><div class="open-modelans-badge">Modelantwoord</div><div class="open-modelans">${p.model}</div>${p.crit ? `<div class="open-crit">${p.crit}</div>` : ''}</div>`
+        : `<div class="q-btn-row"><button class="check-btn vq-show">Toon modelantwoord</button></div>`}`;
+  } else {
+    body = `${p.ans ? `<div class="tv-ans ${s.show ? 'show' : ''}"><div class="tv-ans-in"><b>Antwoord</b>${p.ans}</div></div>` : ''}
+      ${s.show ? '' : `<div class="q-btn-row"><button class="check-btn vq-show">Toon antwoord</button></div>`}`;
+  }
+  const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : 'no'}">${s.ok ? 'Goed!' : p.type === 'mc' ? (p.need > 1 ? 'Niet helemaal: de goede antwoorden zijn groen.' : 'Helaas, het goede antwoord is groen.') : 'Niet helemaal: het goede antwoord staat er in het groen bij.'}<button class="skip-btn vq-again">Opnieuw</button></div>` : '';
+  return `<div class="vq-item" data-i="${i}">${src}<div class="tv-q tv-${p.type}${s.show || s.done ? ' reveal' : ''}">${p.html}</div>${body}${res}</div>`;
+}
 function vqOpen(k) {
   const e = vqEntry(k); if (!e || !e.qs.length) return;
   vqTip(null, false);
+  const ST = {}; e.qs.forEach(i => ST[i] = { p: tvParse(i), sel: [] });
   const ov = document.createElement('div'); ov.className = 'vq-ov';
   ov.innerHTML = `<div class="vq-box" role="dialog" aria-modal="true"><div class="vq-head"><div class="vq-ico">★</div><h3>${e.lat}<small>In <b>${e.qs.length} oude toetsvra${e.qs.length === 1 ? 'ag' : 'gen'}</b> van ${VAK_NAMES[VAK] || 'dit vak'}</small></h3><button class="vq-x" aria-label="Sluiten">×</button></div>
-    <div class="vq-body">${e.qs.map(i => { const q = AV.q[i]; return `<div class="vq-item"><div class="vq-src"><span>${q[0]}</span><em>Vraag ${q[2]}</em><a href="${q[1]}.html#qblock-${q[2]}" target="_blank" rel="noopener">Open in de toets ↗</a></div>${q[3]}</div>`; }).join('')}</div></div>`;
+    <div class="vq-body">${e.qs.map(i => vqItemHtml(i, ST[i])).join('')}</div></div>`;
+  const body = ov.querySelector('.vq-body');
+  const wire = el => {
+    const i = +el.dataset.i, s = ST[i], p = s.p; if (!p) return;
+    const ready = () => { const b = el.querySelector('.vq-check'); if (b) b.disabled = !tvReady(p, s); };
+    if (p.type === 'dd') {
+      s.dd = s.dd || [];
+      el.querySelectorAll('.dd-select').forEach((sel, k) => {
+        if (s.dd[k]) sel.value = s.dd[k];
+        if (s.done) {
+          sel.disabled = true; const ok = s.dd[k] === p.ans[k];
+          sel.classList.add(ok ? 'dd-correct' : 'dd-wrong');
+          if (!ok) sel.insertAdjacentHTML('afterend', `<span class="tv-fix">${tvEsc(p.ans[k])}</span>`);
+        } else sel.onchange = () => { s.dd[k] = sel.value; ready(); };
+      });
+    }
+    if (p.type === 'dnd') tvDndWire(p, s, el.querySelector('.vq-dnd'), ready);
+    const ta = el.querySelector('.vq-open-in'); if (ta) ta.oninput = () => { s.txt = ta.value; };
+    el.querySelectorAll('.tv-q img').forEach(im => im.onerror = () => im.remove());
+  };
+  const redraw = i => { const old = body.querySelector(`.vq-item[data-i="${i}"]`); old.outerHTML = vqItemHtml(i, ST[i]); wire(body.querySelector(`.vq-item[data-i="${i}"]`)); };
+  body.querySelectorAll('.vq-item[data-i]').forEach(wire);
+  body.onclick = ev => {
+    const el = ev.target.closest('.vq-item[data-i]'); if (!el) return;
+    const i = +el.dataset.i, s = ST[i], p = s.p;
+    const opt = ev.target.closest('.opt-btn');
+    if (opt && !s.done) { const k = +opt.dataset.k; s.sel = p.need === 1 ? [k] : s.sel.includes(k) ? s.sel.filter(x => x !== k) : s.sel.concat(k); redraw(i); return; }
+    if (ev.target.closest('.vq-check') && !s.done && tvReady(p, s)) {
+      s.ok = p.type === 'mc' ? p.opts.every((o, k) => o.ok === s.sel.includes(k)) : p.type === 'dd' ? p.ans.every((a, k) => s.dd[k] === a) : p.labels.every(([l]) => s.placed[l] === p.ans[l]);
+      s.done = true; tvSnd(s.ok ? 'sound_correct.mp3' : 'sound_wrong.mp3'); redraw(i); return;
+    }
+    if (ev.target.closest('.vq-show')) { s.show = true; redraw(i); return; }
+    if (ev.target.closest('.vq-again')) { ST[i] = { p, sel: [] }; redraw(i); }
+  };
   const close = () => { ov.remove(); document.removeEventListener('keydown', esc); };
   const esc = ev => { if (ev.key === 'Escape') close(); };
   ov.onclick = ev => { if (ev.target === ov || ev.target.closest('.vq-x')) close(); };
