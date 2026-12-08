@@ -283,9 +283,16 @@ html.dark .q-block.fc-deck.back { border-color: #1CB0F6; } html.dark .q-block.fc
 /* kaart niet schermvullend: begrensde breedte, plaat lager dan de schermhoogte */
 .q-block.fc-deck { max-width: 520px; margin-left: auto; margin-right: auto; }
 @media (min-width: 900px) {
-  body:not(.mode-verken) .q-block.fc-deck { max-width: 860px; gap: 22px; grid-template-columns: minmax(0, 1fr) minmax(230px, 280px); }
+  body:not(.mode-verken) .q-block.fc-deck { max-width: 860px; gap: 22px; grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); }
   body:not(.mode-verken) .q-block.fc-deck .q-plate { justify-self: center; width: min(100%, calc((100dvh - 230px) * var(--ar, 1))); }
 }
+.fc-head { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; font-weight: 800; color: #8E8E93; letter-spacing: .04em; text-transform: uppercase; }
+.fc-count { font-size: 13px; font-weight: 900; color: #3C3C43; letter-spacing: 0; margin-right: 4px; }
+.fc-count i { font-style: normal; font-weight: 700; color: #AEAEB2; }
+.fc-big { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #1CB0F6; color: #fff;
+  font-size: 24px; font-weight: 900; box-shadow: 0 4px 0 #0E85B5; margin-bottom: 6px; }
+.fc-label { font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; color: #1CB0F6; }
+html.dark .fc-count { color: #EBEBF0; }
 .fc-top { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; color: #8E8E93; }
 .fc-lvl { margin-left: auto; letter-spacing: 0; text-transform: none; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: #F2F2F7; color: #8E8E93; }
 .fc-lvl.l1 { background: #FFF0E0; color: #C46E00; } .fc-lvl.l2 { background: #FFF7DB; color: #B07800; } .fc-lvl.l3 { background: #E8F8DC; color: #3A9200; }
@@ -299,7 +306,7 @@ html.dark .q-block.fc-deck.back { border-color: #1CB0F6; } html.dark .q-block.fc
 .fc li { position: relative; padding-left: 16px; font-weight: 600; }
 .fc li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #1CB0F6; }
 .fc .asked { align-self: flex-start; margin-top: 8px; background: #FFF7DB; color: #B07800; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800; }
-.fc-tap { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: #AEAEB2; text-align: center; }
+.fc-tap { display: flex; align-items: center; justify-content: flex-start; gap: 6px; font-size: 12px; font-weight: 700; color: #AEAEB2; text-align: center; }
 .fc-tap kbd { font: inherit; font-size: 11px; font-weight: 800; border: 1.5px solid currentColor; border-radius: 6px; padding: 0 5px; line-height: 16px; }
 @media (hover: none) { .fc-tap kbd { display: none; } }
 .fc-btns { display: flex; gap: 10px; margin-top: 16px; }
@@ -1317,17 +1324,16 @@ function fcLevel(it) {
 function flashHTML(k, st) {
   const q = Q[k], it = q.it, back = st.flip || st.done;
   const ai = `<button class="q-num-ai" id="q-ai" title="Vraag de AI over deze kaart"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>`;
-  const head = `<div class="q-num">Kaart ${k + 1} van ${Q.length} <span class="q-type">${q.type === 'mc' ? 'Benoem' : 'Wijs aan'}</span>${q.rep ? '<span class="q-type">Herhaling</span>' : ''}${ai}</div>`;
+  // één kopregel: teller, soort, herhaling, AI en niveau; die loopt nooit over twee regels
+  const head = `<div class="fc-head"><span class="fc-count">${k + 1}<i> / ${Q.length}</i></span><span class="q-type">${q.type === 'mc' ? 'Benoem' : 'Wijs aan'}</span>${q.rep ? '<span class="q-type">Herhaling</span>' : ''}${ai}${fcLevel(it)}</div>`;
   const card = !back
     ? `<div class="fc" id="fc">
-      <div class="fc-top">Flashcard ${fcLevel(it)}</div>
       <div class="fc-mid">${q.type === 'mc'
-        ? `<div class="fc-q">Welke structuur is <span style="white-space:nowrap">nummer <span class="fc-no">${it.no}</span>?</span></div><div class="fc-hint">Hij licht op in de plaat. Bedenk de Latijnse naam en draai de kaart om.</div>`
-        : `<div class="fc-q">${it.lat}</div><div class="fc-hint">Waar ligt deze structuur? Zoek hem in de plaat en draai de kaart om.</div>`}</div>
-      <div class="fc-tap">Tik op de kaart om hem om te draaien <kbd>spatie</kbd></div></div>`
+        ? `<div class="fc-big">${it.no}</div><div class="fc-q">Welke structuur is dit?</div><div class="fc-hint">Hij licht op in de plaat. Bedenk de Latijnse naam.</div>`
+        : `<div class="fc-label">Wijs aan</div><div class="fc-q">${it.lat}</div><div class="fc-hint">Waar ligt deze structuur? Zoek hem in de plaat.</div>`}</div>
+      <div class="fc-tap">Tik op de kaart om hem om te draaien</div></div>`
     : `<div class="fc back" id="fc">
-      <div class="fc-top">${st.done ? (st.ok ? 'Wist ik' : 'Nog niet') : 'Antwoord'} ${fcLevel(it)}</div>
-      <div class="fc-mid"><div class="fc-term"><small>${it.no}</small>${it.lat}</div>
+      <div class="fc-mid"><div class="fc-label">Nummer ${it.no}</div><div class="fc-term">${it.lat}</div>
         ${(it.facts || []).length ? `<ul>${it.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
         ${it.asked ? `<div class="asked">★ in ${it.asked} ${it.asked === 1 ? 'oude tentamenvraag' : 'oude tentamenvragen'}</div>` : ''}</div></div>`;
   const btns = !back ? ''
