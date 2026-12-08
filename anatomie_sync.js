@@ -4,7 +4,8 @@
    in één pseudo-rij van exam_progress (exam_key 'anatomie', net als 'achievement_claims'), zodat je voortgang
    op elk apparaat waar je inlogt terugkomt. Niet ingelogd = alleen lokaal, zoals voorheen.
    Samenvoegen per sleutel:
-     flashcards  → per structuur de nieuwste beoordeling (veld t)
+     flashcards  → per structuur de nieuwste beoordeling (veld t); tentamenvragen per vraag idem
+     tv-record   → hoogste percentage van een volledige ronde
      beste score → per plaat het hoogste percentage
      snelronde   → hoogste record
      de rest     → de laatst gewijzigde versie (tijdstempel per sleutel in 'vumed_anat_sync_ts') */
@@ -35,7 +36,7 @@
   function merge(k, a, b) {   // a = lokaal {v, ts}, b = account {v, ts}
     if (!a) return b; if (!b) return a;
     var newer = (b.ts || 0) > (a.ts || 0) ? b : a, ts = Math.max(a.ts || 0, b.ts || 0);
-    if (k === 'vumed_anat_flash_v1' && (isObj(a.v) || isObj(b.v))) {
+    if ((k === 'vumed_anat_flash_v1' || k.indexOf('vumed_anat_tvq_') === 0) && (isObj(a.v) || isObj(b.v))) {
       var r = {}, x = isObj(a.v) ? a.v : {}, y = isObj(b.v) ? b.v : {};
       Object.keys(x).concat(Object.keys(y)).forEach(function (s) {
         var p = x[s], q = y[s]; r[s] = !p ? q : !q ? p : ((q.t || 0) > (p.t || 0) ? q : p);
@@ -47,6 +48,7 @@
       Object.keys(u).concat(Object.keys(w)).forEach(function (s) { o[s] = Math.max(+u[s] || 0, +w[s] || 0); });
       return { v: o, ts: ts };
     }
+    if (k.indexOf('vumed_anat_tvbest_') === 0) return { v: ((b.v && b.v.pct) || 0) > ((a.v && a.v.pct) || 0) ? b.v : a.v, ts: ts };
     if (k.indexOf('vumed_anat_snel_') === 0) return { v: Math.max(+a.v || 0, +b.v || 0), ts: ts };
     return newer;
   }

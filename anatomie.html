@@ -14,7 +14,7 @@
 <script src="supabase_config.js"></script>
 <script src="openai_config.js"></script>
 <script src="supabase-js.min.js"></script>
-<script src="anatomie_sync.js?v=1"></script>
+<script src="anatomie_sync.js?v=2"></script>
 <script src="anatomie_platen.js?v=89"></script>
 <script src="anatomie_leerdoelen.js?v=11"></script>
 <script>(function(){var v=(new URLSearchParams(location.search).get('vak')||'').replace(/[^a-z0-9_]/gi,'');if(v)document.write('<script src="anatomie_vragen/'+v+'.js?v=2"><\/script>');})()</script>
@@ -2071,6 +2071,15 @@ function tvLoad() {
   } catch (e) { return null; }
 }
 const tvClear = () => { try { localStorage.removeItem(TV_KEY); } catch (e) {} };
+/* per vraag je laatste uitslag + beste score van een volledige ronde (gaan via anatomie_sync.js mee naar je account) */
+const TVQ_KEY = 'vumed_anat_tvq_v1_' + (VAK || 'alle'), TVBEST_KEY = 'vumed_anat_tvbest_v1_' + (VAK || 'alle');
+const tvQid = q => (q.src || '') + '|' + (q.file || '') + '|' + q.no;
+function tvMark(q, ok) { const m = loadJ(TVQ_KEY, {}); m[tvQid(q)] = { ok: !!ok, t: Date.now() }; saveJ(TVQ_KEY, m); }
+function tvStats() {
+  const m = loadJ(TVQ_KEY, {}), all = tvAll(); let goed = 0, gedaan = 0;
+  all.forEach(q => { const e = m[tvQid(q)]; if (e) { gedaan++; if (e.ok) goed++; } });
+  return { goed, gedaan, totaal: all.length, best: loadJ(TVBEST_KEY, null) };
+}
 function tvSnd(f) { try { const a = new Audio(f); a.volume = 0.8; a.play().catch(() => {}); } catch (e) {} }
 async function tvAwardXP(n) {
   const sb = window._sbInstance; if (!sb) return;
@@ -2300,7 +2309,7 @@ function tvCheck(k) {
   if (q.type === 'mc') ok = q.opts.every((o, j) => o.ok === s.sel.includes(j));
   else if (q.type === 'dd') ok = q.ans.every((a, j) => s.dd[j] === a);
   else if (q.type === 'dnd') ok = q.labels.every(([l]) => s.placed[l] === q.ans[l]);
-  s.done = true; s.ok = ok;
+  s.done = true; s.ok = ok; tvMark(q, ok);
   tvRenderOne(k);
   const el = tvEl(k), src = el.querySelector('.opt-btn.correct, .dnd-card.correct, .dd-select.dd-correct') || el.querySelector('.tv-res');
   tvOutcome(ok ? 'ok' : 'wrong', ok ? src : null, k);
@@ -2311,7 +2320,7 @@ async function tvOpenCheck(k) {
   tvSetCur(k); s.grading = true; tvRenderOne(k);
   const v = await tvGrade(q, s.txt.trim());
   s.grading = false; s.show = true;
-  if (v) { s.ai = v.correct; s.fb = v.feedback; s.done = true; s.ok = v.correct; }
+  if (v) { s.ai = v.correct; s.fb = v.feedback; s.done = true; s.ok = v.correct; tvMark(q, v.correct); }
   if (TV.list !== list || MODE !== 'tv') { tvSave(); return; }
   tvRenderOne(k);
   if (v) tvOutcome(v.correct ? 'ok' : 'wrong', v.correct ? tvEl(k).querySelector('.open-aifeedback') : null, k);
@@ -2333,7 +2342,7 @@ function tvGrade(q, student) {
 // zelf beoordelen (open vraag zonder AI-oordeel): telt als deelname, kost geen hartje — net als op de toetspagina
 function tvRate(k, ok) {
   const q = TV.list[k], s = TV.st[k]; if (s.done) return;
-  tvSetCur(k); s.done = true; s.ok = ok; tvRenderOne(k);
+  tvSetCur(k); s.done = true; s.ok = ok; tvMark(q, ok); tvRenderOne(k);
   if (q.type === 'open') tvOutcome('other', null, k); else tvOutcome(ok ? 'ok' : 'wrong', ok ? tvEl(k).querySelector('.tv-res') : null, k);
 }
 // toetsenbord / klaar met een vraag: naar de volgende openstaande vraag scrollen
@@ -2466,13 +2475,18 @@ function tvResults() {
   const n = done.length, open = all - n, pct = n ? Math.round(c / n * 100) : 0;
   const wrong = done.filter(v => !v.s.ok).map(v => v.q);
   if (!open) tvClear(); else tvSave();
-  const title = !n ? 'Nog niets beantwoord' : pct >= 80 ? 'Sterk gedaan!' : pct >= 55 ? 'Goed bezig' : 'Nog even oefenen';
+  // beste score: alleen een volledige ronde met alle vragen van dit vak telt
+  const prevBest = loadJ(TVBEST_KEY, null), heel = !open && all === tvAll().length, fullPct = all ? Math.round(c / all * 100) : 0;
+  const isRec = heel && n && (!prevBest || fullPct > prevBest.pct);
+  if (isRec) saveJ(TVBEST_KEY, { pct: fullPct, c, n: all, t: Date.now() });
+  const bestPct = isRec ? fullPct : prevBest ? prevBest.pct : null;
+  const title = isRec && prevBest ? 'Nieuw record!' : !n ? 'Nog niets beantwoord' : pct >= 80 ? 'Sterk gedaan!' : pct >= 55 ? 'Goed bezig' : 'Nog even oefenen';
   const rc = pct >= 80 ? '#58CC02' : pct >= 55 ? '#FFC800' : '#FF4B4B';
   document.getElementById('results').innerHTML = `
     <div class="res-glow" style="--rc:${rc}"></div>
     <div class="res-eyebrow">Anatomie · ${VAK_NAMES[VAK] || 'Alle platen'}</div>
     <div class="results-title">${title}</div>
-    <div class="results-sub">Tentamenvragen · ${n} van de ${all} ${all === 1 ? 'vraag' : 'vragen'} beantwoord${o ? ` · ${o} zelf beoordeeld` : ''}${open ? ` · ${open} nog open` : ''}</div>
+    <div class="results-sub">Tentamenvragen · ${n} van de ${all} ${all === 1 ? 'vraag' : 'vragen'} beantwoord${o ? ` · ${o} zelf beoordeeld` : ''}${open ? ` · ${open} nog open` : ''}${bestPct != null ? ` · beste score ${bestPct}%` : ''}</div>
     <div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">van ${n}</div></div></div>
     <div class="results-stats">
       <div class="stat-card stat-correct"><div class="stat-n">${c}</div><div class="stat-lbl">Goed</div></div>
@@ -2503,6 +2517,10 @@ const AT_MODES = [
   { id: 'toets', name: 'Toets', icon: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>', col: '#1CB0F6', dark: '#0A7FBF' },
   { id: 'tv', name: 'Tentamenvragen', icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 13.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.3"/><path d="M12 18.6v.1"/>', col: '#CE82FF', dark: '#9345D4' },
 ];
+function tvModeSub() {
+  const t = tvStats(); if (!t.gedaan) return '';
+  return `<small>${t.goed}/${t.totaal} goed${t.best ? ` · beste ${t.best.pct}%` : ''}</small>`;
+}
 function renderExplore() {
   const host = document.getElementById('qhost'); delete host.dataset.plate;
   const best = loadJ(BEST_KEY, {}), nItems = EX.list.reduce((a, p) => a + p.items.length, 0);
@@ -2516,7 +2534,7 @@ function renderExplore() {
     </div></div>
     <div class="at-modes${tvAll().length ? ' three' : ''}">${AT_MODES.filter(m => m.id !== 'tv' || tvAll().length).map(m => `<button class="at-mode" data-m="${m.id}" style="--c:${m.col};--d:${m.dark}">
       <span class="at-mode-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
-      <b>${m.name}</b></button>`).join('')}</div>
+      <span><b>${m.name}</b>${m.id === 'tv' ? tvModeSub() : ''}</span></button>`).join('')}</div>
     <div id="at-body"></div>`;
   let tip = document.getElementById('ex-tip');
   if (!tip) { tip = document.createElement('div'); tip.id = 'ex-tip'; tip.className = 'ex-tip'; document.body.appendChild(tip); }
