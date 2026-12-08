@@ -14,7 +14,7 @@
 <script src="openai_config.js"></script>
 <script src="anatomie_platen.js?v=89"></script>
 <script src="anatomie_leerdoelen.js?v=11"></script>
-<script>(function(){var v=(new URLSearchParams(location.search).get('vak')||'').replace(/[^a-z0-9_]/gi,'');if(v)document.write('<script src="anatomie_vragen/'+v+'.js?v=1"><\/script>');})()</script>
+<script>(function(){var v=(new URLSearchParams(location.search).get('vak')||'').replace(/[^a-z0-9_]/gi,'');if(v)document.write('<script src="anatomie_vragen/'+v+'.js?v=2"><\/script>');})()</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
@@ -924,6 +924,62 @@ html.dark .tv-q { color: #EBEBF0; } html.dark .tv-q .vq-ctx { color: #AEAEB2; }
 html.dark .tv-gap { border-bottom-color: #636366; } html.dark .tv-q.reveal .tv-gap { color: #7BD84E; }
 html.dark .tv-ans.show .tv-ans-in { background: rgba(88,204,2,.12); color: #A6E37A; } html.dark .tv-ans-in > b:first-child { color: #7BD84E; }
 html.dark .tv-res.ok { background: rgba(88,204,2,.14); color: #7BD84E; } html.dark .tv-res.no { background: rgba(255,59,48,.14); color: #FF6B60; }
+/* echte tentamenvorm (zelfde stijl als de tentamenpagina) */
+.tv-q .q-text, .tv-q .q-context, .tv-q .q-question { font-size: 16.5px; line-height: 1.6; color: #1C1C1E; margin-bottom: 14px; }
+.tv-q .q-question { font-weight: 700; }
+.tv-q .q-context { font-weight: 500; color: #3C3C43; }
+.tv-q .q-image { display: block; max-width: 100%; max-height: min(52vh, 460px); border-radius: 12px; margin: 0 auto 4px; }
+.tv-q .q-dropdown-sentence { font-size: 16px; line-height: 2.1; font-weight: 500; }
+.tv-q .multi-hint { display: none; }
+.tv-hint { font-size: 13px; color: #8E8E93; margin: 0 0 10px; font-weight: 600; min-height: 1px; }
+.tv-fix { display: inline-block; margin: 0 4px; padding: 1px 8px; border-radius: 8px; background: #F0FFF4; border: 1.5px solid #58CC02; color: #3D8B00; font-size: 13px; font-weight: 800; }
+.dnd-zone .tv-fix { margin-left: auto; }
+.open-input { width: 100%; box-sizing: border-box; min-height: 96px; padding: 12px 14px; border: 2px solid #E3E3E8; border-radius: 12px; font-family: inherit; font-size: 14.5px; color: #1C1C1E; background: #fff; line-height: 1.5; resize: vertical; margin-bottom: 12px; }
+.open-input:focus { outline: none; border-color: #1CB0F6; }
+.open-input:disabled { -webkit-text-fill-color: #1C1C1E; opacity: 1; }
+.tv-model { margin-bottom: 14px; animation: riseIn .3s ease; }
+.open-modelans-badge { display: inline-block; font-weight: 800; font-size: 12px; color: #58CC02; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; }
+.open-modelans { background: #F0FFF4; border: 2px solid #58CC02; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; line-height: 1.6; color: #1C6B2E; font-weight: 600; }
+.open-crit { margin-top: 8px; font-size: 12.5px; color: #8E8E93; }
+.dnd-pool { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; background: #F2F2F7; border-radius: 14px; margin-bottom: 14px; min-height: 52px; border: 2px dashed transparent; transition: border-color .15s, background .15s; }
+.dnd-pool.dnd-over { border-color: #1CB0F6; background: #EBF7FF; }
+.dnd-card { padding: 8px 14px; background: #fff; border-radius: 10px; border: 1.5px solid #D1D1D6; font-size: 14px; font-weight: 600; cursor: grab; user-select: none; -webkit-user-select: none; line-height: 1.4; box-shadow: 0 1px 4px rgba(0,0,0,.07); transition: box-shadow .15s, transform .12s, border-color .15s; touch-action: manipulation; }
+.dnd-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.12); transform: translateY(-1px); }
+.dnd-card.dnd-sel { border-color: #1CB0F6; background: #EBF7FF; box-shadow: 0 0 0 3px rgba(28,176,246,.2); }
+.dnd-card.dnd-ghost { opacity: .35; cursor: grabbing; }
+.dnd-card.correct { background: #F0FFF4; border-color: #58CC02; color: #1C6B2E; cursor: default; }
+.dnd-card.wrong { background: #FFF2F2; border-color: #FF3B30; color: #C0392B; cursor: default; text-decoration: line-through; }
+.dnd-pairs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.dnd-pair { display: flex; align-items: stretch; gap: 10px; }
+.dnd-label { flex: 1; padding: 10px 14px; background: #F9F9F9; border-radius: 10px; border: 1.5px solid #E5E5EA; font-size: 14.5px; font-weight: 600; line-height: 1.5; display: flex; align-items: center; }
+.dnd-label.dnd-correct { border-color: #58CC02; background: #F0FFF4; }
+.dnd-label.dnd-wrong { border-color: #FF3B30; background: #FFF2F2; }
+.dnd-zone { flex: 1; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 2px dashed #D1D1D6; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; background: #FAFAFA; cursor: pointer; transition: border-color .15s, background .15s; }
+.dnd-zone.dnd-over { border-color: #1CB0F6; background: #EBF7FF; }
+.dnd-zone.dnd-filled { border-style: solid; border-color: #E5E5EA; background: #fff; }
+.dnd-zone.dnd-correct { border-color: #58CC02; background: #F0FFF4; }
+.dnd-zone.dnd-wrong { border-color: #FF3B30; background: #FFF2F2; }
+.dnd-hint { font-size: 12px; color: #AEAEB2; pointer-events: none; }
+.dd-select { display: inline-block; max-width: 100%; margin: 0 2px; padding: 0 17px 1px 3px; border: none; border-bottom: 1.5px solid #C7C7CC; border-radius: 0; font-family: inherit; font-size: 15px; font-weight: 700; color: #1CB0F6; background: transparent; cursor: pointer; vertical-align: baseline; appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2.5 4.5L6 8L9.5 4.5' stroke='%238E8E93' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>"); background-repeat: no-repeat; background-position: right 1px center; }
+.dd-select:focus { outline: none; border-bottom-color: #1CB0F6; }
+.dd-select:disabled { opacity: 1; cursor: default; background-image: none; padding-right: 3px; }
+.dd-select.dd-correct { border-bottom-color: #58CC02; color: #3D8B00; }
+.dd-select.dd-wrong { border-bottom-color: #FF3B30; color: #C4271D; text-decoration: line-through; }
+.cat-rows { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 14px; }
+.cat-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1.5px solid #D1D1D6; border-radius: 12px; background: #fff; }
+.cat-term { font-size: 15px; }
+html.dark .tv-q .q-text, html.dark .tv-q .q-context, html.dark .tv-q .q-question { color: #EBEBF0; }
+html.dark .dnd-pool { background: #2C2C2E; } html.dark .dnd-card { background: #3A3A3C; border-color: #48484A; color: #EBEBF0; }
+html.dark .dnd-label, html.dark .dnd-zone { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; } html.dark .dnd-zone.dnd-filled { background: #3A3A3C; }
+html.dark .dnd-card.correct, html.dark .dnd-label.dnd-correct, html.dark .dnd-zone.dnd-correct { background: rgba(88,204,2,.16); border-color: #58CC02; color: #B8F28A; }
+html.dark .dnd-card.wrong, html.dark .dnd-label.dnd-wrong, html.dark .dnd-zone.dnd-wrong { background: rgba(255,59,48,.16); border-color: #FF3B30; color: #FFB4AE; }
+html.dark .dd-select { color: #7FD0FF; border-bottom-color: #48484A; } html.dark .dd-select option { color: #000; }
+html.dark .dd-select.dd-correct { color: #7BD84E; } html.dark .dd-select.dd-wrong { color: #FF6B60; }
+html.dark .tv-fix { background: rgba(88,204,2,.14); color: #7BD84E; }
+html.dark .open-input, html.dark .open-input:disabled { background: #2C2C2E; color: #EBEBF0; -webkit-text-fill-color: #EBEBF0; border-color: #48484A; }
+html.dark .open-modelans { background: rgba(88,204,2,.12); color: #A6E37A; }
+html.dark .cat-row { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; }
 @media (min-width: 761px) { .at-modes.three { grid-template-columns: repeat(3, 1fr); } }
 body.mode-verken .at-modes .at-mode:nth-child(3) { animation-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .tv-card.tv-in, .tv-res { animation: none; } }
@@ -1744,9 +1800,16 @@ function startExplore(list) {
    benoem-/invulvragen = eerst zelf bedenken, dan antwoord tonen en zelf aangeven of je het wist. */
 function tvParse(i) {
   const q = AV.q[i]; if (!q) return null;
+  const base = { i, src: q[0], file: q[1], no: q[2] }, sp = q[4];
+  // echte tentamenvorm (tools/anatomie/tentamenvragen.js): precies zoals de vraag op de tentamenpagina staat
+  if (sp) {
+    if (sp.t === 'mc' || sp.t === 'multi') return sp.o.length < 2 ? null : { ...base, type: 'mc', html: sp.h, opts: sp.o.map((h, k) => ({ html: h, ok: sp.a.includes(k) })), need: sp.a.length };
+    if (sp.t === 'dd') return { ...base, type: 'dd', html: sp.h, ans: sp.a };
+    if (sp.t === 'dnd') return { ...base, type: 'dnd', html: sp.h, labels: sp.l, opts: sp.o, ans: sp.a };
+    if (sp.t === 'open') return { ...base, type: 'open', html: sp.h, model: sp.m, crit: sp.c };
+  }
   const doc = new DOMParser().parseFromString(`<div>${q[3]}</div>`, 'text/html'), root = doc.body.firstChild;
   const ol = root.querySelector('ol.vq-opts'), ans = root.querySelector('.vq-ans'), dds = root.querySelectorAll('.vq-dd');
-  const base = { i, src: q[0], file: q[1], no: q[2] };
   if (ol) {
     const opts = [...ol.querySelectorAll('li')].map(li => { const sp = li.querySelector('span'); if (sp) sp.remove(); return { html: li.innerHTML.trim(), ok: li.classList.contains('ok') }; });
     const need = opts.filter(o => o.ok).length; ol.remove();
@@ -1778,34 +1841,107 @@ function tvBar() {
   const n = TV.list.length, done = Object.values(TV.st).filter(s => s.done).length;
   document.getElementById('streak-fill').style.width = (n ? done / n * 100 : 0) + '%';
 }
+const tvEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// kan de vraag gecontroleerd worden? (alles ingevuld)
+function tvReady(q, s) {
+  if (q.type === 'mc') return s.sel.length > 0;
+  if (q.type === 'dd') return (s.dd || []).length === q.ans.length && q.ans.every((_, k) => s.dd[k]);
+  if (q.type === 'dnd') return q.labels.every(([l]) => (s.placed || {})[l] != null);
+  return true;
+}
+function tvDndHtml(q, s) {
+  const placed = s.placed || {}, used = new Set(Object.values(placed));
+  const card = (v, extra = '') => `<div class="dnd-card${s.pick === v && !s.done ? ' dnd-sel' : ''}${extra}" draggable="${s.done ? 'false' : 'true'}" data-v="${tvEsc(v)}">${tvEsc(v)}</div>`;
+  const pool = q.opts.filter(v => !used.has(v));
+  return `<p class="tv-hint">${s.done ? '' : 'Sleep een optie naar de bijbehorende rij, of tik eerst op een kaart en dan op een rij.'}</p>
+    <div class="dnd-pool" data-pool="1"${s.done ? ' style="opacity:.5"' : ''}>${pool.length ? pool.map(v => card(v)).join('') : '<span class="dnd-hint">Alle opties zijn geplaatst</span>'}</div>
+    <div class="dnd-pairs">${q.labels.map(([l, lab]) => {
+      const v = placed[l], ok = s.done && v === q.ans[l];
+      const st = s.done ? (ok ? ' dnd-correct' : ' dnd-wrong') : '';
+      return `<div class="dnd-pair"><div class="dnd-label${st}">${lab}</div>
+        <div class="dnd-zone${v != null ? ' dnd-filled' : ''}${st}" data-zone="${l}">${v != null ? card(v, s.done ? (ok ? ' correct' : ' wrong') : '') : '<span class="dnd-hint">Sleep hier naartoe</span>'}
+        ${s.done && !ok ? `<span class="tv-fix">${tvEsc(q.ans[l])}</span>` : ''}</div></div>`; }).join('')}</div>`;
+}
 function tvRender(fresh) {
   const q = TV.list[TV.cur], s = TV.st[TV.cur] || (TV.st[TV.cur] = { sel: [] }), n = TV.list.length;
   const host = document.getElementById('qhost'), L = 'ABCDEFGHIJ';
+  const nextBtn = `<button class="next-btn" id="tv-next">${TV.cur === n - 1 ? 'Bekijk resultaat' : 'Volgende'}</button>`;
+  const checkRow = `<div class="q-btn-row">${s.done ? nextBtn
+    : `<button class="check-btn" id="tv-check" ${tvReady(q, s) ? '' : 'disabled'}>Controleer</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
   let body = '';
   if (q.type === 'mc') {
     body = `${q.need > 1 && !s.done ? `<div class="q-sub">Kies ${q.need} antwoorden.</div>` : ''}<div class="options">${q.opts.map((o, k) => {
       const sel = s.sel.includes(k); let cls = sel ? 'selected' : '';
       if (s.done) cls = o.ok ? 'correct' : sel ? 'wrong' : '';
-      return `<button class="opt-btn ${cls}" data-k="${k}" ${s.done ? 'disabled' : ''}><span class="opt-letter">${L[k]}</span><span>${o.html}</span></button>`; }).join('')}</div>
-      <div class="q-btn-row">${s.done ? `<button class="next-btn" id="tv-next">${TV.cur === n - 1 ? 'Bekijk resultaat' : 'Volgende'}</button>`
-        : `<button class="check-btn" id="tv-check" ${s.sel.length ? '' : 'disabled'}>Controleer</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
+      return `<button class="opt-btn ${cls}" data-k="${k}" ${s.done ? 'disabled' : ''}><span class="opt-letter">${L[k]}</span><span>${o.html}</span></button>`; }).join('')}</div>${checkRow}`;
+  } else if (q.type === 'dd') {
+    body = checkRow;
+  } else if (q.type === 'dnd') {
+    body = `<div id="tv-dnd">${tvDndHtml(q, s)}</div>${checkRow}`;
+  } else if (q.type === 'open') {
+    body = `<textarea class="open-input" id="tv-open" placeholder="Typ hier je antwoord..." ${s.show ? 'disabled' : ''}>${tvEsc(s.txt || '')}</textarea>
+      ${s.show ? `<div class="tv-model"><div class="open-modelans-badge">Modelantwoord</div><div class="open-modelans">${q.model}</div>${q.crit ? `<div class="open-crit">${q.crit}</div>` : ''}</div>` : ''}
+      <div class="q-btn-row">${s.done ? nextBtn
+        : s.show ? `<button class="skip-btn tv-no" id="tv-no">Had ik fout</button><button class="next-btn" id="tv-yes">Had ik goed</button>`
+        : `<button class="check-btn tv-show" id="tv-show">Controleer antwoord</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
   } else {
     body = `${q.ans ? `<div class="tv-ans ${s.show ? 'show' : ''}"><div class="tv-ans-in"><b>Antwoord</b>${q.ans}</div></div>` : ''}
-      <div class="q-btn-row">${s.done ? `<button class="next-btn" id="tv-next">${TV.cur === n - 1 ? 'Bekijk resultaat' : 'Volgende'}</button>`
+      <div class="q-btn-row">${s.done ? nextBtn
         : s.show ? `<button class="skip-btn tv-no" id="tv-no">Wist ik niet</button><button class="next-btn" id="tv-yes">Wist ik</button>`
         : `<button class="check-btn tv-show" id="tv-show">Toon antwoord</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
   }
-  const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : 'no'}">${s.ok ? 'Goed!' : q.type === 'mc' ? (q.need > 1 ? `Niet helemaal: de goede antwoorden zijn groen.` : 'Helaas, het goede antwoord is groen.') : 'Volgende keer beter.'}
+  const self = q.type === 'open' || q.type === 'self';
+  const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : 'no'}">${s.ok ? 'Goed!' : self ? 'Volgende keer beter.'
+      : q.type === 'mc' ? (q.need > 1 ? 'Niet helemaal: de goede antwoorden zijn groen.' : 'Helaas, het goede antwoord is groen.') : 'Niet helemaal: het goede antwoord staat er in het groen bij.'}
       <a href="${q.file}.html#qblock-${q.no}" target="_blank" rel="noopener">Bekijk in de toets ↗</a></div>` : '';
   const card = `<div class="tv-card${fresh ? ' tv-in' : ''}" id="tv-card">
       <div class="q-num">Vraag ${TV.cur + 1} van ${n} <span class="q-type">${q.src} · vraag ${q.no}</span></div>
-      <div class="tv-q${s.show || s.done ? ' reveal' : ''}">${q.html}</div>${body}${res}</div>`;
+      <div class="tv-q tv-${q.type}${s.show || s.done ? ' reveal' : ''}">${q.html}</div>${body}${res}</div>`;
   host.innerHTML = `<div class="tv-wrap">${card}</div>`;
+  if (q.type === 'dd') tvDdSync(q, s);
   tvBar(); tvWire();
+}
+// keuzelijstjes: gekozen waarden terugzetten en na controleren goed/fout kleuren
+function tvDdSync(q, s) {
+  s.dd = s.dd || [];
+  document.querySelectorAll('#tv-card .dd-select').forEach((sel, k) => {
+    if (s.dd[k]) sel.value = s.dd[k];
+    if (s.done) {
+      sel.disabled = true; const ok = s.dd[k] === q.ans[k];
+      sel.classList.add(ok ? 'dd-correct' : 'dd-wrong');
+      if (!ok) sel.insertAdjacentHTML('afterend', `<span class="tv-fix">${tvEsc(q.ans[k])}</span>`);
+    } else sel.onchange = () => { s.dd[k] = sel.value; const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
+  });
+}
+function tvDndWire(q, s) {
+  const box = document.getElementById('tv-dnd'); if (!box || s.done) return;
+  s.placed = s.placed || {};
+  const redraw = () => { box.innerHTML = tvDndHtml(q, s); tvDndWire(q, s); const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
+  const from = v => Object.keys(s.placed).find(l => s.placed[l] === v);
+  const put = (v, zone) => {                    // zone = letter, of null = terug naar de pool
+    const old = from(v); if (old) delete s.placed[old];
+    if (zone) { const there = s.placed[zone]; if (there != null && old) s.placed[old] = there; s.placed[zone] = v; }
+    s.pick = null; redraw();
+  };
+  box.querySelectorAll('.dnd-card').forEach(c => {
+    c.onclick = e => { e.stopPropagation(); const v = c.dataset.v; s.pick = s.pick === v ? null : v; redraw(); };
+    c.ondragstart = e => { e.dataTransfer.setData('text/plain', c.dataset.v); e.dataTransfer.effectAllowed = 'move'; setTimeout(() => c.classList.add('dnd-ghost'), 0); };
+    c.ondragend = () => c.classList.remove('dnd-ghost');
+  });
+  const drop = (el, zone) => {
+    el.ondragover = e => { e.preventDefault(); el.classList.add('dnd-over'); };
+    el.ondragleave = () => el.classList.remove('dnd-over');
+    el.ondrop = e => { e.preventDefault(); el.classList.remove('dnd-over'); const v = e.dataTransfer.getData('text/plain'); if (v) put(v, zone); };
+    el.onclick = () => { if (s.pick != null) put(s.pick, zone); };
+  };
+  box.querySelectorAll('.dnd-zone').forEach(z => drop(z, z.dataset.zone));
+  drop(box.querySelector('.dnd-pool'), null);
 }
 function tvWire() {
   const q = TV.list[TV.cur], s = TV.st[TV.cur], $ = id => document.getElementById(id);
   document.querySelectorAll('#tv-card .opt-btn').forEach(b => b.onclick = () => tvChoose(+b.dataset.k));
+  if (q.type === 'dnd') tvDndWire(q, s);
+  if ($('tv-open')) $('tv-open').oninput = e => { s.txt = e.target.value; };
   if ($('tv-check')) $('tv-check').onclick = tvCheck;
   if ($('tv-skip')) $('tv-skip').onclick = () => tvGo(1);
   if ($('tv-next')) $('tv-next').onclick = () => tvGo(1);
@@ -1821,8 +1957,11 @@ function tvChoose(k) {
   tvRender();
 }
 function tvCheck() {
-  const q = TV.list[TV.cur], s = TV.st[TV.cur]; if (s.done || !s.sel.length) return;
-  s.done = true; s.ok = q.opts.every((o, k) => o.ok === s.sel.includes(k));
+  const q = TV.list[TV.cur], s = TV.st[TV.cur]; if (s.done || !tvReady(q, s)) return;
+  s.done = true;
+  if (q.type === 'mc') s.ok = q.opts.every((o, k) => o.ok === s.sel.includes(k));
+  else if (q.type === 'dd') s.ok = q.ans.every((a, k) => s.dd[k] === a);
+  else if (q.type === 'dnd') s.ok = q.labels.every(([l]) => s.placed[l] === q.ans[l]);
   if (s.ok) xp += 10;
   tvRender();
   const b = document.getElementById('tv-next'); if (b && s.ok) b.classList.add('cb-correct');
@@ -1834,15 +1973,15 @@ function tvGo(d) {
   TV.cur = Math.max(0, next); tvRender(true); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function tvKey(e) {
-  if (e.target.closest && e.target.closest('input, textarea')) return;
-  const q = TV.list[TV.cur], s = TV.st[TV.cur] || {};
+  if (e.target.closest && e.target.closest('input, textarea, select')) return;
+  const q = TV.list[TV.cur], s = TV.st[TV.cur] || {}, selfQ = q.type === 'self' || q.type === 'open';
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
-    if (s.done) tvGo(1); else if (q.type === 'mc') tvCheck(); else if (!s.show) { s.show = true; tvRender(); } else if (e.key === 'Enter') tvRate(true);
+    if (s.done) tvGo(1); else if (!selfQ) tvCheck(); else if (!s.show) { s.show = true; tvRender(); } else if (e.key === 'Enter') tvRate(true);
     return;
   }
   if (q.type === 'mc' && !s.done) { const k = 'abcdefghij'.indexOf(e.key.toLowerCase()); if (k >= 0 && k < q.opts.length) tvChoose(k); }
-  else if (q.type === 'self' && s.show && !s.done) { if (e.key === '1' || e.key === 'ArrowLeft') tvRate(false); if (e.key === '2' || e.key === 'ArrowRight') tvRate(true); }
+  else if (selfQ && s.show && !s.done) { if (e.key === '1' || e.key === 'ArrowLeft') tvRate(false); if (e.key === '2' || e.key === 'ArrowRight') tvRate(true); }
 }
 function tvResults() {
   // tussentijds stoppen: alleen de vragen die je gezien hebt tellen mee
