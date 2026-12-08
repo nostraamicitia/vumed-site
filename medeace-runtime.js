@@ -1319,9 +1319,7 @@ async function showResults() {
     try {
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) {
-        await sb.from('exam_completions')
-          .upsert({ user_id: session.user.id, exam_key: EXAM_KEY, score_pct: pct },
-                  { onConflict: 'user_id,exam_key' });
+        // exam_completions schrijft progressdots.js (_saveCompletion) voor alle tentamenpagina's.
         await sb.rpc('update_exam_streak', { p_user_id: session.user.id });
       }
     } catch(e) {}

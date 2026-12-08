@@ -3157,12 +3157,38 @@
     return true;
   }
 
+  /* Voltooiing → exam_completions (score_correct / score_total). Stond eerder
+     alleen in medeace-runtime met een niet-bestaande kolom (score_pct), dus de
+     tabel bleef leeg. Hier draait het voor álle tentamenpagina's; missies niet
+     (die zijn één onderwerp, geen heel tentamen). vumed.html leest de tabel voor
+     de vinkjes 'afgerond'. Upsert: de laatste poging overschrijft de vorige. */
+  function _saveCompletion() {
+    if (window.__MPARAMS) return;
+    var vals = [];
+    try { vals = (typeof state !== 'undefined' && state && state.answered) ? Object.keys(state.answered).map(function (k) { return state.answered[k]; }) : []; } catch (e) {}
+    var correct = vals.filter(function (v) { return v === 'correct'; }).length;
+    var total = document.querySelectorAll('.q-block').length;
+    var key = examKeyOf();
+    var sb = null;
+    try { sb = (typeof window.getSB === 'function' && window.getSB()) || window._sbInstance || null; } catch (e) {}
+    if (!sb || !key || !total) return;
+    sb.auth.getSession().then(function (res) {
+      var u = res && res.data && res.data.session && res.data.session.user;
+      if (!u) return;
+      return sb.from('exam_completions').upsert(
+        { user_id: u.id, exam_key: key, score_correct: correct, score_total: total, completed_at: new Date().toISOString() },
+        { onConflict: 'user_id,exam_key' }
+      ).then(function (r) { if (r && r.error) console.warn('[vumed] exam_completions:', r.error.message); });
+    }).catch(function () {});
+  }
+
   function setupResults() {
     if (!document.querySelector('.q-block')) return;   // exam / mission pages only
     var orig = window.showResults;
     var _tadaaPlayed = false;   // submit → reopen must not replay the fanfare
     window.showResults = function () {
       var r;
+      try { _saveCompletion(); } catch (e) {}   // vóór orig: die kan de state resetten
       // Let the page's own showResults run first: it closes the submit modal and
       // carries per-runtime side effects (Supabase completion upsert, streak RPC).
       try { if (typeof orig === 'function') r = orig.apply(this, arguments); } catch (e) {}
