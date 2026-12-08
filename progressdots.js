@@ -1385,6 +1385,12 @@
       'html.dark .pd-dots { --pd-bgc: #1C1C1E; }' +
       '.streak-bar-wrap.pd-active:hover, .streak-bar-wrap.pd-tap { z-index: 61; }' +   /* boven het hartje-tellertje (z 60) */
       '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dot::before, .streak-bar-wrap.pd-tap .pd-dot::before { width: var(--pd-szh, var(--pd-sz, 12px)); height: var(--pd-szh, var(--pd-sz, 12px)); }' +
+      /* hover rustiger + vloeiender: kort hover-intentie-uitstel, langere zachte curves, geen doorschieten bij wegfaden */
+      '.pd-dots { transition: opacity .4s cubic-bezier(.4,0,.2,1), left .5s cubic-bezier(.4,0,.2,1), right .5s cubic-bezier(.4,0,.2,1), background-color .4s ease; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dots, .streak-bar-wrap.pd-tap .pd-dots { transition: opacity .34s ease .09s, left .62s cubic-bezier(.16,1,.3,1) .09s, right .62s cubic-bezier(.16,1,.3,1) .09s, background-color .34s ease .09s; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dot::before, .streak-bar-wrap.pd-tap .pd-dot::before { transition: transform .5s cubic-bezier(.22,1.18,.36,1) .12s, background .3s ease, width .62s cubic-bezier(.16,1,.3,1) .09s, height .62s cubic-bezier(.16,1,.3,1) .09s, border-radius .46s ease; }' +
+      '.streak-bar-wrap.pd-active:not(:hover):not(.pd-split):not(.pd-merge):not(.pd-tap) .pd-dot::before { transition: transform .32s cubic-bezier(.4,0,.2,1), background .3s ease, width .5s cubic-bezier(.4,0,.2,1), height .5s cubic-bezier(.4,0,.2,1), border-radius .46s ease; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .streak-bar-bg, .streak-bar-wrap.pd-tap .streak-bar-bg { transition: opacity .34s ease .09s; }' +
       /* hover-revealed "Examen resetten" pill under the bar */
       '.pd-reset-wrap {' +
       '  position: absolute; top: 100%; left: 0; right: 0;' +
