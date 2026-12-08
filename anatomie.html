@@ -566,10 +566,16 @@ html.dark .at-pl { border-color: #3A3A3C; color: #C7C7CC; } html.dark .at-pl b {
 .at-card .at-asked { border: none; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #FFF4D6; border-radius: 9px; padding: 5px 10px; }
 .at-card .at-asked span { font-weight: 800; color: #1CB0F6; } .at-card .at-asked:hover span { text-decoration: underline; }
 /* oude toetsvragen: hover-lijst en pop-up */
-.vq-tip { position: fixed; z-index: 400; pointer-events: none; background: rgba(28,28,30,.95); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; max-width: 290px; opacity: 0; transition: opacity .12s; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
-.vq-tip.show { opacity: 1; }
-.vq-tip b { display: block; font-size: 13px; margin-bottom: 5px; color: #FFC800; }
-.vq-tip div { font-weight: 600; opacity: .92; line-height: 1.5; } .vq-tip i { display: block; margin-top: 6px; font-style: normal; font-weight: 800; color: #7FD3FF; }
+.at-star, .at-star * { cursor: help !important; }
+.vq-tip { position: fixed; z-index: 400; pointer-events: none; background: #fff; color: #1C1C1E; border: 1.5px solid #ECECF0; border-radius: 14px; padding: 11px 13px 10px; font-size: 12.5px; max-width: 290px;
+  opacity: 0; transform: translateY(4px); transition: opacity .14s, transform .14s; box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06); }
+.vq-tip.show { opacity: 1; transform: none; }
+.vq-tip b { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; margin-bottom: 7px; color: #B07800; }
+.vq-tip div { display: flex; align-items: center; gap: 7px; font-weight: 700; color: #3A3A3C; line-height: 1.55; }
+.vq-tip div::before { content: ''; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #FFC800; }
+.vq-tip i { display: block; margin-top: 8px; padding-top: 7px; border-top: 1.5px solid #F0F0F3; font-style: normal; font-weight: 800; color: #1CB0F6; }
+html.dark .vq-tip { background: #2C2C2E; color: #F2F2F7; border-color: #3A3A3C; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+html.dark .vq-tip b { color: #FFC94D; } html.dark .vq-tip div { color: #D1D1D6; } html.dark .vq-tip i { color: #7FD3FF; border-color: #3A3A3C; }
 .vq-ov { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .vq-box { background: #fff; border-radius: 20px; width: min(680px, 100%); max-height: 86vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden; }
 .vq-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 14px; border-bottom: 2px solid #F0F0F0; }
