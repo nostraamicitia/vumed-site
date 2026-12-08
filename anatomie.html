@@ -2468,7 +2468,7 @@ function atRenderList() {
   const box = document.getElementById('at-items'); if (!box) return;
   const zoek = !!EX.q.trim(), list = atVisible();
   if (!list.length) { box.innerHTML = `<div class="at-empty">Niets gevonden voor “${EX.q}”.</div>`; return; }
-  const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}"><span class="at-it-t">${e.lat}</span>${e.asked ? `<span class="at-star" data-vq="${e.key}">★${e.asked > 1 ? `<small>${e.asked}</small>` : ''}</span>` : ''}<em>${e.nl}</em></button>`;
+  const row = e => `<button class="at-it ${e.key === EX.key ? 'on' : ''}" data-k="${e.key}" style="--c:${catOf(e.cat).col}"><span class="at-it-t">${e.lat}</span>${e.asked ? `<span class="at-star" data-vq="${e.key}">${e.asked > 1 ? `<small>${e.asked}</small>` : ''}★</span>` : ''}<em>${e.nl}</em></button>`;
   let html = '';
   if (zoek) {
     AT_GROUPS.forEach(c => { const es = list.filter(e => e.cat === c.id); if (es.length) html += `<div class="at-grp" style="color:${c.dark}">${c.name}</div>` + es.map(row).join(''); });
@@ -2526,7 +2526,7 @@ function atGlideTo(box, t) {
 function atCardHTML(e, o) {
   const c = catOf(e.cat);
   return `<div class="at-card" style="--c:${c.col};--d:${c.dark}">
-      <div class="at-card-h"><h2>${e.lat}</h2>${e.asked ? `<span class="at-star" data-vq="${e.key}">★${e.asked > 1 ? `<small>${e.asked}</small>` : ''}</span>` : ''}
+      <div class="at-card-h"><h2>${e.lat}</h2>${e.asked ? `<span class="at-star" data-vq="${e.key}">${e.asked > 1 ? `<small>${e.asked}</small>` : ''}★</span>` : ''}
         <button class="at-info" title="Meer info" aria-label="Meer info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>
       <div class="at-info-body"><div class="at-info-in">
       ${e.facts.length ? `<ul>${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
