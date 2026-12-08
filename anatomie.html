@@ -11,7 +11,10 @@
 <script>(function(){var d=localStorage.getItem('vumed_theme')==='dark',e=document.documentElement;if(d)e.classList.add('dark');e.style.colorScheme=d?'dark':'light';})()</script>
 <link rel="expect" href="#vm-weergave" blocking="render">
 <script src="paginaschuif.js?v=3" data-kant="rechts"></script>
+<script src="supabase_config.js"></script>
 <script src="openai_config.js"></script>
+<script src="supabase-js.min.js"></script>
+<script src="anatomie_sync.js?v=1"></script>
 <script src="anatomie_platen.js?v=89"></script>
 <script src="anatomie_leerdoelen.js?v=11"></script>
 <script>(function(){var v=(new URLSearchParams(location.search).get('vak')||'').replace(/[^a-z0-9_]/gi,'');if(v)document.write('<script src="anatomie_vragen/'+v+'.js?v=2"><\/script>');})()</script>
@@ -3258,6 +3261,13 @@ document.getElementById('theme-btn').onclick = () => {
   localStorage.setItem('vumed_theme', d ? 'dark' : 'light'); pdRefresh();
 };
 // net binnengekomen via de Anatomie-knop op de tentamenpagina? (dan gaat "terug" met history.back())
+// voortgang van je account binnengekomen (anatomie_sync.js): flashcards, menu en scores opnieuw inlezen
+window.anatSyncApply = () => {
+  FC = loadJ(FC_KEY, {});
+  menu = Object.assign({ mode: 'oefen', type: 'mix', sel: PLATES.map(p => p.id) }, loadJ(MENU_KEY, {}));
+  if (document.body.classList.contains('on-menu')) showMenu();
+  else if (MODE === 'verken' && EX.home && !EX.key && !EX.q) renderExplore();
+};
 let VAN_TENT = false; try { VAN_TENT = sessionStorage.getItem('vumed_anat_van_tent') === '1'; sessionStorage.removeItem('vumed_anat_van_tent'); } catch (x) {}
 showMenu();
 // De anatomiepagina opent altijd in Bekijken (ook na herladen); het platenmenu zit achter "Zelf platen kiezen".
