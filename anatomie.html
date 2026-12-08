@@ -619,7 +619,7 @@ html.dark .vq-tip .vq-tip-ico { background: rgba(255,200,0,.14); box-shadow: non
 .vq-item .options { margin-bottom: 12px; } .vq-item .opt-btn { padding: 10px 12px; font-size: 14px; }
 .vq-item .tv-res { margin-top: 12px; padding: 9px 12px; font-size: 13.5px; }
 .vq-item .dnd-pairs { margin-bottom: 12px; }
-.vq-item .tv-res .vq-again { margin-left: auto; padding: 5px 12px; font-size: 13px; }
+.vq-item .vq-again { padding: 6px 14px; font-size: 13px; }
 .vq-ans.vq-open { background: #F7F7FA; color: #636366; border-color: #ECECF0; }
 html.dark .vq-ov { background: rgba(0,0,0,.6); }
 html.dark .vq-box { background: #1C1C1E; color: #F2F2F7; border-color: #2C2C2E; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
@@ -2468,7 +2468,7 @@ function vqItemHtml(i, s) {
   const src = `<div class="vq-src"><span>${q[0]}</span><em>Vraag ${q[2]}</em><a href="${q[1]}.html#qblock-${q[2]}" target="_blank" rel="noopener">Open in de toets ↗</a></div>`;
   if (!p) return `<div class="vq-item">${src}${q[3]}</div>`;
   const row = s.done ? ''
-    : `<div class="q-btn-row"><button class="check-btn vq-check" ${tvReady(p, s) ? '' : 'disabled'}>Controleer antwoord</button></div>`;
+    : `<div class="q-btn-row"><button class="check-btn vq-check">Toon antwoord</button></div>`;
   let body = '';
   if (p.type === 'mc') {
     body = `${p.need > 1 && !s.done ? `<div class="q-sub">Kies ${p.need} antwoorden.</div>` : ''}<div class="options">${p.opts.map((o, k) => {
@@ -2485,7 +2485,7 @@ function vqItemHtml(i, s) {
     body = `${p.ans ? `<div class="tv-ans ${s.show ? 'show' : ''}"><div class="tv-ans-in"><b>Antwoord</b>${p.ans}</div></div>` : ''}
       ${s.show ? '' : `<div class="q-btn-row"><button class="check-btn vq-show">Toon antwoord</button></div>`}`;
   }
-  const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : 'no'}">${s.ok ? 'Goed!' : p.type === 'mc' ? (p.need > 1 ? 'Niet helemaal: de goede antwoorden zijn groen.' : 'Helaas, het goede antwoord is groen.') : 'Niet helemaal: het goede antwoord staat er in het groen bij.'}<button class="skip-btn vq-again">Opnieuw</button></div>` : '';
+  const res = s.done ? `<div class="q-btn-row"><button class="skip-btn vq-again">Opnieuw</button></div>` : '';
   return `<div class="vq-item" data-i="${i}">${src}<div class="tv-q tv-${p.type}${s.show || s.done ? ' reveal' : ''}">${p.html}</div>${body}${res}</div>`;
 }
 function vqOpen(k) {
@@ -2498,7 +2498,7 @@ function vqOpen(k) {
   const body = ov.querySelector('.vq-body');
   const wire = el => {
     const i = +el.dataset.i, s = ST[i], p = s.p; if (!p) return;
-    const ready = () => { const b = el.querySelector('.vq-check'); if (b) b.disabled = !tvReady(p, s); };
+    const ready = () => {};
     if (p.type === 'dd') {
       s.dd = s.dd || [];
       el.querySelectorAll('.dd-select').forEach((sel, k) => {
@@ -2521,9 +2521,10 @@ function vqOpen(k) {
     const i = +el.dataset.i, s = ST[i], p = s.p;
     const opt = ev.target.closest('.opt-btn');
     if (opt && !s.done) { const k = +opt.dataset.k; s.sel = p.need === 1 ? [k] : s.sel.includes(k) ? s.sel.filter(x => x !== k) : s.sel.concat(k); redraw(i); return; }
-    if (ev.target.closest('.vq-check') && !s.done && tvReady(p, s)) {
-      s.ok = p.type === 'mc' ? p.opts.every((o, k) => o.ok === s.sel.includes(k)) : p.type === 'dd' ? p.ans.every((a, k) => s.dd[k] === a) : p.labels.every(([l]) => s.placed[l] === p.ans[l]);
-      s.done = true; tvSnd(s.ok ? 'sound_correct.mp3' : 'sound_wrong.mp3'); redraw(i); return;
+    if (ev.target.closest('.vq-check') && !s.done) {   // geen nakijken: gewoon het juiste antwoord laten zien
+      if (p.type === 'dnd') { s.placed = { ...p.ans }; s.pick = null; }
+      if (p.type === 'dd') s.dd = p.ans.slice();
+      s.done = true; redraw(i); return;
     }
     if (ev.target.closest('.vq-show')) { s.show = true; redraw(i); return; }
     if (ev.target.closest('.vq-again')) { ST[i] = { p, sel: [] }; redraw(i); }
