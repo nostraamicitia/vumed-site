@@ -99,8 +99,18 @@
     @media (max-width: 768px) { .dash-auth { top: 6px; right: 12px; padding: 8px 17px; font-size: 14px; } }
 
     /* ── Studiejaar-toggle: segmented pills (same design as the tentamenpagina) ── */
+    /* Sticky white band behind the pills, like the tentamenpagina's header:
+       110px with the pills at y=48 (logged in, stats bar above them), 76px with
+       the pills at y=14 for guests on desktop. The negative margin cancels the
+       .page top padding; box-shadow + clip-path stretch the band sideways past
+       the 900px column so scrolled content can't peek out at the edges. */
+    .yr-bar { position: sticky; top: 0; z-index: 50; margin-top: -62px;
+      padding: 48px 0 14px; background: #fff;
+      box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+    html.dark .yr-bar { background: #1C1C1E; box-shadow: 0 0 0 100vmax #1C1C1E; }
+    @media (min-width: 769px) { html.vumed-guest .yr-bar { margin-top: -14px; padding-top: 14px; } }
     .yr-nav { display: flex; justify-content: center; gap: 4px; width: fit-content;
-      margin: 0 auto 14px; padding: 5px; border-radius: 999px; background: #F2F2F7; }
+      margin: 0 auto; padding: 5px; border-radius: 999px; background: #F2F2F7; }
     html.dark .yr-nav { background: #2C2C2E; }
     .yr-pill { display: flex; align-items: center; gap: 8px; padding: 9px 20px;
       border: none; border-radius: 999px; background: transparent; color: #8A8A8E;
@@ -1088,7 +1098,7 @@ function renderTopBar(cur) {
       + ' style="--yc:'+col.c+';--ysh:'+col.sh+'" onclick="pickYear(\''+y+'\')">'
       + '<span class="yr-dot"></span>'+YEAR_LABEL[y]+'</button>';
   }).join('');
-  return '<nav class="yr-nav">'+pills+'</nav>';
+  return '<div class="yr-bar"><nav class="yr-nav">'+pills+'</nav></div>';
 }
 
 // Accordion of subject cards: the active subject is expanded (big), others are collapsed banners.
