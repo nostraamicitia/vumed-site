@@ -899,7 +899,6 @@ html.dark .at-sbar { background: rgba(255,255,255,.10); }
 html.dark .at-head-loep.btn { color: #AEAEB2; }
 html.dark .at-head-loep.btn:hover { color: #7FD0FF; border-color: #1CB0F6; background: rgba(28,176,246,.14); box-shadow: 0 3px 0 #0E5F85; }
 /* ── Spelvorm Tentamenvragen ── */
-body.mode-tv .summary, body.mode-tv .chat-tab, body.mode-tv .streak-label { display: none !important; }
 .tv-wrap { max-width: 720px; margin: 0 auto; padding: 8px 0 60px; }
 .tv-card.tv-in { animation: riseIn .38s cubic-bezier(.22,1,.36,1) backwards; }
 .tv-q { font-size: 16.5px; line-height: 1.6; color: #1C1C1E; font-weight: 600; margin-bottom: 16px; }
@@ -980,6 +979,37 @@ html.dark .tv-fix { background: rgba(88,204,2,.14); color: #7BD84E; }
 html.dark .open-input, html.dark .open-input:disabled { background: #2C2C2E; color: #EBEBF0; -webkit-text-fill-color: #EBEBF0; border-color: #48484A; }
 html.dark .open-modelans { background: rgba(88,204,2,.12); color: #A6E37A; }
 html.dark .cat-row { background: #2C2C2E; border-color: #48484A; color: #EBEBF0; }
+.tv-card.tv-leave { opacity: 0; transform: translateY(-10px); transition: opacity .18s ease, transform .2s ease; }
+.tv-res.mid { background: #EBF7FF; color: #0A7FBF; } html.dark .tv-res.mid { background: rgba(28,176,246,.14); color: #7FD0FF; }
+.tv-card .q-num { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.open-aifeedback { border-radius: 12px; padding: 11px 14px; margin-bottom: 12px; font-size: 14px; line-height: 1.55; animation: riseIn .3s ease; }
+.open-aifeedback .oaf-badge { display: inline-block; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .02em; margin-right: 8px; }
+.open-aifeedback.ok { background: #EEF9E7; border: 1.5px solid #58CC02; } .open-aifeedback.ok .oaf-badge { color: #3F9E00; }
+.open-aifeedback.bad { background: #FFF0EF; border: 1.5px solid #FF3B30; } .open-aifeedback.bad .oaf-badge { color: #D32B21; }
+.open-aifeedback.neutral { background: #F2F6FA; border: 1.5px solid #C7C7CC; } .open-aifeedback.neutral .oaf-badge { color: #636366; }
+html.dark .open-aifeedback.ok { background: rgba(88,204,2,.12); } html.dark .open-aifeedback.bad { background: rgba(255,59,48,.12); } html.dark .open-aifeedback.neutral { background: #2C2C2E; border-color: #48484A; }
+html.dark .open-aifeedback .oaf-text { color: #EBEBF0; }
+/* begrippenlijst (zelfde als de tentamenpagina) */
+.gterm { border-bottom: 1.5px dotted #A0A0A8; cursor: pointer; color: inherit; transition: color .15s; }
+.gterm:hover { color: #B57BF6; border-bottom-color: #B57BF6; }
+.g-tip { position: fixed; z-index: 400; pointer-events: none; background: #fff; color: #1C1C1E; font-size: 14px; line-height: 1.6; font-weight: 600; padding: 10px 14px; border-radius: 10px; max-width: 300px; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 4px 20px rgba(0,0,0,.14); opacity: 0; transition: opacity .14s; }
+.g-tip.show { opacity: 1; }
+.g-panel { position: fixed; top: 97px; right: 0; bottom: 0; z-index: 201; width: 360px; max-width: 92vw; background: #fff; overflow-y: auto; border-left: 1px solid rgba(60,60,67,.12); box-shadow: -4px 0 24px rgba(0,0,0,.10); transform: translateX(110%); transition: transform .28s cubic-bezier(.25,.46,.45,.94); display: flex; flex-direction: column; }
+.g-panel.open { transform: translateX(0); }
+.g-panel-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 20px 20px 0; gap: 12px; }
+.g-close { background: #F2F2F7; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 15px; cursor: pointer; color: #636366; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.g-title { font-size: 20px; font-weight: 800; color: #1C1C1E; line-height: 1.25; padding-bottom: 14px; }
+.g-img { width: 100%; max-height: 200px; object-fit: contain; background: #F7F7F9; margin: 0 0 14px; display: block; }
+.g-img-nav { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 0 10px; margin-top: -6px; }
+.g-img-btn { background: #F2F2F7; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 16px; cursor: pointer; color: #1C1C1E; }
+.g-img-counter { font-size: 12px; color: #8E8E93; min-width: 36px; text-align: center; }
+.g-def { padding: 0 20px 24px; font-size: 14.5px; line-height: 1.65; color: #3C3C43; }
+.g-def h4 { font-size: 13px; font-weight: 800; color: #1C1C1E; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+.g-def p { margin: 0 0 10px; } .g-def ul { margin: 0 0 10px; padding-left: 18px; } .g-def li { margin-bottom: 4px; }
+html.dark .g-tip { background: #2C2C2E; color: #EBEBF0; border-color: #48484A; }
+html.dark .g-panel { background: #1C1C1E; border-left-color: #2C2C2E; } html.dark .g-title { color: #fff; } html.dark .g-def { color: #EBEBF0; } html.dark .g-def h4 { color: #fff; }
+html.dark .g-close, html.dark .g-img-btn { background: #2C2C2E; color: #EBEBF0; } html.dark .g-img { background: #2C2C2E; }
+@media (max-width: 760px) { .g-panel { top: 56px; width: 100%; max-width: 100%; } }
 @media (min-width: 761px) { .at-modes.three { grid-template-columns: repeat(3, 1fr); } }
 body.mode-verken .at-modes .at-mode:nth-child(3) { animation-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .tv-card.tv-in, .tv-res { animation: none; } }
@@ -1082,6 +1112,13 @@ html.dark .at-card .at-occ button.on { background: rgba(28,176,246,.2); border-c
     <textarea class="chat-input" id="chat-input" placeholder="Stel een vraag..." rows="1"></textarea>
     <button class="chat-send" id="chat-send"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
   </div>
+</div>
+<div id="g-tip" class="g-tip"></div>
+<div id="g-panel" class="g-panel">
+  <div class="g-panel-header"><div id="g-title" class="g-title"></div><button class="g-close" onclick="closeGlossary()" aria-label="Sluiten">&#x2715;</button></div>
+  <img id="g-img" class="g-img" src="" alt="" style="display:none">
+  <div id="g-img-nav" class="g-img-nav" style="display:none"><button class="g-img-btn" onclick="gShow((_gIdx-1+_gImgs.length)%_gImgs.length)">&#8592;</button><span id="g-img-counter" class="g-img-counter"></span><button class="g-img-btn" onclick="gShow((_gIdx+1)%_gImgs.length)">&#8594;</button></div>
+  <div id="g-def" class="g-def"></div>
 </div>
 <div id="results-overlay"><div class="results-inner" id="results"></div></div>
 
@@ -1623,7 +1660,7 @@ function pdBuild(noIntro) {
     const d = document.createElement('button');
     d.type = 'button'; d.className = 'pd-dot'; d.setAttribute('aria-label', 'Ga naar vraag ' + (i + 1));
     d.style.setProperty('--pd-d', (i * 0.014).toFixed(3) + 's');
-    d.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); clearTimeout(advanceTimer); barWrap.classList.remove('pd-tap'); go(i, true); });
+    d.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); clearTimeout(advanceTimer); barWrap.classList.remove('pd-tap'); if (MODE === 'tv') tvJump(i); else go(i, true); });
     pdRow.appendChild(d); pdDots.push(d);
   }
   barWrap.appendChild(pdRow);
@@ -1660,7 +1697,13 @@ function updateSummary() {
 }
 
 /* ── inleveren / resultaat ── */
-function openModal() { if (MODE === 'snel') return; if (MODE === 'tv') { tvResults(); return; } document.getElementById('modal').classList.add('show'); }
+function openModal() {
+  if (MODE === 'snel') return;
+  const tv = MODE === 'tv', box = document.querySelector('#modal .modal-box');
+  box.querySelector('h2').textContent = tv ? 'Tentamenvragen inleveren' : 'Plaat inleveren';
+  box.querySelector('p').textContent = tv ? 'Weet je zeker dat je inlevert? Je ziet je uitslag; vragen die nog open staan kun je daarna gewoon verder maken.' : 'Weet je zeker dat je deze oefening afsluit? Open vragen tellen als niet beantwoord.';
+  document.getElementById('modal').classList.add('show');
+}
 function closeModal() { document.getElementById('modal').classList.remove('show'); }
 /* ── voortgang (lokaal): beste score per plaat + record snelronde ── */
 const BEST_KEY = 'vumed_anat_best_v1', SNEL_KEY = 'vumed_anat_snel_v1_' + (VAK || 'alle'), MENU_KEY = 'vumed_anat_menu_v1_' + (VAK || 'alle');
@@ -1668,6 +1711,7 @@ const loadJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d;
 const saveJ = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 function showResults() {
+  if (MODE === 'tv') return tvResults();
   clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
   const vals = Q.map((q, k) => ({ q, s: state[k] || {} })).filter(v => !v.q.rep);   // flashcards: alleen de eerste keer telt
   const answered = vals.filter(v => v.s.done);
@@ -1854,23 +1898,78 @@ function tvParse(i) {
 let TV_ALL = null;
 const tvAll = () => TV_ALL || (TV_ALL = AV.q.map((_, i) => tvParse(i)).filter(Boolean));
 let TV = { list: [], cur: 0, st: {} };
+/* ── Alles van een echt tentamen: voortgangsbolletjes, streak, geluid, XP, hartjes/edelstenen,
+   AI-uitleg, AI-nakijken van open vragen, begrippenlijst en je voortgang bewaren ── */
+const TV_KEY = 'vumed_anat_tv_v1_' + (VAK || 'alle');
+function tvSave() {
+  try { localStorage.setItem(TV_KEY, JSON.stringify({ ids: TV.list.map(q => q.i), cur: TV.cur, st: TV.st, xp, streak })); } catch (e) {}
+}
+function tvLoad() {
+  try {
+    const s = JSON.parse(localStorage.getItem(TV_KEY)); if (!s || !s.ids) return null;
+    const byI = new Map(tvAll().map(q => [q.i, q])), list = s.ids.map(i => byI.get(i)).filter(Boolean);
+    if (list.length !== s.ids.length || !list.length) return null;
+    if (Object.keys(s.st || {}).filter(k => s.st[k].done).length >= list.length) return null;   // al klaar
+    return { list, cur: Math.min(s.cur || 0, list.length - 1), st: s.st || {}, xp: s.xp || 0, streak: s.streak || 0 };
+  } catch (e) { return null; }
+}
+const tvClear = () => { try { localStorage.removeItem(TV_KEY); } catch (e) {} };
+function tvSnd(f) { try { const a = new Audio(f); a.volume = 0.8; a.play().catch(() => {}); } catch (e) {} }
+async function tvAwardXP(n) {
+  const sb = window._sbInstance; if (!sb) return;
+  try {
+    const { data: { session } } = await sb.auth.getSession(); if (!session || !session.user) return;
+    const uid = session.user.id;
+    await sb.rpc('add_xp', { p_user_id: uid, p_amount: n });
+    sb.rpc('update_max_streak', { p_user_id: uid, p_streak: streak }).catch(() => {});
+    const h = parseInt(new Intl.DateTimeFormat('en-CA', { hour: 'numeric', hour12: false, timeZone: 'Europe/Amsterdam' }).format(new Date()));
+    if (h < 5) sb.rpc('increment_night_question', { p_user_id: uid }).catch(() => {});
+  } catch (e) {}
+}
+// uitkomst van een vraag: zelfde reacties als op de tentamenpagina
+// kind: 'ok' | 'wrong' | 'other' (open vraag zonder AI-oordeel: deelname, geen hartje)
+function tvOutcome(kind, srcEl) {
+  const VS = window.VumedStats, btnRow = document.querySelector('#tv-card .q-btn-row');
+  if (kind === 'ok') {
+    streak++; xp += 10; tvSnd('sound_correct.mp3');
+    flyDot(srcEl); if (btnRow) xpPop(10, btnRow); tvAwardXP(10);
+    try { VS && VS.answerCorrect && VS.answerCorrect(); VS && VS.rewardAnswers && VS.rewardAnswers(1, 0, 0); } catch (e) {}
+  } else if (kind === 'wrong') {
+    streak = 0; tvSnd('sound_wrong.mp3'); updateBar();
+    try { VS && VS.loseHeart(); VS && VS.rewardAnswers && VS.rewardAnswers(0, 0, 1); } catch (e) {}
+  } else {
+    xp += 10; if (btnRow) xpPop(10, btnRow); tvAwardXP(10); updateBar();
+    try { VS && VS.rewardAnswers && VS.rewardAnswers(0, 1, 0); } catch (e) {}
+  }
+  updateSummary(); tvSave();
+}
 function startTV(list) {
-  list = list || shuffle(tvAll()); if (!list.length) return;
-  clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat();
-  MODE = 'tv'; TV = { list, cur: 0, st: {} };
+  let resume = null;
+  if (!list) { resume = tvLoad(); list = resume ? resume.list : shuffle(tvAll()); }
+  if (!list.length) return;
+  tvLoadTerms();
+  clearInterval(snelTimer); clearTimeout(advanceTimer); closeChat(); closeGlossary();
+  MODE = 'tv'; TV = { list, cur: resume ? resume.cur : 0, st: resume ? resume.st : {} };
+  // de gedeelde balk/samenvatting/AI-code werkt op Q/state/cur: laat ze naar deze ronde wijzen
+  Q = TV.list; state = TV.st; cur = TV.cur; xp = resume ? resume.xp : 0; streak = resume ? resume.streak : 0; lastPct = 0;
+  if (!resume) tvClear();
   document.body.classList.remove('on-menu', 'mode-verken', 'mode-snel'); document.body.classList.add('mode-tv');
   const tipEl = document.getElementById('ex-tip'); if (tipEl) tipEl.classList.remove('show');
-  if (pdRow) { pdRow.remove(); pdRow = null; pdDots = []; }
-  document.querySelector('.streak-bar-wrap').classList.remove('pd-active');
   document.getElementById('results-overlay').classList.remove('show');
-  document.getElementById('hdr-right-txt').textContent = 'Stoppen';
-  document.getElementById('streak-label').textContent = '';
+  document.getElementById('hdr-right-txt').textContent = 'Inleveren';
+  document.getElementById('s-c-l').textContent = 'goed'; document.getElementById('s-w-l').textContent = 'fout'; document.getElementById('s-p-l').textContent = 'open';
   const host = document.getElementById('qhost'); host.innerHTML = ''; delete host.dataset.plate;
-  tvRender(true); window.scrollTo(0, 0);
+  tvRender(true); pdBuild(); updateSummary(); updateBar(); tvSave(); window.scrollTo(0, 0);
+  // 0 hartjes: de blokkade van de tentamenpagina (vumed_stats kijkt naar een .q-block op de pagina)
+  try { window.VumedStats && window.VumedStats.refresh && window.VumedStats.refresh(); } catch (e) {}
 }
-function tvBar() {
-  const n = TV.list.length, done = Object.values(TV.st).filter(s => s.done).length;
-  document.getElementById('streak-fill').style.width = (n ? done / n * 100 : 0) + '%';
+// begrippenlijst pas laden als je Tentamenvragen opent (scheelt ~180 kB op de andere spelvormen)
+function tvLoadTerms() {
+  if (window.ANSWER_TERMS || document.getElementById('tv-terms-js') || !VAK) return;
+  const el = document.createElement('script'); el.id = 'tv-terms-js';
+  el.src = 'answer_terms/' + VAK.replace(/^arts_en_patient_/, 'arts_en_pati_nt_') + '.js?v=1';
+  el.onload = () => { TV_TERMS = null; if (MODE === 'tv') tvTerms(); };
+  document.head.appendChild(el);
 }
 const tvEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // kan de vraag gecontroleerd worden? (alles ingevuld)
@@ -1878,6 +1977,7 @@ function tvReady(q, s) {
   if (q.type === 'mc') return s.sel.length > 0;
   if (q.type === 'dd') return (s.dd || []).length === q.ans.length && q.ans.every((_, k) => s.dd[k]);
   if (q.type === 'dnd') return q.labels.every(([l]) => (s.placed || {})[l] != null);
+  if (q.type === 'open') return !!(s.txt || '').trim();
   return true;
 }
 function tvDndHtml(q, s) {
@@ -1893,44 +1993,48 @@ function tvDndHtml(q, s) {
         <div class="dnd-zone${v != null ? ' dnd-filled' : ''}${st}" data-zone="${l}">${v != null ? card(v, s.done ? (ok ? ' correct' : ' wrong') : '') : '<span class="dnd-hint">Sleep hier naartoe</span>'}
         ${s.done && !ok ? `<span class="tv-fix">${tvEsc(q.ans[l])}</span>` : ''}</div></div>`; }).join('')}</div>`;
 }
+const TV_AI = '<button class="q-num-ai" id="q-ai" title="Leg de vraag uit met AI"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>';
 function tvRender(fresh) {
   const q = TV.list[TV.cur], s = TV.st[TV.cur] || (TV.st[TV.cur] = { sel: [] }), n = TV.list.length;
+  cur = TV.cur;
   const host = document.getElementById('qhost'), L = 'ABCDEFGHIJ';
   const nextBtn = `<button class="next-btn" id="tv-next">${TV.cur === n - 1 ? 'Bekijk resultaat' : 'Volgende'}</button>`;
   const checkRow = `<div class="q-btn-row">${s.done ? nextBtn
-    : `<button class="check-btn" id="tv-check" ${tvReady(q, s) ? '' : 'disabled'}>Controleer</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
+    : `<button class="check-btn" id="tv-check" ${tvReady(q, s) ? '' : 'disabled'}>Controleer antwoord</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
   let body = '';
   if (q.type === 'mc') {
     body = `${q.need > 1 && !s.done ? `<div class="q-sub">Kies ${q.need} antwoorden.</div>` : ''}<div class="options">${q.opts.map((o, k) => {
       const sel = s.sel.includes(k); let cls = sel ? 'selected' : '';
       if (s.done) cls = o.ok ? 'correct' : sel ? 'wrong' : '';
-      return `<button class="opt-btn ${cls}" data-k="${k}" ${s.done ? 'disabled' : ''}><span class="opt-letter">${L[k]}</span><span>${o.html}</span></button>`; }).join('')}</div>${checkRow}`;
+      return `<button class="opt-btn ${cls}" data-k="${k}" ${s.done ? 'disabled' : ''}><span class="opt-letter">${L[k]}</span><span class="opt-txt">${o.html}</span></button>`; }).join('')}</div>${checkRow}`;
   } else if (q.type === 'dd') {
     body = checkRow;
   } else if (q.type === 'dnd') {
     body = `<div id="tv-dnd">${tvDndHtml(q, s)}</div>${checkRow}`;
   } else if (q.type === 'open') {
-    body = `<textarea class="open-input" id="tv-open" placeholder="Typ hier je antwoord..." ${s.show ? 'disabled' : ''}>${tvEsc(s.txt || '')}</textarea>
+    const fb = s.grading ? '<div class="open-aifeedback neutral"><span class="oaf-badge">Nakijken…</span><span class="oaf-text">De AI vergelijkt je antwoord met het modelantwoord.</span></div>'
+      : s.show ? `<div class="open-aifeedback ${s.ai === true ? 'ok' : s.ai === false ? 'bad' : 'neutral'}"><span class="oaf-badge">${s.ai === true ? 'Goed beantwoord' : s.ai === false ? 'Nog niet correct' : 'Modelantwoord'}</span>${s.fb ? `<span class="oaf-text">${tvEsc(s.fb)}</span>` : '<span class="oaf-text">Vergelijk je antwoord met het modelantwoord en beoordeel jezelf.</span>'}</div>` : '';
+    body = `<textarea class="open-input" id="tv-open" placeholder="Typ hier je antwoord..." ${s.show || s.grading ? 'disabled' : ''}>${tvEsc(s.txt || '')}</textarea>${fb}
       ${s.show ? `<div class="tv-model"><div class="open-modelans-badge">Modelantwoord</div><div class="open-modelans">${q.model}</div>${q.crit ? `<div class="open-crit">${q.crit}</div>` : ''}</div>` : ''}
       <div class="q-btn-row">${s.done ? nextBtn
         : s.show ? `<button class="skip-btn tv-no" id="tv-no">Had ik fout</button><button class="next-btn" id="tv-yes">Had ik goed</button>`
-        : `<button class="check-btn tv-show" id="tv-show">Controleer antwoord</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
+        : `<button class="check-btn" id="tv-open-check" ${tvReady(q, s) && !s.grading ? '' : 'disabled'}>${s.grading ? 'Nakijken…' : 'Controleer antwoord'}</button>${s.grading ? '' : '<button class="skip-btn" id="tv-skip">Sla over</button>'}`}</div>`;
   } else {
     body = `${q.ans ? `<div class="tv-ans ${s.show ? 'show' : ''}"><div class="tv-ans-in"><b>Antwoord</b>${q.ans}</div></div>` : ''}
       <div class="q-btn-row">${s.done ? nextBtn
         : s.show ? `<button class="skip-btn tv-no" id="tv-no">Wist ik niet</button><button class="next-btn" id="tv-yes">Wist ik</button>`
         : `<button class="check-btn tv-show" id="tv-show">Toon antwoord</button><button class="skip-btn" id="tv-skip">Sla over</button>`}</div>`;
   }
-  const self = q.type === 'open' || q.type === 'self';
-  const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : 'no'}">${s.ok ? 'Goed!' : self ? 'Volgende keer beter.'
+  const res = s.done ? `<div class="tv-res ${s.ok ? 'ok' : s.ok === false ? 'no' : 'mid'}">${s.ok ? 'Goed!' : s.ok !== false ? 'Beantwoord.' : q.type === 'open' || q.type === 'self' ? 'Volgende keer beter.'
       : q.type === 'mc' ? (q.need > 1 ? 'Niet helemaal: de goede antwoorden zijn groen.' : 'Helaas, het goede antwoord is groen.') : 'Niet helemaal: het goede antwoord staat er in het groen bij.'}
       <a href="${q.file}.html#qblock-${q.no}" target="_blank" rel="noopener">Bekijk in de toets ↗</a></div>` : '';
-  const card = `<div class="tv-card${fresh ? ' tv-in' : ''}" id="tv-card">
-      <div class="q-num">Vraag ${TV.cur + 1} van ${n} <span class="q-type">${q.src} · vraag ${q.no}</span></div>
+  // .q-block-merkje: vumed_stats toont bij 0 hartjes dezelfde blokkade als op de tentamenpagina
+  const card = `<div class="tv-card${fresh ? ' tv-in' : ''}" id="tv-card"><span class="q-block" style="display:none !important"></span>
+      <div class="q-num">Vraag ${TV.cur + 1} van ${n} <span class="q-type">${q.src} · vraag ${q.no}</span>${TV_AI}</div>
       <div class="tv-q tv-${q.type}${s.show || s.done ? ' reveal' : ''}">${q.html}</div>${body}${res}</div>`;
   host.innerHTML = `<div class="tv-wrap">${card}</div>`;
   if (q.type === 'dd') tvDdSync(q, s);
-  tvBar(); tvWire();
+  tvTerms(); tvWire();
 }
 // keuzelijstjes: gekozen waarden terugzetten en na controleren goed/fout kleuren
 function tvDdSync(q, s) {
@@ -1941,13 +2045,13 @@ function tvDdSync(q, s) {
       sel.disabled = true; const ok = s.dd[k] === q.ans[k];
       sel.classList.add(ok ? 'dd-correct' : 'dd-wrong');
       if (!ok) sel.insertAdjacentHTML('afterend', `<span class="tv-fix">${tvEsc(q.ans[k])}</span>`);
-    } else sel.onchange = () => { s.dd[k] = sel.value; const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
+    } else sel.onchange = () => { s.dd[k] = sel.value; tvSave(); const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
   });
 }
 function tvDndWire(q, s) {
   const box = document.getElementById('tv-dnd'); if (!box || s.done) return;
   s.placed = s.placed || {};
-  const redraw = () => { box.innerHTML = tvDndHtml(q, s); tvDndWire(q, s); const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
+  const redraw = () => { box.innerHTML = tvDndHtml(q, s); tvDndWire(q, s); tvSave(); const b = document.getElementById('tv-check'); if (b) b.disabled = !tvReady(q, s); };
   const from = v => Object.keys(s.placed).find(l => s.placed[l] === v);
   const put = (v, zone) => {                    // zone = letter, of null = terug naar de pool
     const old = from(v); if (old) delete s.placed[old];
@@ -1970,62 +2074,204 @@ function tvDndWire(q, s) {
 }
 function tvWire() {
   const q = TV.list[TV.cur], s = TV.st[TV.cur], $ = id => document.getElementById(id);
-  document.querySelectorAll('#tv-card .opt-btn').forEach(b => b.onclick = () => tvChoose(+b.dataset.k));
+  document.querySelectorAll('#tv-card .opt-btn').forEach(b => b.onclick = ev => { if (ev.target.closest('.gterm')) return; tvChoose(+b.dataset.k); });
   if (q.type === 'dnd') tvDndWire(q, s);
-  if ($('tv-open')) $('tv-open').oninput = e => { s.txt = e.target.value; };
+  if ($('tv-open')) $('tv-open').oninput = e => { s.txt = e.target.value; tvSave(); const b = $('tv-open-check'); if (b) b.disabled = !tvReady(q, s); };
   if ($('tv-check')) $('tv-check').onclick = tvCheck;
+  if ($('tv-open-check')) $('tv-open-check').onclick = tvOpenCheck;
   if ($('tv-skip')) $('tv-skip').onclick = () => tvGo(1);
   if ($('tv-next')) $('tv-next').onclick = () => tvGo(1);
   if ($('tv-show')) $('tv-show').onclick = () => { s.show = true; tvRender(); };
   if ($('tv-yes')) $('tv-yes').onclick = () => tvRate(true);
   if ($('tv-no')) $('tv-no').onclick = () => tvRate(false);
+  if ($('q-ai')) $('q-ai').onclick = ev => { ev.stopPropagation(); openChat(true); };
   document.querySelectorAll('#tv-card .tv-q img').forEach(im => im.onerror = () => im.remove());
 }
 function tvChoose(k) {
   const q = TV.list[TV.cur], s = TV.st[TV.cur]; if (s.done) return;
   if (q.need === 1) s.sel = [k];
   else s.sel = s.sel.includes(k) ? s.sel.filter(x => x !== k) : s.sel.concat(k);
-  tvRender();
+  tvSave(); tvRender();
 }
+// Controleer: knop kleurt groen en springt op (goed), dan pas het resultaat — zoals resolveCheckBtn op de toetspagina
 function tvCheck() {
   const q = TV.list[TV.cur], s = TV.st[TV.cur]; if (s.done || !tvReady(q, s)) return;
-  s.done = true;
-  if (q.type === 'mc') s.ok = q.opts.every((o, k) => o.ok === s.sel.includes(k));
-  else if (q.type === 'dd') s.ok = q.ans.every((a, k) => s.dd[k] === a);
-  else if (q.type === 'dnd') s.ok = q.labels.every(([l]) => s.placed[l] === q.ans[l]);
-  if (s.ok) xp += 10;
+  let ok;
+  if (q.type === 'mc') ok = q.opts.every((o, k) => o.ok === s.sel.includes(k));
+  else if (q.type === 'dd') ok = q.ans.every((a, k) => s.dd[k] === a);
+  else if (q.type === 'dnd') ok = q.labels.every(([l]) => s.placed[l] === q.ans[l]);
+  s.done = true; s.ok = ok;
   tvRender();
-  const b = document.getElementById('tv-next'); if (b && s.ok) b.classList.add('cb-correct');
+  const src = document.querySelector('#tv-card .opt-btn.correct, #tv-card .dnd-card.correct, #tv-card .dd-select.dd-correct') || document.getElementById('tv-next');
+  tvOutcome(ok ? 'ok' : 'wrong', ok ? src : null);
+  const b = document.getElementById('tv-next'); if (b && ok) b.classList.add('cb-correct');
 }
-function tvRate(ok) { const s = TV.st[TV.cur]; s.done = true; s.ok = ok; if (ok) xp += 10; tvRender(); if (!ok || TV.cur < TV.list.length - 1) setTimeout(() => { if (TV.st[TV.cur] === s) tvGo(1); }, 650); }
+// open vraag: AI kijkt na tegen het modelantwoord (zoals openreview.js); lukt dat niet, dan zelf beoordelen
+async function tvOpenCheck() {
+  const q = TV.list[TV.cur], s = TV.st[TV.cur], here = TV.cur; if (s.done || s.grading || !tvReady(q, s)) return;
+  s.grading = true; tvRender();
+  const v = await tvGrade(q, s.txt.trim());
+  s.grading = false; s.show = true;
+  if (v) { s.ai = v.correct; s.fb = v.feedback; s.done = true; s.ok = v.correct; }
+  if (TV.cur !== here || MODE !== 'tv') { tvSave(); return; }
+  tvRender();
+  if (v) { tvOutcome(v.correct ? 'ok' : 'wrong', v.correct ? document.querySelector('#tv-card .open-aifeedback') : null); const b = document.getElementById('tv-next'); if (b && v.correct) b.classList.add('cb-correct'); }
+  else tvSave();
+}
+function tvGrade(q, student) {
+  const key = window.OPENAI_API_KEY || '', strip = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.trim(); };
+  if (!key || !navigator.onLine || !q.model) return Promise.resolve(null);
+  const sys = 'Je bent een eerlijke maar nauwkeurige examinator geneeskunde aan een Nederlandse universiteit. Je beoordeelt of het antwoord van een student op een open tentamenvraag inhoudelijk correct is, vergeleken met het officiële modelantwoord. Wees soepel op formulering, spelling en volgorde, maar streng op medische inhoud: alle kernpunten van het modelantwoord moeten aanwezig zijn. Antwoord UITSLUITEND met JSON in de vorm {"correct": true/false, "feedback": "<1 tot 2 korte zinnen in het Nederlands>"}. In feedback: bij fout benoem je kort wat ontbreekt of niet klopt; bij goed een korte bevestiging.';
+  const user = 'VRAAG:\n' + strip(q.html) + '\n\nOFFICIEEL MODELANTWOORD:\n' + strip(q.model) + (q.crit ? '\n\nBEOORDELINGSCRITERIA:\n' + strip(q.crit) : '') + '\n\nANTWOORD VAN DE STUDENT:\n' + student + '\n\nBeoordeel het studentantwoord.';
+  return fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({ model: 'gpt-4o-mini', temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
+  }).then(r => r.ok ? r.json() : null).then(j => {
+    const c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (!c) return null;
+    const p = JSON.parse(c); return { correct: !!p.correct, feedback: String(p.feedback || '') };
+  }).catch(() => null);
+}
+// zelf beoordelen (open vraag zonder AI-oordeel): telt als deelname, kost geen hartje — net als op de toetspagina
+function tvRate(ok) {
+  const q = TV.list[TV.cur], s = TV.st[TV.cur]; s.done = true; s.ok = ok; tvRender();
+  if (q.type === 'open') tvOutcome('other'); else tvOutcome(ok ? 'ok' : 'wrong', ok ? document.getElementById('tv-next') : null);
+}
 function tvGo(d) {
-  const n = TV.list.length, next = TV.cur + d;
-  if (next >= n) { tvResults(); return; }
-  TV.cur = Math.max(0, next); tvRender(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+  const n = TV.list.length; let next = TV.cur + d;
+  if (next >= n) {
+    const open = TV.list.findIndex((_, k) => !(TV.st[k] && TV.st[k].done));   // eerst nog openstaande (overgeslagen) vragen
+    if (open === -1) { tvResults(); return; }
+    next = open;
+  }
+  tvJump(next);
+}
+function tvJump(i) {
+  if (i === TV.cur && document.getElementById('tv-card')) return;
+  const card = document.getElementById('tv-card');
+  TV.cur = Math.max(0, Math.min(TV.list.length - 1, i)); tvSave();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const show = () => { tvRender(true); if (document.body.classList.contains('chat-open')) openChat(); };
+  if (card) { card.classList.add('tv-leave'); setTimeout(show, 200); } else show();
 }
 function tvKey(e) {
   if (e.target.closest && e.target.closest('input, textarea, select')) return;
   const q = TV.list[TV.cur], s = TV.st[TV.cur] || {}, selfQ = q.type === 'self' || q.type === 'open';
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
-    if (s.done) tvGo(1); else if (!selfQ) tvCheck(); else if (!s.show) { s.show = true; tvRender(); } else if (e.key === 'Enter') tvRate(true);
+    if (s.done) tvGo(1); else if (!selfQ) tvCheck(); else if (q.type === 'open' && !s.show) tvOpenCheck(); else if (!s.show) { s.show = true; tvRender(); } else if (e.key === 'Enter') tvRate(true);
     return;
   }
   if (q.type === 'mc' && !s.done) { const k = 'abcdefghij'.indexOf(e.key.toLowerCase()); if (k >= 0 && k < q.opts.length) tvChoose(k); }
   else if (selfQ && s.show && !s.done) { if (e.key === '1' || e.key === 'ArrowLeft') tvRate(false); if (e.key === '2' || e.key === 'ArrowRight') tvRate(true); }
 }
+// AI-uitleg: de vraag (met antwoord als je hem al gemaakt hebt) als context, en de afbeelding erbij
+function tvContext() {
+  const q = TV.list[TV.cur], s = TV.st[TV.cur] || {}, strip = h => { const d = document.createElement('div'); d.innerHTML = h.replace(/<select[\s\S]*?<\/select>/g, ' ___ '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const L = 'ABCDEFGHIJ', lines = [`Oude tentamenvraag anatomie (${q.src}, vraag ${q.no}).`, 'Vraag: ' + strip(q.html)];
+  if (q.type === 'mc') q.opts.forEach((o, k) => lines.push(`${L[k]}. ${strip(o.html)}`));
+  if (q.type === 'dnd') { lines.push('Koppel: ' + q.labels.map(([, lab]) => strip(lab)).join(' | ')); lines.push('Opties: ' + q.opts.join(', ')); }
+  if (!s.done && !s.show) { lines.push('Status: nog niet beantwoord (geef het antwoord niet weg).'); return lines.join('\n'); }
+  if (q.type === 'mc') lines.push(`Juist: ${q.opts.map((o, k) => o.ok ? L[k] : '').filter(Boolean).join(', ')}. Gekozen: ${(s.sel || []).map(k => L[k]).join(', ') || '-'}.`);
+  if (q.type === 'dd') lines.push(`Juist: ${q.ans.join(' / ')}. Gekozen: ${(s.dd || []).join(' / ')}.`);
+  if (q.type === 'dnd') lines.push('Juist: ' + q.labels.map(([l, lab]) => `${strip(lab)} = ${q.ans[l]}`).join('; ') + '. Gekozen: ' + q.labels.map(([l, lab]) => `${strip(lab)} = ${(s.placed || {})[l] || '-'}`).join('; ') + '.');
+  if (q.type === 'open') lines.push(`Modelantwoord: ${strip(q.model)}. Antwoord student: ${s.txt || '-'}.`);
+  lines.push(`Status: beantwoord, ${s.ok ? 'GOED' : s.ok === false ? 'FOUT' : 'zelf beoordeeld'}.`);
+  return lines.join('\n');
+}
+function tvImgDataUrl() {
+  try {
+    const im = document.querySelector('#tv-card .tv-q img'); if (!im || !im.naturalWidth) return null;
+    const c = document.createElement('canvas'), k = Math.min(1, 1100 / im.naturalWidth); c.width = im.naturalWidth * k; c.height = im.naturalHeight * k;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.85);
+  } catch (e) { return null; }
+}
+/* Begrippenlijst (answer_terms/<vak>.js, dezelfde als op de tentamenpagina): onderstreepte termen, hover = korte uitleg, klik = paneel */
+let TV_TERMS = null;
+function tvTermRe() {
+  if (TV_TERMS !== null) return TV_TERMS;
+  const G = window.ANSWER_TERMS; if (!G) return (TV_TERMS = false);
+  const pairs = [];
+  Object.keys(G).forEach(k => (G[k].match ? G[k].match.split('|') : [k]).forEach(p => { p = p.trim(); if (p) pairs.push([k, p, !!G[k].option_only]); }));
+  pairs.sort((a, b) => b[1].length - a[1].length);
+  const mk = list => list.length ? new RegExp('(?<![\\wÀ-ÿ])(' + list.map(p => p[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\wÀ-ÿ])', 'gi') : null;
+  const key = {}; pairs.forEach(p => { key[p[1].toLowerCase()] = p[0]; });
+  return (TV_TERMS = { text: mk(pairs.filter(p => !p[2])), all: mk(pairs), key });
+}
+function tvWrap(root, re, T) {
+  if (!root || !re) return;
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walk.nextNode()) { const n = walk.currentNode; if (!n.parentNode.closest('select, option, .gterm, .opt-letter, button.q-num-ai')) nodes.push(n); }
+  nodes.forEach(node => {
+    const t = node.textContent; re.lastIndex = 0; if (!re.test(t)) return; re.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let last = 0, m;
+    while ((m = re.exec(t))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      const sp = document.createElement('span'); sp.className = 'gterm'; sp.dataset.term = T.key[m[1].toLowerCase()] || m[1].toLowerCase(); sp.textContent = m[1];
+      frag.appendChild(sp); last = re.lastIndex;
+    }
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+function tvTerms() {
+  const T = tvTermRe(); if (!T) return;
+  const s = TV.st[TV.cur] || {};
+  document.querySelectorAll('#tv-card .tv-q .q-text, #tv-card .tv-q .q-context, #tv-card .tv-q .q-question, #tv-card .tv-q .q-dropdown-sentence').forEach(el => tvWrap(el, T.text, T));
+  // na het antwoorden ook in de antwoorden (dan verraadt het niets meer)
+  if (s.done) document.querySelectorAll('#tv-card .opt-txt, #tv-card .dnd-label, #tv-card .dnd-card, #tv-card .tv-fix').forEach(el => tvWrap(el, T.all, T));
+}
+let _gImgs = [], _gIdx = 0;
+function gShow(i) {
+  const img = document.getElementById('g-img'), nav = document.getElementById('g-img-nav'); _gIdx = i;
+  if (!_gImgs.length) { img.style.display = 'none'; nav.style.display = 'none'; return; }
+  img.src = _gImgs[i]; img.style.display = 'block'; img.onerror = () => { img.style.display = 'none'; };
+  nav.style.display = _gImgs.length > 1 ? 'flex' : 'none'; document.getElementById('g-img-counter').textContent = (i + 1) + ' / ' + _gImgs.length;
+}
+function gWiki(title) {
+  const nl = /^nl:/.test(title), t = nl ? title.slice(3) : title;
+  return fetch((nl ? 'https://nl.wikipedia.org' : 'https://en.wikipedia.org') + '/api/rest_v1/page/summary/' + encodeURIComponent(t))
+    .then(r => r.json()).then(d => d.thumbnail && d.thumbnail.source || null).catch(() => null);
+}
+function openGlossary(k) {
+  const e = (window.ANSWER_TERMS || {})[k]; if (!e) return;
+  document.getElementById('g-tip').classList.remove('show');
+  document.getElementById('g-title').textContent = e.title || k;
+  const def = document.getElementById('g-def'), d = e.definition || '(Geen definitie beschikbaar.)';
+  if (d.indexOf('<') >= 0) def.innerHTML = d; else def.textContent = d;
+  _gImgs = []; gShow(0);
+  if (e.image_url) { _gImgs = [e.image_url]; gShow(0); }
+  else { const ts = e.wiki_titles || (e.wiki_title ? [e.wiki_title] : []); if (ts.length) Promise.all(ts.map(gWiki)).then(u => { if (document.getElementById('g-title').textContent !== (e.title || k)) return; _gImgs = u.filter(Boolean); gShow(0); }); }
+  closeChat(); document.body.classList.add('g-open'); document.getElementById('g-panel').classList.add('open');
+}
+function closeGlossary() { document.body.classList.remove('g-open'); const p = document.getElementById('g-panel'); if (p) p.classList.remove('open'); }
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest && e.target.closest('.gterm'); if (!el) return;
+  const en = (window.ANSWER_TERMS || {})[el.dataset.term]; if (!en) return;
+  const tip = document.getElementById('g-tip'), r = el.getBoundingClientRect();
+  tip.textContent = en.short || (en.definition || '').replace(/<[^>]+>/g, '').slice(0, 88) + '…';
+  tip.style.left = Math.max(8, Math.min(r.left, innerWidth - 310)) + 'px'; tip.style.top = (r.bottom + 8) + 'px'; tip.classList.add('show');
+});
+document.addEventListener('mouseout', e => { if (e.target.closest && e.target.closest('.gterm')) document.getElementById('g-tip').classList.remove('show'); });
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('.gterm');
+  if (el) { e.stopPropagation(); e.preventDefault(); openGlossary(el.dataset.term); return; }
+  if (document.body.classList.contains('g-open') && !document.getElementById('g-panel').contains(e.target)) closeGlossary();
+}, true);
 function tvResults() {
-  // tussentijds stoppen: alleen de vragen die je gezien hebt tellen mee
-  const all = TV.list.length, vals = TV.list.map((q, k) => ({ q, s: TV.st[k] || {} })).slice(0, TV.cur + 1);
-  const c = vals.filter(v => v.s.done && v.s.ok).length, w = vals.filter(v => v.s.done && !v.s.ok).length, n = vals.length;
-  const pct = n ? Math.round(c / n * 100) : 0, wrong = vals.filter(v => !(v.s.done && v.s.ok)).map(v => v.q);
-  const title = pct >= 80 ? 'Sterk gedaan!' : pct >= 55 ? 'Goed bezig' : 'Nog even oefenen';
+  closeChat(); closeGlossary();
+  const all = TV.list.length, vals = TV.list.map((q, k) => ({ q, s: TV.st[k] || {}, k }));
+  const done = vals.filter(v => v.s.done), c = done.filter(v => v.s.ok).length, w = done.filter(v => v.s.ok === false).length, o = done.length - c - w;
+  const n = done.length, open = all - n, pct = n ? Math.round(c / n * 100) : 0;
+  const wrong = done.filter(v => !v.s.ok).map(v => v.q);
+  if (!open) tvClear(); else tvSave();
+  const title = !n ? 'Nog niets beantwoord' : pct >= 80 ? 'Sterk gedaan!' : pct >= 55 ? 'Goed bezig' : 'Nog even oefenen';
   const rc = pct >= 80 ? '#58CC02' : pct >= 55 ? '#FFC800' : '#FF4B4B';
   document.getElementById('results').innerHTML = `
     <div class="res-glow" style="--rc:${rc}"></div>
     <div class="res-eyebrow">Anatomie · ${VAK_NAMES[VAK] || 'Alle platen'}</div>
     <div class="results-title">${title}</div>
-    <div class="results-sub">Tentamenvragen · ${n < all ? `${n} van de ${all}` : n} ${n === 1 && n === all ? 'vraag' : 'vragen'} uit oude tentamens${n - c - w ? ` · ${n - c - w} overgeslagen` : ''}</div>
+    <div class="results-sub">Tentamenvragen · ${n} van de ${all} ${all === 1 ? 'vraag' : 'vragen'} beantwoord${o ? ` · ${o} zelf beoordeeld` : ''}${open ? ` · ${open} nog open` : ''}</div>
     <div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><div class="score-num">${c}</div><div class="score-den">van ${n}</div></div></div>
     <div class="results-stats">
       <div class="stat-card stat-correct"><div class="stat-n">${c}</div><div class="stat-lbl">Goed</div></div>
@@ -2033,15 +2279,19 @@ function tvResults() {
       <div class="stat-card stat-xp"><div class="stat-n">${xp}</div><div class="stat-lbl">XP</div></div>
     </div>
     <div class="results-actions">
-      ${wrong.length && (wrong.length < n || n < all) ? `<button class="btn-retry-wrong" id="retry-wrong">Doe deze ${wrong.length} ${wrong.length === 1 ? 'vraag' : 'vragen'} opnieuw</button>` : ''}
+      ${open ? `<button class="btn-retry-wrong" id="tv-resume">Ga verder (nog ${open} ${open === 1 ? 'vraag' : 'vragen'})</button>` : ''}
+      ${wrong.length ? `<button class="${open ? 'btn-back-exam' : 'btn-retry-wrong'}" id="retry-wrong">Doe de ${wrong.length} ${wrong.length === 1 ? 'foute vraag' : 'foute vragen'} opnieuw</button>` : ''}
       <button class="btn-back-exam" id="retry-all">Opnieuw (andere volgorde)</button>
       <button class="btn-back-exam" id="to-menu">Terug naar het menu</button>
     </div>`;
   document.getElementById('results-overlay').classList.add('show');
+  if (n) tvSnd(pct >= 55 ? 'sound_tadaa.mp3' : 'sound_glitter.mp3');
   resAnimate(rc, pct);
-  const rw = document.getElementById('retry-wrong'); if (rw) rw.onclick = () => { xp = 0; startTV(shuffle(wrong)); };
-  document.getElementById('retry-all').onclick = () => { xp = 0; startTV(); };
-  document.getElementById('to-menu').onclick = () => { document.body.classList.remove('mode-tv'); backHome(); };
+  const $ = id => document.getElementById(id);
+  if ($('tv-resume')) $('tv-resume').onclick = () => { document.getElementById('results-overlay').classList.remove('show'); const k = TV.list.findIndex((_, i) => !(TV.st[i] && TV.st[i].done)); tvJump(k < 0 ? 0 : k); };
+  if ($('retry-wrong')) $('retry-wrong').onclick = () => { tvClear(); startTV(shuffle(wrong)); };
+  $('retry-all').onclick = () => { tvClear(); startTV(); };
+  $('to-menu').onclick = () => { document.body.classList.remove('mode-tv'); backHome(); };
 }
 function backHome() { document.body.classList.remove('mode-tv'); if (EX.home) startExplore(EX.list); else showMenu(); }
 const atCur = () => EX.all.find(e => e.key === EX.key);
@@ -2638,6 +2888,7 @@ function mdToHtml(md) {
   return s.split(/\n{2,}/).map(b => { b = b.trim(); if (!b) return ''; return /^<(h[3-4]|ul|ol|hr|li)/.test(b) ? b : '<p>' + b.replace(/\n/g, '<br>') + '</p>'; }).join('\n');
 }
 function questionContext() {
+  if (MODE === 'tv') return tvContext();
   const q = Q[cur], st = state[cur] || {}, it = q.it;
   const lines = [`Plaat: ${PLATE.ctx}. Genummerde structuren 1–${ITEMS.length}.` + (ITEMS.some(a => ITEMS.some(b => a !== b && same(a, b))) ? ' Sommige structuren zijn twee keer genummerd (links en rechts).' : '')];
   if (q.type === 'mc') {
@@ -2660,6 +2911,7 @@ function questionContext() {
 }
 // plaat + gekleurde laag als één afbeelding, zodat het model mee kan kijken (werkt alleen same-origin, dus op vumed.nl)
 function plateDataUrl() {
+  if (MODE === 'tv') return tvImgDataUrl();
   try {
     const base = document.querySelector('#imgbox > img'); if (!base || !base.naturalWidth) return null;
     const c = document.createElement('canvas'); c.width = base.naturalWidth; c.height = base.naturalHeight;
@@ -2674,7 +2926,8 @@ function plateDataUrl() {
 }
 function setSuggestions() {
   const st = state[cur] || {}, box = document.getElementById('chat-suggest');
-  const sug = st.done ? ['Waarom is dit het antwoord?', 'Wat hecht hier aan?', 'Geef een ezelsbruggetje'] : ['Geef me een hint', 'Hoe oriënteer ik me op deze plaat?'];
+  const sug = MODE === 'tv' ? (st.done || st.show ? ['Waarom is dit het antwoord?', 'Leg de anatomie hier uit', 'Geef een ezelsbruggetje'] : ['Geef me een hint', 'Wat wordt hier gevraagd?'])
+    : st.done ? ['Waarom is dit het antwoord?', 'Wat hecht hier aan?', 'Geef een ezelsbruggetje'] : ['Geef me een hint', 'Hoe oriënteer ik me op deze plaat?'];
   box.innerHTML = sug.map(t => `<button>${t}</button>`).join('');
   box.querySelectorAll('button').forEach(b => b.onclick = () => { box.innerHTML = ''; sendMsg(b.textContent); });
 }
