@@ -2013,8 +2013,8 @@ function loadHubChrome() {
   // geen hub-rondleiding op deze pagina; in-/uitgeklapte zijbalk wordt onthouden (zelfde als tentamenpagina)
   // Bij het laden (Bekijken opent direct): synchroon via document.write, zodat de zijbalk er bij de eerste
   // weergave al staat en stil blijft tijdens de schuifovergang vanaf de tentamenpagina (paginaschuif.js).
-  if (document.readyState === 'loading') { document.write('<script src="navbar.js?v=58"><\/script><script src="bg-decor.js?v=4"><\/script><script>window.vumedNavNu && vumedNavNu();<\/script>'); return; }
-  ['navbar.js?v=58', 'bg-decor.js?v=4'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
+  if (document.readyState === 'loading') { document.write('<script src="navbar.js?v=59"><\/script><script src="bg-decor.js?v=4"><\/script><script>window.vumedNavNu && vumedNavNu();<\/script>'); return; }
+  ['navbar.js?v=59', 'bg-decor.js?v=4'].forEach(src => { const sc = document.createElement('script'); sc.src = src; document.head.appendChild(sc); });
 }
 function startExplore(list) {
   loadHubChrome();
