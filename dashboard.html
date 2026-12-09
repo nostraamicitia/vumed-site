@@ -113,7 +113,13 @@
     html.dark .yr-bar { background: #1C1C1E; box-shadow: 0 0 0 100vmax #1C1C1E; }
     /* Zachte fade onder de balk: wat eronder schuift vervaagt i.p.v. een harde
        rand. clip-path laat 26px onder de balk door voor de fade. */
-    .yr-bar { clip-path: inset(0 -100vmax -26px); }
+    .yr-bar { clip-path: inset(0 -100vmax -26px); box-shadow: none; }
+    html.dark .yr-bar { box-shadow: none; }
+    /* Zijwaartse band (vervangt de 100vmax box-shadow, die ook omlaag lekte en
+       dan een harde witte strook over de fade gaf). */
+    .yr-bar::before { content: ''; position: absolute; top: 0; bottom: 0; left: -100vmax; right: -100vmax;
+      background: #fff; z-index: -1; pointer-events: none; }
+    html.dark .yr-bar::before { background: #1C1C1E; }
     .yr-bar::after { content: ''; position: absolute; left: -100vmax; right: -100vmax; top: 100%;
       height: 24px; pointer-events: none; opacity: 0; transition: opacity .2s ease;
       background: linear-gradient(to bottom, #fff, rgba(255,255,255,0)); }
