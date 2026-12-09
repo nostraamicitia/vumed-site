@@ -111,6 +111,14 @@
       padding: 48px 0 14px; background: #fff;
       box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
     html.dark .yr-bar { background: #1C1C1E; box-shadow: 0 0 0 100vmax #1C1C1E; }
+    /* Zachte fade onder de balk: wat eronder schuift vervaagt i.p.v. een harde
+       rand. clip-path laat 26px onder de balk door voor de fade. */
+    .yr-bar { clip-path: inset(0 -100vmax -26px); }
+    .yr-bar::after { content: ''; position: absolute; left: -100vmax; right: -100vmax; top: 100%;
+      height: 24px; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+      background: linear-gradient(to bottom, #fff, rgba(255,255,255,0)); }
+    html.dark .yr-bar::after { background: linear-gradient(to bottom, #1C1C1E, rgba(28,28,30,0)); }
+    html.hdr-scrolled .yr-bar::after { opacity: 1; }
     @media (min-width: 900px) { html.vumed-guest .yr-bar { margin-top: -14px; padding-top: 14px; } }
     .yr-nav { display: flex; justify-content: center; gap: 4px; width: fit-content;
       margin: 0 auto; padding: 5px; border-radius: 999px; background: #F2F2F7; }
@@ -2627,6 +2635,19 @@ async function refreshAuthState() {
       setTimeout(function () { reset(np); animating = false; }, 340);
     }, 200);
   }
+})();
+</script>
+<script>
+/* Zachte fade onder de jaar-balk: alleen zichtbaar zodra er iets onder schuift. */
+(function () {
+  function onScroll(e) {
+    var t = e.target === document ? document.scrollingElement : e.target;
+    if (!t || typeof t.scrollTop !== 'number') return;
+    var bar = document.querySelector('.yr-bar, header');
+    if (bar && t !== document.scrollingElement && !t.contains(bar)) return;   // alleen de pagina-scroller
+    document.documentElement.classList.toggle('hdr-scrolled', t.scrollTop > 4);
+  }
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
 })();
 </script>
 </body>

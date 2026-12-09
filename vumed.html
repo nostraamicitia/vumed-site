@@ -195,6 +195,13 @@
       section.yr-wait .subject-card { opacity: 1 !important; }
     }
 
+    /* Zachte fade onder de sticky jaar-header (alleen na scrollen, zie script). */
+    header::after { content: ''; position: absolute; left: 0; right: 0; top: 100%;
+      height: 24px; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+      background: linear-gradient(to bottom, #fff, rgba(255,255,255,0)); }
+    html.dark header::after { background: linear-gradient(to bottom, #1C1C1E, rgba(28,28,30,0)); }
+    html.hdr-scrolled header::after { opacity: 1; }
+
     /* ── Page content fade-in ── */
     .page-content {
       animation: fadeInUp 0.36s cubic-bezier(0.25,0.46,0.45,0.94) both;
@@ -5097,6 +5104,19 @@ function App() {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+<script>
+/* Zachte fade onder de jaar-balk: alleen zichtbaar zodra er iets onder schuift. */
+(function () {
+  function onScroll(e) {
+    var t = e.target === document ? document.scrollingElement : e.target;
+    if (!t || typeof t.scrollTop !== 'number') return;
+    var bar = document.querySelector('.yr-bar, header');
+    if (bar && t !== document.scrollingElement && !t.contains(bar)) return;   // alleen de pagina-scroller
+    document.documentElement.classList.toggle('hdr-scrolled', t.scrollTop > 4);
+  }
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
 })();
 </script>
 </body>
