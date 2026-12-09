@@ -52,7 +52,7 @@
     .page { max-width: 900px; margin: 0 auto; padding: 62px 32px 90px; }
     /* Guests (no stats bar): pills up top, level with the Inloggen button —
        same spot as on the tentamenpagina (pills y=14, button y≈16). */
-    @media (min-width: 769px) { html.vumed-guest .page { padding-top: 14px; } }
+    @media (min-width: 900px) { html.vumed-guest .page { padding-top: 14px; } }
 
     .loading { padding: 80px 20px; text-align: center; color: #8E8E93; font-size: 16px; }
 
@@ -97,6 +97,9 @@
     .dash-auth:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 6px 18px rgba(28,176,246,0.36); }
     .dash-auth:active { transform: translateY(2px); border-bottom-width: 1px; box-shadow: 0 2px 6px rgba(28,176,246,0.25); }
     @media (max-width: 768px) { .dash-auth { top: 6px; right: 12px; padding: 8px 17px; font-size: 14px; } }
+    /* 769–899px: naast de pilletjes is geen plek — de knop viel over "Jaar 3".
+       Dan net als op de telefoon: knop bovenin, pilletjes eronder. */
+    @media (min-width: 769px) and (max-width: 899px) { .dash-auth { top: 6px; right: 12px; } }
 
     /* ── Studiejaar-toggle: segmented pills (same design as the tentamenpagina) ── */
     /* Sticky white band behind the pills, like the tentamenpagina's header:
@@ -108,7 +111,7 @@
       padding: 48px 0 14px; background: #fff;
       box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
     html.dark .yr-bar { background: #1C1C1E; box-shadow: 0 0 0 100vmax #1C1C1E; }
-    @media (min-width: 769px) { html.vumed-guest .yr-bar { margin-top: -14px; padding-top: 14px; } }
+    @media (min-width: 900px) { html.vumed-guest .yr-bar { margin-top: -14px; padding-top: 14px; } }
     .yr-nav { display: flex; justify-content: center; gap: 4px; width: fit-content;
       margin: 0 auto; padding: 5px; border-radius: 999px; background: #F2F2F7; }
     html.dark .yr-nav { background: #2C2C2E; }

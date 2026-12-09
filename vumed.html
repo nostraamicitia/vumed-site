@@ -49,9 +49,14 @@
     /* Guests (no stats bar): lift the year pills to the top and shrink the
        header, so the Inloggen button and pills share one compact row. Desktop
        only — on phones the button sits above the pills (see mobile block). */
-    @media (min-width: 769px) {
+    @media (min-width: 900px) {
       html.vumed-guest header > div { height: 76px !important; }
       html.vumed-guest .yr-tabs { top: 14px !important; }
+    }
+    /* 769–899px: naast de pilletjes is geen plek — de knop viel over "Jaar 3".
+       Dan net als op de telefoon: knop bovenin, pilletjes eronder. */
+    @media (min-width: 769px) and (max-width: 899px) {
+      .auth-area { top: 6px !important; right: 12px !important; }
     }
     body {
       font-family: 'Nunito', 'Varela Round', 'Arial Rounded MT Bold', Arial, sans-serif;
