@@ -21,7 +21,7 @@
   <script src="supabase_config.js"></script>
   <script src="supabase-js.min.js"></script>
   <link rel="expect" href="#vm-weergave" blocking="render">
-  <script src="navbar.js?v=60" data-active="tentamens"></script>
+  <script src="navbar.js?v=61" data-active="tentamens"></script>
   <script src="paginaschuif.js?v=3" data-kant="links"></script>
   <script src="bg-decor.js?v=4"></script>
   <script src="gift_modal.js?v=30"></script>
@@ -55,10 +55,6 @@
     }
     /* 769–899px: naast de pilletjes is geen plek — de knop viel over "Jaar 3".
        Dan net als op de telefoon: knop bovenin, pilletjes eronder. */
-    /* Ingelogd + breed genoeg: vumed_stats.js zet de stats rechtsboven
-       (html.vs-row) → pilletjes ook naar boven, header net zo dun als bij gasten. */
-    html.vs-row header > div { height: 76px !important; }
-    html.vs-row .yr-tabs { top: 14px !important; }
     @media (min-width: 769px) and (max-width: 899px) {
       .auth-area { top: 6px !important; right: 12px !important; }
       .auth-primary { padding: 8px 17px !important; font-size: 14px !important; }

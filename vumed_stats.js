@@ -996,7 +996,6 @@
       '<div class="vs-pill vs-xp" title="XP">' + IC.bolt + '<span class="vs-num">' + nf(state.xp) + '</span></div>';
     var slot = bar.querySelector('.vs-flameslot');
     if (slot) slot.appendChild(flameNode());   // persistent node — lottie survives repaints
-    try { repositionBar(); } catch (e) {}
   }
   /* Tooltip van de streak-pill: bevroren toestand eerst, dan wat er nog in
      voorraad is. */
@@ -1042,43 +1041,13 @@
         || document.querySelector('#root main')
         || document.getElementById('root');
   }
-  /* Desktop: dock the bar top-RIGHT of the content column, level with the
-     year pills (html.vs-row → pages lift the pills to the top and shrink their
-     header). Only when it clears the centred pills; otherwise (phone / narrow
-     window) fall back to centred above the pills (html.vs-stack). */
-  function setRowMode(on) {
-    var h = document.documentElement;
-    h.classList.toggle('vs-row', on);
-    h.classList.toggle('vs-stack', !on);
-  }
   function repositionBar() {
     if (!bar || bar.classList.contains('vs-inbar')) return;   // exam pages dock in the header
     var el = contentEl(); if (!el) return;
     var r = el.getBoundingClientRect();
     if (r.width < 1) return;
-    // Rechterrand van het scherm (zelfde plek als de Inloggen-knop); een open
-    // rechterpaneel (questpaneel tentamens) schuift de balk ernaast.
-    var right = 16;
-    var qp = document.querySelector('.quest-panel');
-    if (qp) { var q = qp.getBoundingClientRect(); if (q.width > 0 && q.left < window.innerWidth) right = Math.round(window.innerWidth - q.left + 16); }
-    var nav = document.querySelector('.yr-nav, .yr-tabs');
-    var fits = window.innerWidth > 768;
-    if (fits && nav) {
-      var n = nav.getBoundingClientRect();
-      fits = (window.innerWidth - right - bar.offsetWidth) > n.right + 12;
-    }
-    setRowMode(fits);
-    if (fits) {
-      bar.style.left = 'auto';
-      bar.style.right = right + 'px';
-      bar.style.top = '14px';
-      bar.style.transform = 'none';
-    } else {
-      bar.style.right = 'auto';
-      bar.style.top = '';
-      bar.style.left = Math.round(r.left + r.width / 2) + 'px';
-      bar.style.transform = 'translateX(-50%)';
-    }
+    bar.style.left = Math.round(r.left + r.width / 2) + 'px';
+    bar.style.transform = 'translateX(-50%)';
   }
   var _followT = 0;
   function followBar() {
