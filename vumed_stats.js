@@ -1056,7 +1056,11 @@
     var el = contentEl(); if (!el) return;
     var r = el.getBoundingClientRect();
     if (r.width < 1) return;
-    var right = Math.max(16, Math.round(window.innerWidth - r.right + 16));
+    // Rechterrand van het scherm (zelfde plek als de Inloggen-knop); een open
+    // rechterpaneel (questpaneel tentamens) schuift de balk ernaast.
+    var right = 16;
+    var qp = document.querySelector('.quest-panel');
+    if (qp) { var q = qp.getBoundingClientRect(); if (q.width > 0 && q.left < window.innerWidth) right = Math.round(window.innerWidth - q.left + 16); }
     var nav = document.querySelector('.yr-nav, .yr-tabs');
     var fits = window.innerWidth > 768;
     if (fits && nav) {
