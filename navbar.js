@@ -400,7 +400,7 @@
     try {
       if (!window.VUMED_STATS_OFF && !window.VumedStats && !document.querySelector('script[data-vumed-stats]')) {
         var ss = document.createElement('script');
-        ss.src = 'vumed_stats.js?v=29'; ss.async = true; ss.setAttribute('data-vumed-stats', '1');
+        ss.src = 'vumed_stats.js?v=33'; ss.async = true; ss.setAttribute('data-vumed-stats', '1');
         (document.head || document.documentElement).appendChild(ss);
       }
     } catch (e) {}
@@ -447,10 +447,15 @@
     }).catch(function () {});
   }
 
+  // Eén keer injecteren. vumedNavNu() mag een pagina onderaan <body> zelf aanroepen, zodat de zijbalk
+  // er al staat bij de eerste weergave (nodig voor de schuifovergang van paginaschuif.js).
+  var _injected = false;
+  function injectOnce() { if (_injected) return; _injected = true; inject(); }
+  window.vumedNavNu = injectOnce;
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inject);
+    document.addEventListener('DOMContentLoaded', injectOnce);
   } else {
-    inject();
+    injectOnce();
   }
 
   /* ── 4b. Rondleiding (coach marks) ──────────────────────────────────────
@@ -466,7 +471,7 @@
       if (localStorage.getItem('vumed_tut_off') === '1' &&
           location.search.indexOf('tutorial=') === -1) return;              // niets te doen → niets laden
       var s = document.createElement('script');
-      s.src = 'tutorial.js?v=7'; s.async = true; s.setAttribute('data-vumed-tut', '1');
+      s.src = 'tutorial.js?v=8'; s.async = true; s.setAttribute('data-vumed-tut', '1');
       (document.head || document.documentElement).appendChild(s);
     } catch (e) {}
   })();

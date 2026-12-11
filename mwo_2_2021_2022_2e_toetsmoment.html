@@ -426,7 +426,7 @@ body.chat-open .exam-main { margin-left: 368px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(60,60,67,0.20); border-radius: 999px; }
 </style>
-<script src="ui_boot.js?v=3"></script>
+<script src="ui_boot.js?v=5"></script>
 </head>
 <body>
 
@@ -1827,9 +1827,7 @@ async function showResults() {
     try {
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) {
-        await sb.from('exam_completions')
-          .upsert({ user_id: session.user.id, exam_key: EXAM_KEY, score_pct: pct },
-                  { onConflict: 'user_id,exam_key' });
+        // exam_completions schrijft progressdots.js (_saveCompletion) voor alle tentamenpagina's.
       }
     } catch(e) {}
   }
@@ -2438,7 +2436,7 @@ function closeResetModal()  { document.getElementById('reset-modal').classList.r
 })();
 </script>
 <script src="answer_terms/mwo_2.js?v=2e58f05d"></script>
-<script src="progressdots.js?v=87"></script>
+<script src="progressdots.js?v=92"></script>
 <script src="openreview.js?v=3"></script>
 <script>
 /* ── VUMED_IMG_ZOOM v1: klik een inhoud-afbeelding (histologie/x-ray) → smooth

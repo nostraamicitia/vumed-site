@@ -36,7 +36,7 @@
   <script src="supabase_config.js"></script>
   <script src="supabase-js.min.js"></script>
   <script src="auth_gate.js?v=14"></script>
-  <script src="navbar.js?v=55" data-active="dashboard"></script>
+  <script src="navbar.js?v=61" data-active="dashboard"></script>
   <script src="bg-decor.js?v=4"></script>
   <script src="gift_modal.js?v=30"></script>
   <style>
@@ -50,6 +50,9 @@
     html.dark body { background: #1C1C1E; color: #EBEBF0; }
     .main-content { flex: 1; overflow-y: auto; }
     .page { max-width: 900px; margin: 0 auto; padding: 62px 32px 90px; }
+    /* Guests (no stats bar): pills up top, level with the Inloggen button —
+       same spot as on the tentamenpagina (pills y=14, button y≈16). */
+    @media (min-width: 900px) { html.vumed-guest .page { padding-top: 14px; } }
 
     .loading { padding: 80px 20px; text-align: center; color: #8E8E93; font-size: 16px; }
 
@@ -82,20 +85,49 @@
        place). Each is hidden in the other state, so they never overlap. */
     html.vumed-guest #vumed-stats { display: none !important; }
     .dash-auth {
-      display: none; position: fixed; top: 10px; right: 18px; z-index: 70;
-      padding: 10px 24px; border: none; border-bottom: 4px solid #0e85b5;
-      border-radius: 15px; background: #1CB0F6; color: #fff;
-      font-family: 'Nunito', Arial, sans-serif; font-size: 14.5px; font-weight: 800;
-      letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
-      transition: background 0.15s;
+      display: none; position: fixed; top: 16px; right: 25px; z-index: 70;
+      padding: 10px 22px; border: none; border-bottom: 3px solid #0e85b5;
+      border-radius: 12px; background: linear-gradient(180deg, #2bbcff 0%, #1CB0F6 100%); color: #fff;
+      font-family: 'Nunito', Arial, sans-serif; font-size: 15px; font-weight: 800;
+      letter-spacing: 0.2px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(28,176,246,0.28);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
     }
     html.vumed-guest .dash-auth { display: block; }
-    .dash-auth:hover { background: #22c3ff; }
-    @media (max-width: 768px) { .dash-auth { top: 8px; right: 12px; padding: 8px 18px; font-size: 13px; } }
+    .dash-auth:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 6px 18px rgba(28,176,246,0.36); }
+    .dash-auth:active { transform: translateY(2px); border-bottom-width: 1px; box-shadow: 0 2px 6px rgba(28,176,246,0.25); }
+    @media (max-width: 768px) { .dash-auth { top: 6px; right: 12px; padding: 8px 17px; font-size: 14px; } }
+    /* 769–899px: naast de pilletjes is geen plek — de knop viel over "Jaar 3".
+       Dan net als op de telefoon: knop bovenin, pilletjes eronder. */
+    @media (min-width: 769px) and (max-width: 899px) { .dash-auth { top: 6px; right: 12px; padding: 8px 17px; font-size: 14px; } }
 
     /* ── Studiejaar-toggle: segmented pills (same design as the tentamenpagina) ── */
+    /* Sticky white band behind the pills, like the tentamenpagina's header:
+       110px with the pills at y=48 (logged in, stats bar above them), 76px with
+       the pills at y=14 for guests on desktop. The negative margin cancels the
+       .page top padding; box-shadow + clip-path stretch the band sideways past
+       the 900px column so scrolled content can't peek out at the edges. */
+    .yr-bar { position: sticky; top: 0; z-index: 50; margin-top: -62px;
+      padding: 48px 0 14px; background: #fff;
+      box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+    html.dark .yr-bar { background: #1C1C1E; box-shadow: 0 0 0 100vmax #1C1C1E; }
+    /* Zachte fade onder de balk: wat eronder schuift vervaagt i.p.v. een harde
+       rand. clip-path laat 26px onder de balk door voor de fade. */
+    .yr-bar { clip-path: inset(0 -100vmax -26px); box-shadow: none; }
+    html.dark .yr-bar { box-shadow: none; }
+    /* Zijwaartse band (vervangt de 100vmax box-shadow, die ook omlaag lekte en
+       dan een harde witte strook over de fade gaf). */
+    .yr-bar::before { content: ''; position: absolute; top: 0; bottom: 0; left: -100vmax; right: -100vmax;
+      background: #fff; z-index: -1; pointer-events: none; }
+    html.dark .yr-bar::before { background: #1C1C1E; }
+    .yr-bar::after { content: ''; position: absolute; left: -100vmax; right: -100vmax; top: 100%;
+      height: 24px; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+      background: linear-gradient(to bottom, #fff, rgba(255,255,255,0)); }
+    html.dark .yr-bar::after { background: linear-gradient(to bottom, #1C1C1E, rgba(28,28,30,0)); }
+    html.hdr-scrolled .yr-bar::after { opacity: 1; }
+    @media (min-width: 900px) { html.vumed-guest .yr-bar { margin-top: -14px; padding-top: 14px; } }
     .yr-nav { display: flex; justify-content: center; gap: 4px; width: fit-content;
-      margin: 0 auto 14px; padding: 5px; border-radius: 999px; background: #F2F2F7; }
+      margin: 0 auto; padding: 5px; border-radius: 999px; background: #F2F2F7; }
     html.dark .yr-nav { background: #2C2C2E; }
     .yr-pill { display: flex; align-items: center; gap: 8px; padding: 9px 20px;
       border: none; border-radius: 999px; background: transparent; color: #8A8A8E;
@@ -756,6 +788,27 @@
       70%  { transform: translate(0, -3px) scaleY(1.015) scaleX(.995); }   /* hupje */
       100% { opacity: 1; transform: none; }
     }
+    /* ── Landing bij binnenkomst: de bovenbalk, tabbalk en de vak-kaarten die in
+       beeld staan vallen één voor één van boven op hun plek en landen met de
+       squash-"toenk". Tot de start (na de sprong naar het huidige vak) staan ze
+       onzichtbaar klaar, zodat er niets eerst verschijnt en dan pas valt. ── */
+    #root.pl-pre .yr-nav, #root.pl-pre .hero-tabs, #root.pl-pre .subj-card { opacity: 0; }
+    .pl-drop { transform-origin: 50% 100%;
+      animation: plDrop .72s cubic-bezier(.5,0,.85,.4) backwards; animation-delay: calc(var(--i, 0) * 95ms); }
+    @keyframes plDrop {
+      0%   { opacity: 0; transform: translateY(-38px) scaleY(1.04) scaleX(.98); }
+      30%  { opacity: 1; }
+      46%  { transform: translateY(3px) scaleY(.93) scaleX(1.035);
+             animation-timing-function: cubic-bezier(.18,.65,.3,1); }   /* toenk */
+      68%  { transform: translateY(-4px) scaleY(1.02) scaleX(.993);
+             animation-timing-function: cubic-bezier(.5,0,.6,1); }      /* hupje */
+      84%  { transform: translateY(1px) scaleY(.99) scaleX(1.006); }
+      100% { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #root.pl-pre .yr-nav, #root.pl-pre .hero-tabs, #root.pl-pre .subj-card { opacity: 1; }
+      .pl-drop { animation: none !important; }
+    }
     /* Het gekozen jaar-pilletje maakt een klein sprongetje. */
     .yr-pill.yr-pop { animation: yrPop .42s cubic-bezier(.34,1.56,.64,1); }
     @keyframes yrPop { 0% { transform: scale(.9); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
@@ -766,7 +819,7 @@
       .dash-reveal .plabel { opacity: 1 !important; }
     }
   </style>
-<script src="ui_boot.js?v=3"></script>
+<script src="ui_boot.js?v=5"></script>
 </head>
 <body>
   <button class="dash-auth" id="dash-auth" type="button" onclick="openDashAuth()">Inloggen</button>
@@ -918,6 +971,7 @@ const IC = {
 
 /* ─────────────────────────── Data & state ─────────────────────────── */
 let CAL = {}, SUBJ_IDX = {}, MISSIONS = {}, PROGRESS = {};
+let IS_GUEST = false;   // niet ingelogd → geen jaar bekend, dus geen "huidig vak"-sprong
 const YEAR_LABEL = { year1: "Jaar 1", year2: "Jaar 2", year3: "Jaar 3" };
 function studyYear() { return localStorage.getItem('vumed_study_year') || 'year1'; }
 
@@ -1063,7 +1117,7 @@ function renderTopBar(cur) {
       + ' style="--yc:'+col.c+';--ysh:'+col.sh+'" onclick="pickYear(\''+y+'\')">'
       + '<span class="yr-dot"></span>'+YEAR_LABEL[y]+'</button>';
   }).join('');
-  return '<nav class="yr-nav">'+pills+'</nav>';
+  return '<div class="yr-bar"><nav class="yr-nav">'+pills+'</nav></div>';
 }
 
 // Accordion of subject cards: the active subject is expanded (big), others are collapsed banners.
@@ -1476,16 +1530,21 @@ function toggleSubject(slug) {
 function render() {
   const cur = computeCurrent();
   window._cur = cur;
-  const cc = subjColor(cur.subject);
+  // Gast: we weten je jaar niet, dus geen "Huidig vak" (badge, klok, open kaart,
+  // sprong) — de pagina begint gewoon bovenaan.
+  const curName = IS_GUEST ? null : cur.subject;
+  const firstBlk = resolveBlocks(studyYear()).filter(b => MISSIONS[b.subject])[0];
+  const cc = subjColor(curName || (firstBlk ? firstBlk.subject : cur.subject));
   const cgrad = 'linear-gradient(135deg,'+cc.bg+','+cc.dark+')';
   const root = document.getElementById('root');
   const clockHtml = renderExamClock(cur, true);   // clock lives inside the current subject's card only
   // On phones, start the current subject card COLLAPSED (banner only) — tap it to expand.
   const isNarrow = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
-  const padOpen = isNarrow ? null : cur.subject;
+  const padOpen = isNarrow ? null : curName;
+  if (!_landed) root.classList.add('pl-pre');
   root.innerHTML = renderTopBar(cur)
     + renderTabs(0, 0, cgrad)
-    + '<div class="tabpane active" id="pane-pad">' + renderPad(padOpen, cur.subject, clockHtml) + '</div>'
+    + '<div class="tabpane active" id="pane-pad">' + renderPad(padOpen, curName, clockHtml) + '</div>'
     + '<div class="tabpane" id="pane-opgeslagen"><div class="empty">Laden…</div></div>'
     + '<div class="tabpane" id="pane-fouten"><div class="empty">Laden…</div></div>';
   document.getElementById('loading').style.display = 'none';
@@ -1497,22 +1556,45 @@ function render() {
   // Returning from an exam/mission opened via a tab deep-link (#opgeslagen / #fouten)
   // → reopen that tab instead of the default Pad.
   var h = (location.hash || '').replace('#', '');
-  if (h === 'opgeslagen' || h === 'fouten') switchTab(h);
-  else jumpToCurrentSubject(cur.subject);
+  if (h === 'opgeslagen' || h === 'fouten') { switchTab(h); landPage(); }
+  else if (curName) jumpToCurrentSubject(curName, landPage);
+  else landPage();
+}
+
+// Landing-animatie bij binnenkomst (één keer per paginabezoek): wat nu in beeld
+// staat — jaar-pills, tabbalk, vak-kaarten — valt één voor één op zijn plek.
+// De tegels (dash-reveal) wachten tot de kaarten geland zijn.
+let _landed = false;
+function landPage() {
+  if (_landed) return;
+  _landed = true;
+  const root = document.getElementById('root');
+  if (!root) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vh = window.innerHeight;
+  const els = reduce ? [] : Array.prototype.filter.call(
+    root.querySelectorAll('.yr-nav, .hero-tabs, .subj-card'),
+    el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh && r.height > 0; });
+  els.forEach((el, i) => { el.style.setProperty('--i', i); el.classList.add('pl-drop'); });
+  root.classList.remove('pl-pre');
+  if (window.__dashRevealRestart) window.__dashRevealRestart(els.length ? 380 + (els.length - 1) * 95 : 0);
+  setTimeout(() => els.forEach(el => { el.classList.remove('pl-drop'); el.style.removeProperty('--i'); }),
+    760 + Math.max(0, els.length - 1) * 95);
 }
 
 // Open de Pad direct op het huidige vak (volgens de blokkalender), zodat je niet
 // elke keer naar beneden hoeft te scrollen. Eén keer per paginabezoek, en nooit
 // als de gebruiker zelf al gescrold heeft.
 let _dashJumped = false;
-function jumpToCurrentSubject(subject) {
-  if (_dashJumped) return;
+function jumpToCurrentSubject(subject, done) {
+  done = done || function () {};
+  if (_dashJumped) { done(); return; }
   const sc = document.querySelector('.main-content');
   const m = MISSIONS[subject];
-  if (!sc || !m) { _dashJumped = true; return; }
+  if (!sc || !m) { _dashJumped = true; done(); return; }
   const go = () => {
     if (_dashJumped) return;
-    if (sc.scrollTop > 0) { _dashJumped = true; return; }   // gebruiker scrolde al
+    if (sc.scrollTop > 0) { _dashJumped = true; done(); return; }   // gebruiker scrolde al
     const el = document.getElementById('subj-' + m.subj_slug);
     if (!el) return;
     _dashJumped = true;
@@ -1520,9 +1602,10 @@ function jumpToCurrentSubject(subject) {
     const pad = 56 + (tabs ? tabs.offsetHeight : 0) + 12;   // onder de sticky tabbalk
     const y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - pad;
     if (y > 0) sc.scrollTop = y;
+    done();
   };
   requestAnimationFrame(() => requestAnimationFrame(go));
-  setTimeout(go, 300);   // rAF is throttled in achtergrond-tabs
+  setTimeout(() => { go(); if (!_dashJumped) { _dashJumped = true; done(); } }, 300);   // rAF is throttled in achtergrond-tabs
 }
 
 // The tabs bar is sticky; as you scroll the Pad, recolour it to match whichever
@@ -1773,6 +1856,7 @@ async function init() {
       fetch('missions.json').then(r=>r.json()),
     ]);
     CAL = cal; SUBJ_IDX = idx; MISSIONS = mis;
+    IS_GUEST = !(await currentUid());
   } catch (e) {
     document.getElementById('loading').innerHTML = 'Kon dashboardgegevens niet laden.';
     return;
@@ -1789,7 +1873,7 @@ async function init() {
   try { localStorage.setItem('vumed_dash_progress', JSON.stringify(fresh)); } catch (e) {}
   const cur = computeCurrent();
   if (changed) render();
-  maybeBlockClosedPopup(cur);
+  if (!IS_GUEST) maybeBlockClosedPopup(cur);
 }
 document.addEventListener('DOMContentLoaded', init);
 /* Own listener: init() returns early when the dashboard JSON fails to load, and
@@ -2557,6 +2641,19 @@ async function refreshAuthState() {
       setTimeout(function () { reset(np); animating = false; }, 340);
     }, 200);
   }
+})();
+</script>
+<script>
+/* Zachte fade onder de jaar-balk: alleen zichtbaar zodra er iets onder schuift. */
+(function () {
+  function onScroll(e) {
+    var t = e.target === document ? document.scrollingElement : e.target;
+    if (!t || typeof t.scrollTop !== 'number') return;
+    var bar = document.querySelector('.yr-bar, header');
+    if (bar && t !== document.scrollingElement && !t.contains(bar)) return;   // alleen de pagina-scroller
+    document.documentElement.classList.toggle('hdr-scrolled', t.scrollTop > 4);
+  }
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
 })();
 </script>
 </body>

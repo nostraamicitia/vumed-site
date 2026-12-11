@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="dark-theme.css?v=4">
   <script src="supabase_config.js"></script>
   <script src="supabase-js.min.js"></script>
-  <script src="navbar.js?v=55" data-active="instellingen"></script>
+  <script src="navbar.js?v=61" data-active="instellingen"></script>
   <script src="bg-decor.js?v=4"></script>
 
   <!-- Apply saved theme before paint to avoid flash -->
@@ -214,6 +214,7 @@
     #gegevens     { --acc: #58CC02; --acc-bg: #EFFCE3; }
     #ai           { --acc: #00CD9C; --acc-bg: #E3FBF4; }
     #derden       { --acc: #FF9600; --acc-bg: #FFF3E0; }
+    #meting       { --acc: #CE82FF; --acc-bg: #F8EEFF; }
     #cookies      { --acc: #E8A33D; --acc-bg: #FCF3E3; }
     #rechten      { --acc: #4B71F6; --acc-bg: #EBF0FF; }
     html.dark #overzicht   { --acc-bg: rgba(28,176,246,0.16); }
@@ -221,6 +222,7 @@
     html.dark #gegevens    { --acc-bg: rgba(88,204,2,0.16); }
     html.dark #ai          { --acc-bg: rgba(0,205,156,0.16); }
     html.dark #derden      { --acc-bg: rgba(255,150,0,0.16); }
+    html.dark #meting      { --acc-bg: rgba(206,130,255,0.16); }
     html.dark #cookies     { --acc-bg: rgba(232,163,61,0.16); }
     html.dark #rechten     { --acc-bg: rgba(75,113,246,0.18); }
 
@@ -289,7 +291,7 @@
       .sec-icon { width: 42px; height: 42px; border-radius: 12px; }
     }
   </style>
-<script src="ui_boot.js?v=3"></script>
+<script src="ui_boot.js?v=5"></script>
 </head>
 <body>
 
@@ -317,7 +319,7 @@
           <div>
             <div class="doc-eyebrow">Privacy</div>
             <div class="doc-title">Privacybeleid</div>
-            <div class="doc-updated">Laatst bijgewerkt: 27 juli 2026</div>
+            <div class="doc-updated">Laatst bijgewerkt: 7 december 2026</div>
           </div>
         </div>
         <div class="promise-row">
@@ -327,7 +329,7 @@
           </span>
           <span class="promise-chip">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5L9.5 18L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Geen tracking
+            Geen tracking-cookies
           </span>
           <span class="promise-chip">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5L9.5 18L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -346,7 +348,7 @@
           </div>
           <h2>In het kort</h2>
         </div>
-        <p>VUmed is een oefenomgeving voor geneeskundestudenten, gemaakt door een student — geen bedrijf. Er wordt zo min mogelijk over je vastgelegd: <strong>alleen wat nodig is om je voortgang te bewaren en te synchroniseren</strong>. Er zijn geen advertenties, geen tracking-cookies en je gegevens worden nooit verkocht.</p>
+        <p>VUmed is een oefenomgeving voor geneeskundestudenten, gemaakt door een student — geen bedrijf. Er wordt zo min mogelijk over je vastgelegd: <strong>wat nodig is om je voortgang te bewaren en te synchroniseren</strong>, plus een gebruiksmeting om de app te verbeteren (die je uit kunt zetten). Er zijn geen advertenties, geen tracking-cookies, geen externe analytics-diensten en je gegevens worden nooit verkocht.</p>
       </div>
 
       <div class="doc-section rv" id="account">
@@ -435,6 +437,27 @@
         <p>Je gegevens worden <strong>nooit verkocht of gedeeld</strong> voor advertenties of profilering.</p>
       </div>
 
+      <div class="doc-section rv" id="meting">
+        <div class="sec-head">
+          <div class="sec-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="12" width="4" height="8" rx="1.2" fill="currentColor" opacity="0.55"/>
+              <rect x="10" y="7" width="4" height="13" rx="1.2" fill="currentColor"/>
+              <rect x="16" y="3.5" width="4" height="16.5" rx="1.2" fill="currentColor" opacity="0.8"/>
+            </svg>
+          </div>
+          <h2>Gebruiksmeting</h2>
+        </div>
+        <p>Om te zien wat werkt en waar studenten vastlopen, houdt VUmed bij <strong>hoe de app gebruikt wordt</strong>. Dat doen we zelf, in dezelfde database als je voortgang: er gaat <strong>niets naar Google, Meta of een andere analytics-dienst</strong>. Wat we vastleggen:</p>
+        <ul>
+          <li>Welke <strong>pagina's</strong> je opent (bijvoorbeeld het dashboard of een tentamen).</li>
+          <li>Of je een toets <strong>begint, inlevert of tussentijds verlaat</strong>, en bij hoeveel beantwoorde vragen.</li>
+          <li>Een paar momenten zoals <strong>hartjes op</strong> of <strong>dagdoel gekozen</strong>.</li>
+        </ul>
+        <p>Elk apparaat krijgt daarvoor een <strong>willekeurige code</strong>. We slaan geen IP-adres, locatie of apparaatgegevens op. Ben je ingelogd, dan hangt de meting aan je account. Zo zien we bijvoorbeeld hoeveel nieuwe gebruikers na een week nog oefenen. We bekijken alleen totalen, nooit wat één persoon precies doet. We doen dit op basis van <strong>gerechtvaardigd belang</strong>: de app verbeteren.</p>
+        <p>Metingen worden na <strong>12 maanden</strong> automatisch gewist, en meteen als je je account verwijdert. Liever niet meedoen? Zet <strong>Instellingen → Gebruiksmeting</strong> uit.</p>
+      </div>
+
       <div class="doc-section rv" id="cookies">
         <div class="sec-head">
           <div class="sec-icon">
@@ -447,11 +470,12 @@
           </div>
           <h2>Cookies &amp; lokale opslag</h2>
         </div>
-        <p>VUmed gebruikt <strong>geen tracking-cookies en geen analytics</strong>. Wat er wél op je apparaat staat, in de lokale opslag van je browser:</p>
+        <p>VUmed gebruikt <strong>geen tracking-cookies en geen externe analytics</strong>. Wat er wél op je apparaat staat, in de lokale opslag van je browser:</p>
         <ul>
           <li>Je <strong>inlogsessie</strong> (zodat je ingelogd blijft).</li>
           <li>Je <strong>voorkeuren</strong> — thema, geluid, dagdoel.</li>
           <li>Een <strong>lokale kopie van je voortgang</strong>, zodat de site ook zonder verbinding snel werkt.</li>
+          <li>De <strong>willekeurige apparaatcode</strong> voor de <a href="#meting">gebruiksmeting</a>, plus de metingen die nog verstuurd moeten worden.</li>
         </ul>
         <p>Beheren is simpel: uitloggen verwijdert je sessie, en het wissen van je browsergegevens voor deze site verwijdert de rest. Je cloudvoortgang blijft dan gewoon bewaard aan je account.</p>
       </div>
@@ -486,6 +510,7 @@
         <a class="toc-link" href="#gegevens"    style="--dot:#58CC02">Gegevensgebruik</a>
         <a class="toc-link" href="#ai"          style="--dot:#00CD9C">AI-uitleg</a>
         <a class="toc-link" href="#derden"      style="--dot:#FF9600">Diensten van derden</a>
+        <a class="toc-link" href="#meting"      style="--dot:#CE82FF">Gebruiksmeting</a>
         <a class="toc-link" href="#cookies"     style="--dot:#E8A33D">Cookies &amp; opslag</a>
         <a class="toc-link" href="#rechten"     style="--dot:#4B71F6">Jouw rechten</a>
       </div>

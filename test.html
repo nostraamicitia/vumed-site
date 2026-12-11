@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Anatomie testen — VUmed</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
+  <script>
+    /* Alleen bedoeld voor de testversie (vumed-staging.pages.dev / lokaal).
+       Komt deze pagina ooit mee naar vumed.nl, dan stuurt hij gewoon door. */
+    (function () {
+      var h = location.hostname;
+      if (h === 'vumed.nl' || h === 'www.vumed.nl') location.replace('vumed.html');
+    })();
+    (function(){var d=localStorage.getItem('vumed_theme')==='dark',e=document.documentElement;if(d)e.classList.add('dark');e.style.colorScheme=d?'dark':'light';})();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dark-theme.css?v=4">
+  <script src="supabase_config.js"></script>
+  <script src="supabase-js.min.js"></script>
+  <script src="auth_gate.js?v=14"></script>
+  <script src="anatomie_platen.js?v=89"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#f5f7f9; --surface:#fff; --text:#1C1C1E; --sub:#8E8E93; --body:#6E6E73; --border:#ececec; }
+    html.dark { --bg:#1C1C1E; --surface:#2C2C2E; --text:#fff; --sub:#8E8E93; --body:#C7C7CC; --border:#3A3A3C; }
+    body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    .wrap { max-width:640px; margin:0 auto; padding:40px 20px 60px; }
+    .badge { display:inline-block; background:#FFC800; color:#5a4500; font-weight:900; font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:5px 11px; border-radius:999px; }
+    h1 { font-size:30px; font-weight:900; margin:14px 0 8px; line-height:1.15; }
+    .lead { color:var(--body); font-size:16px; font-weight:600; line-height:1.55; }
+    .card { background:var(--surface); border:2px solid var(--border); border-radius:18px; padding:18px 20px; margin-top:18px; }
+    .card h2 { font-size:15px; font-weight:900; margin-bottom:8px; }
+    .card ul { padding-left:18px; color:var(--body); font-weight:600; font-size:14.5px; line-height:1.6; }
+    .vakken { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+    @media (max-width:480px) { .vakken { grid-template-columns:1fr; } }
+    .vak { display:block; text-decoration:none; color:#fff; border-radius:16px; padding:16px; font-weight:900; font-size:16px;
+           box-shadow:0 4px 0 var(--sh); transition:transform .08s, box-shadow .08s; }
+    .vak:hover { transform:translateY(-1px); }
+    .vak:active { transform:translateY(3px); box-shadow:0 1px 0 var(--sh); }
+    .vak small { display:block; font-weight:700; font-size:13px; opacity:.9; margin-top:4px; }
+    .me { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .me b { font-weight:900; }
+    .btn { font:inherit; font-weight:800; font-size:14px; border:2px solid var(--border); background:var(--surface); color:var(--text);
+           border-radius:12px; padding:9px 14px; cursor:pointer; text-decoration:none; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Testversie</span>
+    <h1>Anatomie oefenen, alvast vóór de rest</h1>
+    <p class="lead">Je bent uitgenodigd om de nieuwe anatomie-platen te testen. Ze staan nog niet op vumed.nl. Log in met je eigen VUmed-account, kies een vak en ga oefenen.</p>
+
+    <div class="card" id="me-card">
+      <div class="me">
+        <span id="me-text">Even kijken of je bent ingelogd…</span>
+        <button class="btn hidden" id="logout">Uitloggen</button>
+      </div>
+    </div>
+
+    <div id="content" class="hidden">
+      <div class="vakken" id="vakken"></div>
+
+      <div class="card">
+        <h2>Goed om te weten</h2>
+        <ul>
+          <li>Je account is je gewone VUmed-account: munten, XP en voortgang die je hier haalt, blijven gewoon staan.</li>
+          <li>Per plaat kun je kiezen uit <b>Oefenen</b>, een <b>toets</b> van 20 vragen of een <b>snelronde</b> van 60 seconden.</li>
+          <li>De AI-uitleg werkt in deze testversie nog niet. Dat ligt niet aan jou.</li>
+          <li>Zie je een fout nummer, een verkeerde naam of iets dat raar doet? Maak een screenshot en stuur het door.</li>
+          <li>Deel deze link alsjeblieft niet verder, het is nog een testversie.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var VAK_NAMES = { metabole_systemen: 'Metabole systemen', bouw_en_bewegen: 'Bouw en Bewegen', circulatie_en_volumeregulatie: 'Circulatie en volumeregulatie', homeostase: 'Homeostase', hersenen_en_zintuigen: 'Hersenen en zintuigen', start_van_het_leven: 'Start van het leven' };
+    var VAK_COLORS = { metabole_systemen: ['#FFC800', '#C49800'], bouw_en_bewegen: ['#58CC02', '#3A9200'], circulatie_en_volumeregulatie: ['#FF6B35', '#C44A1A'], homeostase: ['#00CD9C', '#009970'], hersenen_en_zintuigen: ['#CE82FF', '#9345D4'], start_van_het_leven: ['#FF86D0', '#CC4FAA'] };
+
+    function renderVakken() {
+      var count = {};
+      (window.ANATOMIE_PLATEN || []).forEach(function (p) { count[p.vak] = (count[p.vak] || 0) + 1; });
+      var box = document.getElementById('vakken');
+      box.textContent = '';
+      Object.keys(VAK_NAMES).filter(function (v) { return count[v]; })
+        .sort(function (a, b) { return count[b] - count[a]; })
+        .forEach(function (v) {
+          var a = document.createElement('a');
+          a.className = 'vak';
+          a.href = 'anatomie.html?vak=' + encodeURIComponent(v);
+          a.style.background = VAK_COLORS[v][0];
+          a.style.setProperty('--sh', VAK_COLORS[v][1]);
+          a.textContent = VAK_NAMES[v];
+          var s = document.createElement('small');
+          s.textContent = count[v] + (count[v] === 1 ? ' plaat' : ' platen');
+          a.appendChild(s);
+          box.appendChild(a);
+        });
+    }
+
+    function showUser(session) {
+      var u = session.user, m = u.user_metadata || {};
+      var naam = (m.first_name || m.full_name || m.name || '').split(' ')[0];
+      var t = document.getElementById('me-text');
+      t.textContent = '';
+      t.append('Ingelogd als ');
+      var b = document.createElement('b');
+      b.textContent = naam || u.email;
+      t.appendChild(b);
+      document.getElementById('logout').classList.remove('hidden');
+      document.getElementById('content').classList.remove('hidden');
+      renderVakken();
+    }
+
+    var GATE = { subtitle: 'Log in met je VUmed-account om de anatomie-platen te testen.' };
+
+    // Eén Supabase-client voor de hele pagina; auth_gate.js pakt deze via getSB().
+    var _sb = null;
+    window.getSB = function () {
+      if (!_sb && window.supabase && window.SUPABASE_URL) _sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+      return _sb;
+    };
+
+    document.addEventListener('DOMContentLoaded', async function () {
+      var sb = getSB();
+      var shown = false;
+      function show(s) { if (shown) return; shown = true; VumedAuthGate.close(); showUser(s); }
+      if (sb) sb.auth.onAuthStateChange(function (ev, s) { if (s && s.user) show(s); });
+
+      var session = await VumedAuthGate.guard(GATE);
+      if (session) show(session);
+      else if (!shown) document.getElementById('me-text').textContent = 'Log in om verder te gaan.';
+
+      document.getElementById('logout').addEventListener('click', async function () {
+        try { await sb.auth.signOut(); } catch (e) {}
+        location.reload();
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

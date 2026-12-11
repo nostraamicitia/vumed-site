@@ -609,6 +609,24 @@
 
     .view { display: none; }
     .view.on { display: block; animation: viewIn .22s ease; }
+    /* Gebruik (funnels / retentie) */
+    .us-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .us-range { display:flex; gap:6px; }
+    .us-range button { border:none; border-radius:10px; padding:7px 12px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+    .us-range button.on { background:#1CB0F6; color:#fff; }
+    .us-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+    .us-grid .card { margin-bottom:0; }
+    .fn-row { display:grid; grid-template-columns: 170px 1fr 92px; align-items:center; gap:10px; margin:7px 0; font-size:13.5px; font-weight:700; }
+    .fn-bar { height:22px; border-radius:7px; background:rgba(142,142,147,.14); overflow:hidden; }
+    .fn-bar i { display:block; height:100%; border-radius:7px; background:#1CB0F6; min-width:2px; }
+    .fn-num { text-align:right; font-variant-numeric:tabular-nums; }
+    .fn-num small { color:var(--muted); font-weight:700; }
+    .fn-drop { font-size:11.5px; color:#FF4B6E; font-weight:800; margin:-3px 0 0 180px; }
+    table.ret { border-collapse:separate; border-spacing:3px; font-size:12.5px; font-weight:800; width:100%; }
+    table.ret th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:4px; text-align:center; }
+    table.ret td { text-align:center; padding:7px 4px; border-radius:6px; font-variant-numeric:tabular-nums; }
+    table.ret td.lbl { text-align:left; color:var(--ink); white-space:nowrap; }
+    .us-empty { color:var(--muted); font-weight:700; font-size:13.5px; padding:8px 0; }
     @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     .view > .card:first-child, .view > .tiles:first-child { margin-top: 0; }
 
@@ -700,7 +718,7 @@
     }
   </style>
 <script src="safe_svg.js"></script>
-<script src="ui_boot.js?v=3"></script>
+<script src="ui_boot.js?v=5"></script>
 </head>
 <body>
 
@@ -749,6 +767,7 @@
     </div>
     <nav class="an-list" id="an-list">
       <button class="an-item on" data-view="overview"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" stroke="currentColor" stroke-width="2"/></svg>Overzicht</button>
+      <button class="an-item" data-view="usage"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Gebruik</button>
       <button class="an-item" data-view="users"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.4" stroke="currentColor" stroke-width="2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5.2A3.2 3.2 0 0 1 16 11m2 8.6c0-2.4-1.1-4.2-2.8-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Gebruikers</button>
       <button class="an-item" data-view="content"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 4v5h5M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Content<span class="an-badge alert" id="nav-reports" style="display:none;">0</span></button>
       <button class="an-item" data-view="items"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Avatar-items</button>
@@ -793,6 +812,51 @@
             <details class="chart-table"><summary>Tabelweergave</summary>
               <div class="tbl-scroll" style="margin-top:10px;"><table class="adm" id="chart-table"></table></div>
             </details>
+          </div>
+        </section>
+
+        <!-- ── Gebruik (product analytics, rpc admin_analytics) ── -->
+        <section class="view" id="view-usage">
+          <div class="us-head">
+            <div class="card-sub" id="us-since" style="margin:0;"></div>
+            <div class="us-range" id="us-range">
+              <button data-d="7">7 dagen</button><button data-d="30" class="on">30 dagen</button><button data-d="90">90 dagen</button>
+            </div>
+          </div>
+          <div class="tiles" id="us-tiles"></div>
+          <div class="us-grid">
+            <div class="card">
+              <h2>Nieuwe accounts — waar haken ze af?</h2>
+              <div class="card-sub">Van iedereen die zich in deze periode aanmeldde</div>
+              <div id="us-signup"></div>
+            </div>
+            <div class="card">
+              <h2>Nieuwe bezoekers</h2>
+              <div class="card-sub">Per apparaat, vanaf het eerste bezoek (pas sinds de meting aanstaat)</div>
+              <div id="us-visitor"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px;">
+            <h2>Retentie per aanmeldweek</h2>
+            <div class="card-sub">% van de nieuwe accounts dat in week 0, 1, 2 … na aanmelden actief was</div>
+            <div class="tbl-scroll" id="us-retention"></div>
+          </div>
+          <div class="us-grid">
+            <div class="card">
+              <h2>Toetsen: afronden of afhaken</h2>
+              <div class="card-sub">Bij hoeveel % van de vragen mensen een toets verlaten zonder in te leveren</div>
+              <div id="us-exams"></div>
+            </div>
+            <div class="card">
+              <h2>Waar wordt het meest afgehaakt?</h2>
+              <div class="card-sub">Toetsen met de meeste keren tussentijds verlaten</div>
+              <div class="tbl-scroll" id="us-quittop"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px;">
+            <h2>Gebruik per onderdeel</h2>
+            <div class="card-sub">Unieke apparaten die het onderdeel openden</div>
+            <div id="us-features"></div>
           </div>
         </section>
 
@@ -2140,6 +2204,7 @@ $('pl-send').addEventListener('click', async () => {
 /* ══════════════ Navigatie tussen secties ══════════════ */
 const NAV_META = {
   overview: { title: 'Overzicht',    sub: 'Wat er speelt in VUmed' },
+  usage:    { title: 'Gebruik',      sub: 'Funnels, retentie & waar studenten afhaken' },
   users:    { title: 'Gebruikers',   sub: 'Alle geregistreerde accounts' },
   content:  { title: 'Content',      sub: 'Tentamens, dekking, reviews & meldingen' },
   items:    { title: 'Avatar-items', sub: 'De onderdelen in de avatar-editor & shop' },
@@ -2157,6 +2222,7 @@ function showView(name) {
   $('at-sub').textContent = NAV_META[name].sub;
   try { localStorage.setItem('vumed_admin_view', name); } catch (e) {}
   if (name === 'team') loadTeam().catch(console.error);
+  if (name === 'usage') loadUsage().catch(console.error);
   // Items worden in admin_avatar.html bewerkt; opnieuw ophalen bij het openen
   // van de sectie, anders kijk je naar de lijst van vóór die bewerking.
   if (name === 'items') loadItems().catch(console.error);
@@ -2164,6 +2230,85 @@ function showView(name) {
   if (name === 'marketing') { loadMarketing().catch(console.error); loadNotes().catch(console.error); }
   const sc = document.querySelector('.admin-scroll'); if (sc) sc.scrollTop = 0;
 }
+
+/* ══════════════ Gebruik (rpc admin_analytics, tabel app_events) ══════════════
+   Events komen uit ui_boot.js §10 (page_view) + progressdots.js (exam_*) +
+   vumed_stats.js (hearts_empty, goal_set). Zie supabase/sql/app_events.sql. */
+let _usDays = 30;
+const fmtN = n => Number(n || 0).toLocaleString('nl-NL');
+function usFunnel(steps) {
+  if (!steps || !steps.length || !steps[0].n) return '<div class="us-empty">Nog geen gegevens in deze periode.</div>';
+  const top = steps[0].n;
+  return steps.map((st, i) => {
+    const pct = Math.round(100 * st.n / top);
+    const prev = i ? steps[i - 1].n : 0;
+    const drop = i && prev ? Math.round(100 * (prev - st.n) / prev) : 0;
+    return (i && drop >= 1 ? '<div class="fn-drop">−' + drop + '% t.o.v. vorige stap</div>' : '') +
+      '<div class="fn-row"><span>' + esc(st.label) + '</span>' +
+      '<div class="fn-bar"><i style="width:' + pct + '%;"></i></div>' +
+      '<span class="fn-num">' + fmtN(st.n) + ' <small>' + pct + '%</small></span></div>';
+  }).join('');
+}
+function usBars(rows, valKey, color) {
+  if (!rows || !rows.length) return '<div class="us-empty">Nog geen gegevens in deze periode.</div>';
+  const max = Math.max(...rows.map(r => r[valKey] || 0)) || 1;
+  return rows.map(r => '<div class="fn-row"><span>' + esc(r.label) + '</span>' +
+    '<div class="fn-bar"><i style="width:' + Math.round(100 * (r[valKey] || 0) / max) + '%;background:' + color + ';"></i></div>' +
+    '<span class="fn-num">' + fmtN(r[valKey]) + (r.views != null && valKey !== 'views' ? ' <small>' + fmtN(r.views) + '×</small>' : '') + '</span></div>').join('');
+}
+function usRetColor(p) {
+  if (p == null) return 'transparent';
+  const a = Math.max(0.08, Math.min(1, p / 70));
+  return 'rgba(88,204,2,' + a.toFixed(2) + ')';
+}
+async function loadUsage() {
+  const { data, error } = await getSB().rpc('admin_analytics', { p_days: _usDays });
+  if (error) { $('us-tiles').innerHTML = '<div class="us-empty">Laden mislukt: ' + esc(error.message) + '</div>'; return; }
+  const d = data || {}, m = d.misc || {}, ex = d.exams || {};
+  $('us-since').textContent = m.tracking_since
+    ? 'Meting actief sinds ' + new Date(m.tracking_since).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Accounts, retentie en "vraag beantwoord" gebruiken ook oudere data.'
+    : 'De meting heeft nog geen events ontvangen. Accounts en retentie hieronder komen uit bestaande data.';
+  const doneRate = ex.started ? Math.round(100 * ex.finished / ex.started) + '%' : '—';
+  const tile = (lbl, val, sub) => '<div class="tile"><div class="t-label">' + lbl + '</div><div class="t-value">' + val + '</div>' + (sub ? '<div class="t-sub">' + sub + '</div>' : '') + '</div>';
+  $('us-tiles').innerHTML =
+    tile('Apparaten', fmtN(m.devices), 'met minstens één bezoek') +
+    tile('Ingelogde gebruikers', fmtN(m.users), 'gemeten in deze periode') +
+    tile('Toetsen afgerond', doneRate, fmtN(ex.finished) + ' van ' + fmtN(ex.started) + ' begonnen') +
+    tile('Hartjes op', fmtN(m.hearts_empty) + '×', fmtN(m.hearts_users) + ' gebruikers liepen vast');
+  $('us-signup').innerHTML = usFunnel(d.signup_funnel);
+  $('us-visitor').innerHTML = usFunnel(d.visitor_funnel);
+
+  const ret = d.retention || [];
+  $('us-retention').innerHTML = ret.length
+    ? '<table class="ret"><tr><th style="text-align:left;">Aanmeldweek</th><th>Accounts</th>' +
+      [0,1,2,3,4,5,6,7].map(k => '<th>W' + k + '</th>').join('') + '</tr>' +
+      ret.map(r => '<tr><td class="lbl">' + new Date(r.week).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) + '</td><td>' + fmtN(r.size) + '</td>' +
+        (r.pct || []).map(p => '<td style="background:' + usRetColor(p) + ';">' + (p == null ? '' : p + '%') + '</td>').join('') + '</tr>').join('') +
+      '</table>'
+    : '<div class="us-empty">Geen aanmeldingen in de afgelopen 8 weken.</div>';
+
+  $('us-exams').innerHTML = usFunnel([
+    { label: 'Toets geopend', n: ex.opened || 0 },
+    { label: 'Eerste vraag beantwoord', n: ex.started || 0 },
+    { label: 'Ingeleverd', n: ex.finished || 0 },
+  ]) + '<div class="heat-label" style="margin:16px 0 4px;">Verlaten na … van de vragen (' + fmtN(ex.quit) + '×)</div>' +
+    usBars(d.quit_buckets, 'n', '#FF4B6E');
+
+  const qt = d.quit_top || [];
+  $('us-quittop').innerHTML = qt.length
+    ? '<table class="adm"><tr><th class="no-sort">Toets</th><th class="no-sort">Afgehaakt</th><th class="no-sort">Ingeleverd</th><th class="no-sort">Gem. gestopt bij</th></tr>' +
+      qt.map(r => '<tr><td>' + esc(String(r.exam).replace(/_/g, ' ')) + '</td><td>' + fmtN(r.quits) + '</td><td>' + fmtN(r.finishes) + '</td><td>' +
+        (r.avg_answered != null ? 'vraag ' + r.avg_answered + (r.total ? ' / ' + r.total : '') : '—') + '</td></tr>').join('') + '</table>'
+    : '<div class="us-empty">Nog niemand heeft een toets tussentijds verlaten.</div>';
+
+  $('us-features').innerHTML = usBars(d.features, 'devices', '#CE82FF');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#us-range button'); if (!b) return;
+  _usDays = +b.dataset.d;
+  document.querySelectorAll('#us-range button').forEach(x => x.classList.toggle('on', x === b));
+  loadUsage().catch(console.error);
+});
 
 /* ══════════════ Studenten / mailkandidaten (tabel email_prospects, RLS: is_admin) ══════════════
    Data via rpc admin_email_prospects() (koppelt aan auth.users voor "heeft account").
@@ -2880,7 +3025,7 @@ function wireOnce() {
     try { await getSB().auth.signOut(); } catch (e) {}
     showLogin('Je bent uitgelogd.');
   });
-  $('adm-refresh-btn').addEventListener('click', () => loadAll().catch(console.error));
+  $('adm-refresh-btn').addEventListener('click', () => { loadAll().catch(console.error); if ($('view-usage').classList.contains('on')) loadUsage().catch(console.error); });
   $('usr-q').addEventListener('input', e => { _userQ = e.target.value; renderUsers(); });
   $('review-q').addEventListener('input', e => paintReview(e.target.value));
   $('review-hide').addEventListener('change', e => { _reviewHideDone = e.target.checked; paintReview($('review-q').value); });

@@ -63,7 +63,7 @@
       if (window.VUMED_STATS_OFF || window.VumedStats) return;
       if (document.querySelector('script[data-vumed-stats]')) return;
       var s = document.createElement('script');
-      s.src = 'vumed_stats.js?v=29'; s.async = true; s.setAttribute('data-vumed-stats', '1');
+      s.src = 'vumed_stats.js?v=33'; s.async = true; s.setAttribute('data-vumed-stats', '1');
       (document.head || document.documentElement).appendChild(s);
     } catch (e) {}
   })();
@@ -79,7 +79,7 @@
       if (localStorage.getItem('vumed_tut_off') === '1' &&
           location.search.indexOf('tutorial=') === -1) return;
       var t = document.createElement('script');
-      t.src = 'tutorial.js?v=7'; t.async = true; t.setAttribute('data-vumed-tut', '1');
+      t.src = 'tutorial.js?v=8'; t.async = true; t.setAttribute('data-vumed-tut', '1');
       (document.head || document.documentElement).appendChild(t);
     } catch (e) {}
   })();
@@ -305,9 +305,40 @@
       '}' +
       '.pd-corner:hover { color: #1CB0F6; border-color: #1CB0F6; transform: translateY(-2px); }' +
       '.pd-corner svg { display: block; }' +
-      '.pd-theme-btn { left: 16px; }' +
-      '.pd-report-btn { right: 16px; }' +
-      '.pd-report-btn.pd-on { background: #1CB0F6; border-color: #1CB0F6; color: #fff; }' +
+      /* bottom-left "…" button opens a small menu: nachtmodus, vraag melden,
+         toetsgeluid aan/uit (Tijmen 2026-12-03 — was moon left + flag right) */
+      '.pd-more-btn { left: 16px; }' +
+      '.pd-more-btn.pd-on { background: #1CB0F6; border-color: #1CB0F6; color: #fff; }' +
+      '.pd-more-menu {' +
+      '  position: fixed; left: 16px; bottom: 70px; z-index: 421; min-width: 228px;' +
+      '  background: #fff; border: 1px solid #E5E5EA; border-radius: 16px; padding: 6px;' +
+      '  box-shadow: 0 12px 34px rgba(0,0,0,0.16), 0 2px 6px rgba(0,0,0,0.06);' +
+      '  opacity: 0; pointer-events: none; transform-origin: bottom left;' +
+      '  transform: translateY(8px) scale(.96);' +
+      '  transition: opacity .16s ease, transform .22s cubic-bezier(.22,1,.36,1);' +
+      '}' +
+      '.pd-more-menu.pd-open { opacity: 1; pointer-events: auto; transform: none; }' +
+      '.pd-mm-item {' +
+      '  display: flex; align-items: center; gap: 11px; width: 100%; box-sizing: border-box;' +
+      '  background: none; border: none; border-radius: 10px; padding: 10px 12px;' +
+      '  font-family: inherit; font-size: 14px; font-weight: 700; color: #3C3C43;' +
+      '  text-align: left; cursor: pointer;' +
+      '}' +
+      '.pd-mm-item:hover { background: #EBF7FF; color: #1CB0F6; }' +
+      '.pd-mm-ico { flex: 0 0 22px; display: flex; align-items: center; justify-content: center; color: #8E8E93; }' +
+      '.pd-mm-item:hover .pd-mm-ico { color: #1CB0F6; }' +
+      '.pd-mm-ico svg { display: block; }' +
+      '.pd-mm-sw {' +
+      '  margin-left: auto; flex: 0 0 34px; width: 34px; height: 20px; border-radius: 999px;' +
+      '  background: #D1D1D6; position: relative; transition: background .18s ease;' +
+      '}' +
+      '.pd-mm-sw::after {' +
+      '  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;' +
+      '  border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25);' +
+      '  transition: transform .2s cubic-bezier(.22,1,.36,1);' +
+      '}' +
+      '.pd-mm-item.pd-act .pd-mm-sw { background: #1CB0F6; }' +
+      '.pd-mm-item.pd-act .pd-mm-sw::after { transform: translateX(14px); }' +
       /* Phone (Tijmen 2026-07-21): bottom-left corner = AI-chat button instead of the
          theme toggle; the half-off-screen mid-left .chat-tab disappears. 16px input
          font stops the iOS focus-zoom. This block sits AFTER the .pd-corner base rules
@@ -315,8 +346,11 @@
       '.pd-chatai-btn { left: 16px; display: none; }' +
       '@media (max-width:768px) {' +
       '  .chat-tab { display: none; }' +
-      '  .pd-theme-btn { display: none; }' +
       '  .pd-chatai-btn { display: flex; }' +
+      /* phone: the AI-chat button owns bottom-left, so the menu sits bottom-right */
+      '  .pd-more-btn { left: auto; right: 16px; }' +
+      '  .pd-more-menu { left: auto; right: 16px; bottom: calc(70px + env(safe-area-inset-bottom)); transform-origin: bottom right; }' +
+      '  body.chat-open .pd-more-menu, body.g-open .pd-more-menu { display: none; }' +
       '  .pd-corner { bottom: calc(16px + env(safe-area-inset-bottom)); }' +
       '  body.chat-open .pd-corner, body.g-open .pd-corner { display: none; }' +
       '  .chat-input { font-size: 16px; }' +
@@ -390,6 +424,12 @@
       'html.dark .pd-reset-btn { background: #2C2C2E; border-color: #48484A; color: #8E8E93; }' +
       'html.dark .pd-reset-btn:hover { background: #2C2C2E; border-color: #FF3B30; color: #FF3B30; }' +
       'html.dark .pd-corner { background: #2C2C2E; border-color: #48484A; }' +
+      'html.dark .pd-more-btn.pd-on { background: #1CB0F6; border-color: #1CB0F6; }' +
+      'html.dark .pd-more-menu { background: #2C2C2E; border-color: #48484A; box-shadow: 0 12px 34px rgba(0,0,0,0.45); }' +
+      'html.dark .pd-mm-item { color: #EBEBF0; }' +
+      'html.dark .pd-mm-item:hover { background: rgba(28,176,246,0.14); color: #1CB0F6; }' +
+      'html.dark .pd-mm-sw { background: #48484A; }' +
+      'html.dark .pd-mm-item.pd-act .pd-mm-sw { background: #1CB0F6; }' +
       'html.dark .pd-rm { background: #2C2C2E; }' +
       'html.dark .pd-rm h3 { color: #fff; }' +
       'html.dark .pd-rm textarea { background: #1C1C1E; border-color: #48484A; color: #EBEBF0; }' +
@@ -646,6 +686,19 @@
     'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M5 21V4.5"/>' +
     '<path d="M5 4.5c2.5-1.6 5-1.6 7 0s4.5 1.6 7 0V14c-2.5 1.6-5 1.6-7 0s-4.5-1.6-7 0z" fill="currentColor" fill-opacity=".18"/></svg>';
+  var DOTS_SVG =
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">' +
+    '<circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>';
+  var SOUND_SVG =
+    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".18"/>' +
+    '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg>';
+  var SOUND_OFF_SVG =
+    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".18"/>' +
+    '<path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
   var TERM_STAR_SVG =
     '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
     '<path d="M12 2l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77 5.82 21.02 7 14.14 2 9.27l6.91-1.01z"/></svg>';
@@ -658,14 +711,23 @@
     '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
 
   var themeBtn = null, repBtn = null, repHint = null, repTip = null;
+  var moreBtn = null, moreMenu = null, soundBtn = null;
   var chatCornerBtn = null;
   var repMode = false;
   var _refreshDots = null;    // set in init(); recolours the bar dots on theme switch
 
+  function paintTheme() {
+    if (!themeBtn) return;
+    var dark = isDark();
+    themeBtn.querySelector('.pd-mm-ico').innerHTML = dark ? SUN_SVG : MOON_SVG;
+    themeBtn.classList.toggle('pd-act', dark);
+    themeBtn.setAttribute('aria-checked', dark ? 'true' : 'false');
+  }
+
   function applyTheme(dark) {
     document.documentElement.classList.toggle('dark', dark);
     try { localStorage.setItem('vumed_theme', dark ? 'dark' : 'light'); } catch (e) {}
-    if (themeBtn) themeBtn.innerHTML = dark ? SUN_SVG : MOON_SVG;
+    paintTheme();
     if (_refreshDots) { try { _refreshDots(); } catch (e) {} }
   }
 
@@ -685,17 +747,46 @@
     return [].indexOf.call(document.querySelectorAll('.q-block'), b) + 1;
   }
 
+  function soundOn() {
+    try { return localStorage.getItem('vumed_sound') !== 'off'; } catch (e) { return true; }
+  }
+  function paintSound() {
+    if (!soundBtn) return;
+    var on = soundOn();
+    soundBtn.querySelector('.pd-mm-ico').innerHTML = on ? SOUND_SVG : SOUND_OFF_SVG;
+    soundBtn.classList.toggle('pd-act', on);
+    soundBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  function syncMoreBtn() {
+    if (!moreBtn) return;
+    var open = !!(moreMenu && moreMenu.classList.contains('pd-open'));
+    moreBtn.classList.toggle('pd-on', open || repMode);
+    moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    moreBtn.title = repMode ? 'Melden annuleren' : 'Meer opties';
+  }
+  function openMore() {
+    if (!moreMenu) return;
+    paintSound();
+    moreMenu.classList.add('pd-open');
+    syncMoreBtn();
+  }
+  function closeMore() {
+    if (!moreMenu) return;
+    moreMenu.classList.remove('pd-open');
+    syncMoreBtn();
+  }
+
   function enterRep() {
     repMode = true;
     document.documentElement.classList.add('pd-rep');
-    if (repBtn) { repBtn.classList.add('pd-on'); repBtn.title = 'Melden annuleren'; }
+    closeMore();
     if (repHint) repHint.classList.add('pd-open');
   }
 
   function exitRep() {
     repMode = false;
     document.documentElement.classList.remove('pd-rep');
-    if (repBtn) { repBtn.classList.remove('pd-on'); repBtn.title = 'Meld een probleem met een vraag'; }
+    syncMoreBtn();
     if (repHint) repHint.classList.remove('pd-open');
     if (repTip) repTip.style.display = 'none';
   }
@@ -713,7 +804,7 @@
 
   function repOnClick(ev) {
     if (!repMode) return;
-    if (ev.target.closest && ev.target.closest('.pd-corner')) return;  // the flag itself toggles
+    if (ev.target.closest && ev.target.closest('.pd-corner, .pd-more-menu')) return;  // the menu button itself cancels
     // The tutorial overlay sits above everything and must stay clickable: this
     // handler swallows every click (preventDefault + stopPropagation), so with
     // report mode on you could not press "Volgende" — the step just repeated.
@@ -803,24 +894,60 @@
     if (themeBtn || !document.body) return;
     if (!document.querySelector('.q-block')) return;   // exam pages only
 
-    themeBtn = document.createElement('button');
-    themeBtn.type = 'button';
-    themeBtn.className = 'pd-corner pd-theme-btn';
-    themeBtn.setAttribute('aria-label', 'Wissel licht/donker thema');
-    themeBtn.title = 'Thema wisselen';
-    themeBtn.innerHTML = isDark() ? SUN_SVG : MOON_SVG;
-    themeBtn.addEventListener('click', function () { applyTheme(!isDark()); });
+    function mmItem(cls, label, withSwitch) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pd-mm-item ' + cls;
+      if (withSwitch) b.setAttribute('role', 'menuitemcheckbox'); else b.setAttribute('role', 'menuitem');
+      b.innerHTML = '<span class="pd-mm-ico"></span><span class="pd-mm-lbl"></span>' +
+        (withSwitch ? '<span class="pd-mm-sw" aria-hidden="true"></span>' : '');
+      b.querySelector('.pd-mm-lbl').textContent = label;
+      return b;
+    }
 
-    repBtn = document.createElement('button');
-    repBtn.type = 'button';
-    repBtn.className = 'pd-corner pd-report-btn';
-    repBtn.setAttribute('aria-label', 'Meld een probleem met een vraag');
-    repBtn.title = 'Meld een probleem met een vraag';
-    repBtn.innerHTML = FLAG_SVG;
+    moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'pd-corner pd-more-btn';
+    moreBtn.setAttribute('aria-label', 'Meer opties');
+    moreBtn.setAttribute('aria-haspopup', 'menu');
+    moreBtn.title = 'Meer opties';
+    moreBtn.innerHTML = DOTS_SVG;
+    moreBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (repMode) { exitRep(); return; }              // "…" doubles as cancel while reporting
+      if (moreMenu.classList.contains('pd-open')) closeMore(); else openMore();
+    });
+
+    moreMenu = document.createElement('div');
+    moreMenu.className = 'pd-more-menu';
+    moreMenu.setAttribute('role', 'menu');
+
+    themeBtn = mmItem('pd-theme-btn', 'Nachtmodus', true);
+    themeBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      applyTheme(!isDark());
+    });
+
+    repBtn = mmItem('pd-report-btn', 'Vraag melden', false);
+    repBtn.querySelector('.pd-mm-ico').innerHTML = FLAG_SVG;
     repBtn.addEventListener('click', function (ev) {
       ev.stopPropagation();
       if (repMode) exitRep(); else enterRep();
     });
+
+    soundBtn = mmItem('pd-sound-btn', 'Toetsgeluid', true);
+    soundBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      // same key as Instellingen → Geluidseffecten; the play() hook above reads it live
+      try { localStorage.setItem('vumed_sound', soundOn() ? 'off' : 'on'); } catch (e) {}
+      paintSound();
+    });
+
+    moreMenu.appendChild(themeBtn);
+    moreMenu.appendChild(repBtn);
+    moreMenu.appendChild(soundBtn);
+    paintTheme();
+    paintSound();
 
     repHint = document.createElement('div');
     repHint.className = 'pd-rep-hint';
@@ -849,15 +976,22 @@
       document.body.appendChild(chatCornerBtn);
     }
 
-    document.body.appendChild(themeBtn);
-    document.body.appendChild(repBtn);
+    document.body.appendChild(moreBtn);
+    document.body.appendChild(moreMenu);
     document.body.appendChild(repHint);
     document.body.appendChild(repTip);
 
     document.addEventListener('mousemove', repOnMove);
     document.addEventListener('click', repOnClick, true);
     document.addEventListener('keydown', function (ev) {
-      if (repMode && ev.key === 'Escape') exitRep();
+      if (ev.key !== 'Escape') return;
+      if (repMode) exitRep();
+      else if (moreMenu.classList.contains('pd-open')) closeMore();
+    });
+    document.addEventListener('click', function (ev) {
+      if (!moreMenu.classList.contains('pd-open')) return;
+      if (ev.target.closest && ev.target.closest('.pd-more-menu, .pd-more-btn')) return;
+      closeMore();
     });
   }
 
@@ -1245,6 +1379,18 @@
       '.streak-bar-wrap.pd-merge .pd-dot::before { width: 100%; height: 14px; border-radius: 6px; }' +
       '.streak-bar-wrap.pd-merge .streak-bar-bg { opacity: 1; }' +
       '.pd-dot:hover::before { filter: brightness(1.08); }' +
+      /* veel vragen: bij hover (of tik) wordt de bolletjesrij breder, zodat elk bolletje groot genoeg blijft om te zien en aan te klikken */
+      '.pd-dots { transition: opacity .30s ease, left .32s cubic-bezier(.22,1,.36,1), right .32s cubic-bezier(.22,1,.36,1); border-radius: 999px; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge) .pd-dots, .streak-bar-wrap.pd-tap .pd-dots { left: calc(var(--pd-grow, 0px) * -1); right: calc(var(--pd-grow, 0px) * -1); background: var(--pd-bgc, #fff); }' +
+      'html.dark .pd-dots { --pd-bgc: #1C1C1E; }' +
+      '.streak-bar-wrap.pd-active:hover, .streak-bar-wrap.pd-tap { z-index: 61; }' +   /* boven het hartje-tellertje (z 60) */
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dot::before, .streak-bar-wrap.pd-tap .pd-dot::before { width: var(--pd-szh, var(--pd-sz, 12px)); height: var(--pd-szh, var(--pd-sz, 12px)); }' +
+      /* hover rustiger + vloeiender: kort hover-intentie-uitstel, langere zachte curves, geen doorschieten bij wegfaden */
+      '.pd-dots { transition: opacity .4s cubic-bezier(.4,0,.2,1), left .5s cubic-bezier(.4,0,.2,1), right .5s cubic-bezier(.4,0,.2,1), background-color .4s ease; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dots, .streak-bar-wrap.pd-tap .pd-dots { transition: opacity .34s ease .09s, left .62s cubic-bezier(.16,1,.3,1) .09s, right .62s cubic-bezier(.16,1,.3,1) .09s, background-color .34s ease .09s; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .pd-dot::before, .streak-bar-wrap.pd-tap .pd-dot::before { transition: transform .5s cubic-bezier(.22,1.18,.36,1) .12s, background .3s ease, width .62s cubic-bezier(.16,1,.3,1) .09s, height .62s cubic-bezier(.16,1,.3,1) .09s, border-radius .46s ease; }' +
+      '.streak-bar-wrap.pd-active:not(:hover):not(.pd-split):not(.pd-merge):not(.pd-tap) .pd-dot::before { transition: transform .32s cubic-bezier(.4,0,.2,1), background .3s ease, width .5s cubic-bezier(.4,0,.2,1), height .5s cubic-bezier(.4,0,.2,1), border-radius .46s ease; }' +
+      '.streak-bar-wrap.pd-active:hover:not(.pd-merge):not(.pd-split) .streak-bar-bg, .streak-bar-wrap.pd-tap .streak-bar-bg { transition: opacity .34s ease .09s; }' +
       /* hover-revealed "Examen resetten" pill under the bar */
       '.pd-reset-wrap {' +
       '  position: absolute; top: 100%; left: 0; right: 0;' +
@@ -1602,10 +1748,38 @@
       if (window._restoring) return;
       var n = _answeredCount();
       if (_pdSeen === null) { _pdSeen = n; return; }
-      if (n > _pdSeen) { incDaily(n - _pdSeen); }
+      if (n > _pdSeen) { incDaily(n - _pdSeen); _trkAnswered(); }
       if (n !== _pdSeen) _pdSeen = n;
     } catch (e) {}
   }
+  /* Gebruiksmeting (ui_boot.js §10): exam_start bij het eerste antwoord van
+     dit bezoek, exam_finish bij inleveren, exam_quit als je weggaat na
+     beantwoorden zonder in te leveren (met hoeveel vragen je had). */
+  var _trk = { started: false, finished: false, quitSent: false };
+  function _trkSend(name, extra) {
+    try {
+      if (typeof window.vumedTrack !== 'function') return;
+      var p = { answered: _answeredCount(), total: document.querySelectorAll('.q-block').length };
+      if (window.__MPARAMS) p.mission = 1;
+      for (var k in extra) p[k] = extra[k];
+      window.vumedTrack(name, p);
+    } catch (e) {}
+  }
+  function _trkAnswered() {
+    if (_trk.started) return;
+    _trk.started = true;
+    _trkSend('exam_start');
+  }
+  function _trkFinished() {
+    if (_trk.finished) return;
+    _trk.finished = true;
+    _trkSend('exam_finish');
+  }
+  window.addEventListener('pagehide', function () {
+    if (!_trk.started || _trk.finished || _trk.quitSent) return;
+    _trk.quitSent = true;
+    _trkSend('exam_quit');
+  });
   function incDaily(d) {
     try {
       var k = 'vumed_daily_' + _today();
@@ -2995,15 +3169,42 @@
     return true;
   }
 
+  /* Voltooiing → exam_completions (score_correct / score_total). Stond eerder
+     alleen in medeace-runtime met een niet-bestaande kolom (score_pct), dus de
+     tabel bleef leeg. Hier draait het voor álle tentamenpagina's; missies niet
+     (die zijn één onderwerp, geen heel tentamen). vumed.html leest de tabel voor
+     de vinkjes 'afgerond'. Upsert: de laatste poging overschrijft de vorige. */
+  function _saveCompletion() {
+    if (window.__MPARAMS) return;
+    var vals = [];
+    try { vals = (typeof state !== 'undefined' && state && state.answered) ? Object.keys(state.answered).map(function (k) { return state.answered[k]; }) : []; } catch (e) {}
+    var correct = vals.filter(function (v) { return v === 'correct'; }).length;
+    var total = document.querySelectorAll('.q-block').length;
+    var key = examKeyOf();
+    var sb = null;
+    try { sb = (typeof window.getSB === 'function' && window.getSB()) || window._sbInstance || null; } catch (e) {}
+    if (!sb || !key || !total) return;
+    sb.auth.getSession().then(function (res) {
+      var u = res && res.data && res.data.session && res.data.session.user;
+      if (!u) return;
+      return sb.from('exam_completions').upsert(
+        { user_id: u.id, exam_key: key, score_correct: correct, score_total: total, completed_at: new Date().toISOString() },
+        { onConflict: 'user_id,exam_key' }
+      ).then(function (r) { if (r && r.error) console.warn('[vumed] exam_completions:', r.error.message); });
+    }).catch(function () {});
+  }
+
   function setupResults() {
     if (!document.querySelector('.q-block')) return;   // exam / mission pages only
     var orig = window.showResults;
     var _tadaaPlayed = false;   // submit → reopen must not replay the fanfare
     window.showResults = function () {
       var r;
+      try { _saveCompletion(); } catch (e) {}   // vóór orig: die kan de state resetten
       // Let the page's own showResults run first: it closes the submit modal and
       // carries per-runtime side effects (Supabase completion upsert, streak RPC).
       try { if (typeof orig === 'function') r = orig.apply(this, arguments); } catch (e) {}
+      try { _trkFinished(); } catch (e) {}
       if (!_tadaaPlayed) {
         _tadaaPlayed = true;
         try { var _ta = new Audio('sound_tadaa.mp3'); _ta.volume = 0.8; _ta.play().catch(function(){}); } catch (e) {}
@@ -3160,6 +3361,13 @@
       var slot = w / N;
       var sz = Math.max(5, Math.min(slot - 2, 18));
       dotsRow.style.setProperty('--pd-sz', sz.toFixed(1) + 'px');
+      // hover: rij zo breed dat elk bolletje een vak van ~16px krijgt (binnen het scherm), anders blijft hij gelijk
+      var r = bg.getBoundingClientRect();
+      var room = Math.max(0, Math.min(r.left, window.innerWidth - r.right) - (window.innerWidth > 700 ? 116 : 12));   // Menu/Inleveren vrijlaten
+      var grow = Math.max(0, Math.min((N * 16 - w) / 2, room));
+      var szh = Math.max(5, Math.min((w + 2 * grow) / N - 3, 18));
+      dotsRow.style.setProperty('--pd-grow', grow.toFixed(1) + 'px');
+      dotsRow.style.setProperty('--pd-szh', (grow > 0 ? szh : sz).toFixed(1) + 'px');
     }
     // --pd-sz is read from the dots row; expose it there for the dots' ::before.
     // (custom props inherit, so setting on the row reaches every .pd-dot::before)
