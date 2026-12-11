@@ -609,6 +609,10 @@
 
     .view { display: none; }
     .view.on { display: block; animation: viewIn .22s ease; }
+    /* Insta-studio: het frame vult de hele kolom */
+    .admin-wrap:has(#is-frame[src]):has(#view-insta.on) { max-width: none; padding: 0; height: 100%; }
+    .admin-wrap:has(#is-frame[src]) #view-insta.on { height: 100%; }
+    #is-frame { display: block; width: 100%; height: 100%; min-height: 600px; border: 0; background: #fff; }
     /* Gebruik (funnels / retentie) */
     .us-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
     .us-range { display:flex; gap:6px; }
@@ -774,6 +778,7 @@
       <button class="an-item" data-view="team"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 2.6v5.2c0 4.4-3 8-7 9.4-4-1.4-7-5-7-9.4V4.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 11.8l1.9 1.9 3.6-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Team</button>
       <button class="an-item" data-view="mail"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mail</button>
       <button class="an-item" data-view="marketing"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Marketing</button>
+      <button class="an-item" data-view="insta"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="7.2" r="1.2" fill="currentColor"/></svg>Insta-studio</button>
       <button class="an-item" data-view="prospects"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="8" r="3.4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-3.3 2.7-5.5 6-5.5 1.2 0 2.3.3 3.2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 15h6v5h-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 15l3 2.5 3-2.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Studenten</button>
       <button class="an-item" data-view="system"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h4l2.5 6 5-14L17 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Systeem</button>
       <!-- Alleen zichtbaar op localhost: de bron-PDF's staan niet op de server. -->
@@ -1028,6 +1033,19 @@
             <div class="mkn-grid" id="mkn-grid"><div class="card-sub">Laden…</div></div>
           </div>
           <div class="mk-undo" id="mk-undo"><span id="mk-undo-txt"></span><button id="mk-undo-btn">Ongedaan maken</button></div>
+        </section>
+
+        <!-- ── Insta-studio (draait lokaal, zie insta/tools/server.py) ── -->
+        <section class="view" id="view-insta">
+          <iframe id="is-frame" title="Insta-studio" allow="local-network-access; loopback-network; clipboard-write; fullscreen" style="display:none;"></iframe>
+          <div class="card" id="is-off">
+            <h2><span class="h2-dot" style="background:#FF4B6E"></span>Insta-studio</h2>
+            <div class="card-sub" id="is-msg">Verbinden…</div>
+            <div class="m-actions" id="is-actions" style="display:none;">
+              <button class="m-btn m-send" id="is-retry">Opnieuw proberen</button>
+              <a class="m-btn m-ghost" href="http://localhost:8765/studio_d.html" target="_blank" rel="noopener" style="text-decoration:none;">Open in nieuw tabblad</a>
+            </div>
+          </div>
         </section>
 
         <!-- ── Studenten (email_prospects) ── -->
@@ -2211,6 +2229,7 @@ const NAV_META = {
   team:     { title: 'Team',         sub: 'Wie toegang heeft tot dit beheer' },
   mail:     { title: 'Mail',         sub: 'Berichten naar gebruikers sturen' },
   marketing:{ title: 'Marketing',    sub: 'Je marketing-content plannen & bijhouden' },
+  insta:    { title: 'Insta-studio', sub: 'Posts, carrousels & ideeën voor Instagram' },
   prospects:{ title: 'Studenten',    sub: 'Mailkandidaten: wie, account, insta & nummer' },
   system:   { title: 'Systeem',      sub: 'Live activiteit & hulpmiddelen' },
 };
@@ -2226,9 +2245,31 @@ function showView(name) {
   // Items worden in admin_avatar.html bewerkt; opnieuw ophalen bij het openen
   // van de sectie, anders kijk je naar de lijst van vóór die bewerking.
   if (name === 'items') loadItems().catch(console.error);
+  if (name === 'insta') loadInsta();
   if (name === 'prospects') loadProspects().catch(console.error);
   if (name === 'marketing') { loadMarketing().catch(console.error); loadNotes().catch(console.error); }
   const sc = document.querySelector('.admin-scroll'); if (sc) sc.scrollTop = 0;
+}
+
+/* ══════════════ Insta-studio ══════════════
+   De studio draait alleen op de Mac zelf (localhost:8765). Eerst kijken of hij
+   bereikbaar is; een iframe meldt zelf niet of het laden mislukt. */
+const IS_URL = 'http://localhost:8765/';
+let _isBusy = false;
+async function loadInsta() {
+  const f = $('is-frame');
+  if (_isBusy || f.getAttribute('src')) return;
+  _isBusy = true;
+  $('is-msg').textContent = 'Verbinden… Vraagt je browser om toegang tot je lokale netwerk? Kies dan Toestaan.';
+  $('is-actions').style.display = 'none';
+  try {
+    await fetch(IS_URL + 'icon.png', { mode: 'no-cors', cache: 'no-store' });
+    f.src = IS_URL + 'studio_d.html';
+    f.style.display = ''; $('is-off').style.display = 'none';
+  } catch (e) {
+    $('is-msg').textContent = 'De studio is niet bereikbaar. Dubbelklik op je Mac op “Open Insta-studio.command” (Bureaublad → VUmed Insta-raster) en probeer het opnieuw. Werkt het dan nog niet, gebruik dan Chrome of open hem in een nieuw tabblad.';
+    $('is-actions').style.display = '';
+  } finally { _isBusy = false; }
 }
 
 /* ══════════════ Gebruik (rpc admin_analytics, tabel app_events) ══════════════
@@ -3021,6 +3062,7 @@ function wireOnce() {
       txt();
     });
   })();
+  $('is-retry').addEventListener('click', loadInsta);
   $('logout-btn').addEventListener('click', async () => {
     try { await getSB().auth.signOut(); } catch (e) {}
     showLogin('Je bent uitgelogd.');
