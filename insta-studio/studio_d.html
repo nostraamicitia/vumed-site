@@ -312,6 +312,10 @@
   .sl-mis > div { flex: 1; }
   .sl-mi { width: 116px; height: 116px; border-radius: 40px; display: grid; place-items: center; flex-shrink: 0; }
   .sl-bar { height: 40px; border-radius: 20px; background: #E5E5EA; overflow: hidden; } .sl-bar i { display: block; height: 100%; border-radius: 20px; }
+  /* Profiel-preview: alleen de weergave-knoppen, de rest van de ruimte is voor de telefoon */
+  body.vphone #rows-l, body.vphone #rows, body.vphone #lines-l, body.vphone .bar .btn { display: none !important; }
+  body.vphone .wrap { padding: 0; }
+  body.vphone #v-phone { border-radius: 0; }
 </style>
 </head>
 <body>
@@ -319,9 +323,9 @@
     <h1>Insta-studio <span>VUmed</span></h1>
     <span class="lbl">Weergave</span>
     <div class="seg" id="views"><button data-v="design" class="on">Ontwerp</button><button data-v="phone">Profiel-preview</button><button data-v="singles">Losse posts</button><button data-v="carousel">Carrousels</button><button data-v="loops">Loops</button><button data-v="ideas">Ideeën</button></div>
-    <span class="lbl">Rijen</span>
+    <span class="lbl" id="rows-l">Rijen</span>
     <div class="seg" id="rows"><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button><button data-r="4" class="on">4</button></div>
-    <label class="lbl" style="display:flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="lines" checked> Rasterlijnen</label>
+    <label class="lbl" id="lines-l" style="display:flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="lines" checked> Rasterlijnen</label>
     <button class="btn" id="export45">Download voor Instagram (4:5)</button>
     <button class="btn" id="exportCar" style="background:#A266F2;box-shadow:0 3px 0 #7E45CF">Download carrousels</button>
     <button class="btn" id="export" style="background:#8E8E93;box-shadow:0 3px 0 #636366">Download 3:4</button>
@@ -462,7 +466,7 @@
     <!-- Carrousels: opgebouwd door showCarousels() uit CAROUSELS -->
     <div id="v-carousel" style="display:none"></div>
     <!-- Loops: live animaties uit loops/*.html -->
-    <iframe id="v-phone" data-src="telefoon.html?ideeen=1" title="Profiel-preview" style="display:none;width:100%;height:600px;border:0;border-radius:20px"></iframe>
+    <iframe id="v-phone" data-src="telefoon.html?ideeen=1&v=3" title="Profiel-preview" style="display:none;width:100%;height:600px;border:0;border-radius:20px"></iframe>
     <iframe id="v-ideas" data-src="ideeen.html" title="Ideeën" style="display:none;width:min(1100px,100%);height:calc(100vh - 190px);border:0;border-radius:20px"></iframe>
     <div id="v-loops" style="display:none"><div class="loops" id="loops"></div></div>
     <div id="slide-src" style="position:absolute;left:-99999px;top:0"><div class="slide" id="s9-2">
@@ -635,7 +639,7 @@ async function renderTiles() {
 function fitPhone() {
   const f = $('v-phone'); if (f.style.display === 'none') return;
   window.scrollTo(0, 0);
-  f.style.height = Math.max(420, innerHeight - f.getBoundingClientRect().top - 12) + 'px';
+  f.style.height = Math.max(420, innerHeight - f.getBoundingClientRect().top) + 'px';
 }
 addEventListener('resize', fitPhone);
 async function showView(v) {
@@ -653,6 +657,7 @@ document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on',
   layout();
   if (v === 'design') return;
   $('hint').style.display = v === 'phone' ? 'none' : '';
+  document.body.classList.toggle('vphone', v === 'phone');
   if (v === 'phone') { if (!vp.src) vp.src = vp.dataset.src; $('status').textContent = ''; fitPhone(); return; }
   if (v === 'ideas') { if (!vi.src) vi.src = vi.dataset.src; $('status').textContent = ''; return; }
   if (v === 'carousel') return showCarousels();

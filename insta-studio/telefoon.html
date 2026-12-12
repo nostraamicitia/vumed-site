@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}body{font:700 15px/1.5 Nunito,sans-serif;color:#1C1C1E;background:#EEF1F5;display:flex;gap:32px;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+html,body{height:100%}body{font:700 15px/1.5 Nunito,sans-serif;color:#1C1C1E;background:#EEF1F5;display:flex;gap:32px;align-items:center;justify-content:center;padding:8px;overflow:hidden}
 .side{width:270px;max-height:100%;overflow-y:auto;scrollbar-width:thin}
 .k{background:#fff;border:2px solid #E5E5E5;border-bottom-width:5px;border-radius:22px;padding:18px}
 .k h1{font-size:19px;font-weight:900;line-height:1.2;margin-bottom:6px}.k p{color:#6B6B70;font-size:13px;line-height:1.45;margin-bottom:10px}.k p.tip{font-size:12px;margin:12px 0 0}
@@ -366,7 +366,7 @@ const clock = () => { const d = new Date(); $('clock').textContent = d.getHours(
 clock(); setInterval(clock, 20000);
 function fit() {
   const side = innerWidth > 820 ? 270 + 32 : 0;
-  const s = Math.min(1, (innerHeight - 24) / 852, (innerWidth - side - 24) / 393);
+  const s = Math.min(1.25, (innerHeight - 16) / 852, (innerWidth - side - 24) / 393);
   $('phone').style.transform = `scale(${s})`; $('wrap').style.width = 393 * s + 'px'; $('wrap').style.height = 852 * s + 'px';
   $('phone').style.marginLeft = $('phone').style.marginTop = ''; $('phone').style.transformOrigin = 'top left';
 }

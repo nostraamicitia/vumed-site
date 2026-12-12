@@ -609,7 +609,8 @@
 
     .view { display: none; }
     .view.on { display: block; animation: viewIn .22s ease; }
-    /* Insta-studio: het frame vult de hele kolom */
+    /* Insta-studio: het frame vult de hele kolom (zonder de kopbalk, die ruimte is voor de telefoon) */
+    body.insta-full .admin-top { display: none; }
     .admin-wrap:has(#is-frame[src]):has(#view-insta.on) { max-width: none; padding: 0; height: 100%; }
     .admin-wrap:has(#is-frame[src]) #view-insta.on { height: 100%; }
     #is-frame { display: block; width: 100%; height: 100%; min-height: 600px; border: 0; background: #fff; }
@@ -2245,6 +2246,7 @@ function showView(name) {
   // Items worden in admin_avatar.html bewerkt; opnieuw ophalen bij het openen
   // van de sectie, anders kijk je naar de lijst van vóór die bewerking.
   if (name === 'items') loadItems().catch(console.error);
+  document.body.classList.toggle('insta-full', name === 'insta');
   if (name === 'insta') loadInsta();
   if (name === 'prospects') loadProspects().catch(console.error);
   if (name === 'marketing') { loadMarketing().catch(console.error); loadNotes().catch(console.error); }
@@ -2260,7 +2262,7 @@ async function loadInsta() {
   const f = $('is-frame');
   if (_isBusy || f.getAttribute('src')) return;
   // Online: de gepubliceerde kopie (insta/tools/publiceer.py → insta-studio/). Lokaal: de live studio.
-  if (!isLocalHost()) { f.src = 'insta-studio/studio_d.html'; f.style.display = ''; $('is-off').style.display = 'none'; return; }
+  if (!isLocalHost()) { f.src = 'insta-studio/studio_d.html?v=3'; f.style.display = ''; $('is-off').style.display = 'none'; return; }
   _isBusy = true;
   $('is-msg').textContent = 'Verbinden… Vraagt je browser om toegang tot je lokale netwerk? Kies dan Toestaan.';
   $('is-actions').style.display = 'none';
