@@ -310,10 +310,14 @@
   .vijf { position: absolute; left: 0; width: 1080px; top: 668px; display: flex; justify-content: center; gap: 30px; }
   .vijf i { width: 104px; height: 104px; border-radius: 50%; background: #58CC02; box-shadow: 0 10px 0 #3D9200; display: grid; place-items: center; }
   .bio.blauw { background: #1CB0F6; box-shadow: 0 12px 0 #0E85B5; padding-right: 54px; }
-  /* post 8, slide 2: atis. uk. ctief. → de behandeling */
-  .dx-w { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 222px; font-weight: 900; letter-spacing: -7px; line-height: 1; white-space: nowrap; }
-  .dx-w span { display: inline-block; }
-  .dx-l { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 78px; font-weight: 900; letter-spacing: -2.5px; line-height: 1; white-space: nowrap; }
+  /* post 8, slide 2: je hartslag tijdens je tentamen */
+  .hs-t { position: absolute; left: 0; top: 165px; width: 1080px; text-align: center; font-size: 112px; font-weight: 900; letter-spacing: -4px; line-height: 1.04; color: #1C1C1E; white-space: nowrap; }
+  .hs-h { position: absolute; left: 260px; top: 370px; width: 560px; height: 560px; overflow: visible; }
+  .hs-n { position: absolute; left: 0; top: 515px; width: 1080px; text-align: center; font-size: 190px; font-weight: 900; letter-spacing: -6px; line-height: 1; color: #fff; }
+  .hs-b { position: absolute; left: 0; top: 690px; width: 1080px; text-align: center; font-size: 54px; font-weight: 900; line-height: 1; color: rgba(255,255,255,.85); }
+  .hs-s { position: absolute; left: 540px; top: 905px; transform: translateX(-50%); display: flex; align-items: center; gap: 34px; padding: 22px 30px 22px 44px; background: #fff; border: 6px solid #E5E5E5; border-bottom-width: 16px; border-radius: 64px; font-size: 70px; font-weight: 900; letter-spacing: -2px; line-height: 1; color: #1CB0F6; white-space: nowrap; }
+  .hs-s i { position: relative; width: 150px; height: 84px; border-radius: 42px; background: #58CC02; }
+  .hs-s i u { position: absolute; left: 73px; top: 7px; width: 70px; height: 70px; border-radius: 50%; background: #fff; box-shadow: 0 4px 8px rgba(0,0,0,.2); }
   /* post 4, laatste slide: hoe lang hou jij het vol? */
   .vol-flame { position: absolute; left: 345px; top: 130px; width: 390px; height: 450px; overflow: visible; }
   .vol-t { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 146px; font-weight: 900; letter-spacing: -5px; line-height: 1; white-space: nowrap; }
@@ -481,7 +485,7 @@
     <!-- Carrousels: opgebouwd door showCarousels() uit CAROUSELS -->
     <div id="v-carousel" style="display:none"></div>
     <!-- Loops: live animaties uit loops/*.html -->
-    <iframe id="v-phone" data-src="telefoon.html?ideeen=1&v=5" title="Profiel-preview" style="display:none;width:100%;height:600px;border:0;border-radius:20px"></iframe>
+    <iframe id="v-phone" data-src="telefoon.html?ideeen=1&v=6" title="Profiel-preview" style="display:none;width:100%;height:600px;border:0;border-radius:20px"></iframe>
     <iframe id="v-ideas" data-src="ideeen.html" title="Ideeën" style="display:none;width:min(1100px,100%);height:calc(100vh - 190px);border:0;border-radius:20px"></iframe>
     <div id="v-loops" style="display:none"><div class="loops" id="loops"></div></div>
     <div id="slide-src" style="position:absolute;left:-99999px;top:0"><div class="slide" id="s9-2">
@@ -503,11 +507,12 @@
   <div class="sl-body" style="gap:20px"><b class="sl-h" style="color:#A266F2;font-size:220px">Effectief.</b><span class="sl-p" style="color:#1C1C1E;max-width:880px">Je fouten komen terug tot je ze snapt</span>
     <div class="sl-dots"><span class="sl-dot" style="background:#58CC02;box-shadow:0 10px 0 #3D9200"><svg width="70" height="70" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sl-dot" style="background:#FF4B4B;box-shadow:0 10px 0 #C93030"><svg width="62" height="62" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="sl-dot" style="background:#58CC02;box-shadow:0 10px 0 #3D9200"><svg width="70" height="70" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sl-dot" style="background:#FF9600;box-shadow:0 10px 0 #D45F00"><svg width="70" height="70" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.4-5.7" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M20 4v5h-5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sl-dot" style="background:#58CC02;box-shadow:0 10px 0 #3D9200"><svg width="70" height="70" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
 </div><div class="slide" id="s8-2">
-  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><g class="dx-stars"><path transform="translate(120 250) scale(2.2)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC800"/><path transform="translate(910 200) scale(1.8)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#58CC02"/><path transform="translate(880 470) scale(1.5)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#1CB0F6"/><path transform="translate(150 520) scale(1.6)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#B57BF6"/></g></svg>
-  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path class="dx-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#0E85B5" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 17)"/><path class="dx-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#1CB0F6" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path class="hs-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#0E85B5" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 17)"/><path class="hs-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#1CB0F6" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div class="sl-brand">VUmed</div>
-  <b class="dx-w" style="top:176px;color:#58CC02"><span class="mis">Gr</span><span class="rest">atis.</span></b><b class="dx-w" style="top:386px;color:#FF9600"><span class="mis">Le</span><span class="rest">uk.</span></b><b class="dx-w" style="top:596px;color:#A266F2"><span class="mis">Effe</span><span class="rest">ctief.</span></b>
-  <b class="dx-l dx-1" style="top:876px;color:#1C1C1E">Klinkt als een diagnose.</b><b class="dx-l dx-2" style="top:970px;color:#1CB0F6">Is de behandeling.</b>
+  <b class="hs-t">Je hartslag tijdens<br>je tentamen</b>
+  <svg class="hs-h" viewBox="0 0 64 64" fill="none"><path class="hs-p" d="M32 55C18 45 8 35.5 8 24.5 8 16 14.5 10 22 10c4.3 0 8 2 10 5.2C34 12 37.7 10 42 10c7.5 0 14 6 14 14.5C56 35.5 46 45 32 55Z" fill="#1CB0F6"/><ellipse cx="17.5" cy="15.6" rx="4" ry="2.2" transform="rotate(-32 17.5 15.6)" fill="#fff" opacity=".35"/></svg>
+  <b class="hs-n">62</b><b class="hs-b">bpm</b>
+  <b class="hs-s">VUmed<i><u></u></i></b>
 </div><div class="slide" id="s7-2">
   <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><circle cx="540" cy="620" r="430" fill="#EEF8FE"/><g><path transform="translate(110 240) scale(2.2)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC800"/><path transform="translate(930 300) scale(1.8)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#58CC02"/><path transform="translate(140 1000) scale(1.8)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#B57BF6"/><path transform="translate(940 980) scale(2.0)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FF9600"/></g></svg>
   <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path d="M -40 1260 L 280 1260 q 30 -24.75 60 0 L 480 1260 l 20 13.5 l 30 -148.5 l 30 180.0 l 25 -45.0 L 650 1260 q 45 -38.25 90 0 L 1120 1260" fill="none" stroke="#0E85B5" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 15)"/><path d="M -40 1260 L 280 1260 q 30 -24.75 60 0 L 480 1260 l 20 13.5 l 30 -148.5 l 30 180.0 l 25 -45.0 L 650 1260 q 45 -38.25 90 0 L 1120 1260" fill="none" stroke="#1CB0F6" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -785,7 +790,7 @@ const CAROUSELS = [
   { post: 12, title: 'Hero-telefoon: het scherm wisselt', slides: [{ t: 12 }, { t: 12, v: 'h-vak', loop: 'loops/telefoon.html?scene=1' }, { t: 12, v: 'h-quiz', loop: 'loops/telefoon.html?scene=2' }, { t: 12, v: 'h-score', loop: 'loops/telefoon.html?scene=3' }] },
   { post: 11, title: 'Zin loopt door', slides: [{ t: 11 }, { t: 11, sh: 1 }] },
   { post: 9, title: 'Gratis. Leuk. Effectief. — swipe maakt de woorden af', slides: [{ t: 9 }, { t: 9, sh: 1 }, { s: 's9-2', loop: 'loops/woorden.html?scene=1' }, { s: 's9-3', loop: 'loops/woorden.html?scene=2' }, { s: 's9-4', loop: 'loops/woorden.html?scene=3' }] },
-  { post: 8, title: 'atis. uk. ctief. — klinkt als een diagnose', slides: [{ t: 8 }, { s: 's8-2', loop: 'loops/diagnose.html' }] },
+  { post: 8, title: 'Je hartslag tijdens je tentamen', slides: [{ t: 8 }, { s: 's8-2', loop: 'loops/hartslag.html' }] },
   { post: 7, title: 'Quiz', slides: [{ t: 7 }, { s: 's7-2', loop: 'loops/quiz.html' }, { s: 's7-3', loop: 'loops/ai.html' }, { s: 's7-4', loop: 'loops/meer.html' }] },
   { post: 6, title: 'Blijf gemotiveerd loopt door', slides: [{ t: 6 }, { t: 6, sh: 1 }] },
   { post: 4, title: 'Streak: loop + hoe lang hou jij het vol?', slides: [{ t: 4 }, { t: 4, v: 's13', loop: 'loops/streak.html' }, { s: 's4-end', loop: 'loops/vol.html' }] },
@@ -943,7 +948,7 @@ const LOOPS = [
   { file: 'loops/zee.html?scene=23', title: 'Tentamen in zicht?', sub: 'post 2 · slide 3 · tik → vijf vragen goed · 6 s' },
   { file: 'loops/zee.html?scene=12', title: 'Oefen overal', sub: 'post 1 · slide 2 · voortgang vliegt mee · 6 s' },
   { file: 'loops/zee.html?scene=13', title: 'Volg VUmed', sub: 'post 1 · slide 3 · Volgen → Volgend · 6 s' },
-  { file: 'loops/diagnose.html', title: 'atis. uk. ctief.', sub: 'post 8 · slide 2 · pil maakt de woorden af · 7 s' },
+  { file: 'loops/hartslag.html', title: 'Je hartslag tijdens je tentamen', sub: 'post 8 · slide 2 · VUmed aan → 184 wordt 62 · 7 s' },
   { file: 'loops/vol.html', title: 'Hoe lang hou jij het vol?', sub: 'post 4 · slide 3 · vlam dooft → tik → laait op · 6 s' },
   { file: 'loops/telefoon.html?scene=1', title: 'Kies je vak', sub: 'post 12 · slide 2 · 5 s' },
   { file: 'loops/telefoon.html?scene=2', title: 'Wat vervoert zuurstof?', sub: 'post 12 · slide 3 · 5 s' },
