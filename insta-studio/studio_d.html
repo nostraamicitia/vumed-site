@@ -318,7 +318,7 @@
   <div class="bar">
     <h1>Insta-studio <span>VUmed</span></h1>
     <span class="lbl">Weergave</span>
-    <div class="seg" id="views"><button data-v="design" class="on">Ontwerp</button><button data-v="profile">Profiel-preview</button><button data-v="singles">Losse posts</button><button data-v="carousel">Carrousels</button><button data-v="loops">Loops</button><button data-v="ideas">Ideeën</button><button data-v="phone">Telefoon</button></div>
+    <div class="seg" id="views"><button data-v="design" class="on">Ontwerp</button><button data-v="phone">Profiel-preview</button><button data-v="singles">Losse posts</button><button data-v="carousel">Carrousels</button><button data-v="loops">Loops</button><button data-v="ideas">Ideeën</button></div>
     <span class="lbl">Rijen</span>
     <div class="seg" id="rows"><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button><button data-r="4" class="on">4</button></div>
     <label class="lbl" style="display:flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="lines" checked> Rasterlijnen</label>
@@ -462,7 +462,7 @@
     <!-- Carrousels: opgebouwd door showCarousels() uit CAROUSELS -->
     <div id="v-carousel" style="display:none"></div>
     <!-- Loops: live animaties uit loops/*.html -->
-    <iframe id="v-phone" data-src="telefoon.html?ideeen=1" title="Telefoon" style="display:none;width:100%;height:calc(100vh - 190px);border:0;border-radius:20px"></iframe>
+    <iframe id="v-phone" data-src="telefoon.html?ideeen=1" title="Profiel-preview" style="display:none;width:100%;height:calc(100vh - 230px);border:0;border-radius:20px"></iframe>
     <iframe id="v-ideas" data-src="ideeen.html" title="Ideeën" style="display:none;width:min(1100px,100%);height:calc(100vh - 190px);border:0;border-radius:20px"></iframe>
     <div id="v-loops" style="display:none"><div class="loops" id="loops"></div></div>
     <div id="slide-src" style="position:absolute;left:-99999px;top:0"><div class="slide" id="s9-2">
@@ -591,7 +591,7 @@ function layout() {
     ? `${ROWS * COLS} vakken van 1080×1440 (3:4). Het nummer (#) is de <b>volgorde waarin je post</b>: begin rechtsonder, eindig linksboven. Rode lijnen = waar Instagram knipt.`
     : VIEW === 'profile' ? 'Zo ziet je profiel eruit na het posten (met de witte naden die Instagram tussen de vakken zet).'
     : VIEW === 'carousel' ? 'Carrousels: de blauw omlijnde slide is de rastertegel (die zie je in je profiel), de rest zie je als je swipet. Download geeft per post een mapje.'
-    : VIEW === 'phone' ? 'Je profiel op een telefoon: tik op posts, de profielfoto (story) en reels.'
+    : VIEW === 'phone' ? 'Je profiel op een telefoon: tik op een post om te swipen en verder te scrollen, op de profielfoto voor de story, en op ▶ voor de reels.'
     : VIEW === 'ideas' ? 'Posts gemaakt van dingen die je op Instagram of TikTok zag.'
     : 'Zo ziet elk vak eruit als iemand één post opent.';
 }
@@ -928,7 +928,7 @@ function showLoops() {
     w.appendChild(c);
   });
 }
-window.addEventListener('load', () => { try { const v = new URLSearchParams(location.search).get('view'); if (v) showView(v); } catch (e) {} });
+window.addEventListener('load', () => { try { { let v = new URLSearchParams(location.search).get('view') || 'phone'; if (v === 'profile') v = 'phone'; showView(v); } } catch (e) {} });
 </script>
 </body>
 </html>
