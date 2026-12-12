@@ -462,7 +462,7 @@
     <!-- Carrousels: opgebouwd door showCarousels() uit CAROUSELS -->
     <div id="v-carousel" style="display:none"></div>
     <!-- Loops: live animaties uit loops/*.html -->
-    <iframe id="v-phone" data-src="telefoon.html?ideeen=1" title="Profiel-preview" style="display:none;width:100%;height:calc(100vh - 230px);border:0;border-radius:20px"></iframe>
+    <iframe id="v-phone" data-src="telefoon.html?ideeen=1" title="Profiel-preview" style="display:none;width:100%;height:600px;border:0;border-radius:20px"></iframe>
     <iframe id="v-ideas" data-src="ideeen.html" title="Ideeën" style="display:none;width:min(1100px,100%);height:calc(100vh - 190px);border:0;border-radius:20px"></iframe>
     <div id="v-loops" style="display:none"><div class="loops" id="loops"></div></div>
     <div id="slide-src" style="position:absolute;left:-99999px;top:0"><div class="slide" id="s9-2">
@@ -631,6 +631,13 @@ async function renderTiles() {
   } finally { st.style.transform = prev; lines.style.display = ''; }
 }
 
+/* Profiel-preview vult precies de ruimte onder de knoppenbalk (anders valt de telefoon weg) */
+function fitPhone() {
+  const f = $('v-phone'); if (f.style.display === 'none') return;
+  window.scrollTo(0, 0);
+  f.style.height = Math.max(420, innerHeight - f.getBoundingClientRect().top - 12) + 'px';
+}
+addEventListener('resize', fitPhone);
 async function showView(v) {
   VIEW = v;
   try { history.replaceState(null, '', '?view=' + v); } catch (e) {}
@@ -645,7 +652,8 @@ document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on',
   const vp = $('v-phone'); vp.style.display = v === 'phone' ? '' : 'none';
   layout();
   if (v === 'design') return;
-  if (v === 'phone') { if (!vp.src) vp.src = vp.dataset.src; $('status').textContent = ''; return; }
+  $('hint').style.display = v === 'phone' ? 'none' : '';
+  if (v === 'phone') { if (!vp.src) vp.src = vp.dataset.src; $('status').textContent = ''; fitPhone(); return; }
   if (v === 'ideas') { if (!vi.src) vi.src = vi.dataset.src; $('status').textContent = ''; return; }
   if (v === 'carousel') return showCarousels();
   if (v === 'loops') return showLoops();
