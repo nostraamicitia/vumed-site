@@ -2262,7 +2262,7 @@ async function loadInsta() {
   const f = $('is-frame');
   if (_isBusy || f.getAttribute('src')) return;
   // Online: de gepubliceerde kopie (insta/tools/publiceer.py → insta-studio/). Lokaal: de live studio.
-  if (!isLocalHost()) { f.src = 'insta-studio/studio_d.html?v=6'; f.style.display = ''; $('is-off').style.display = 'none'; return; }
+  if (!isLocalHost()) { f.src = 'insta-studio/studio_d.html?v=7'; f.style.display = ''; $('is-off').style.display = 'none'; return; }
   _isBusy = true;
   $('is-msg').textContent = 'Verbinden… Vraagt je browser om toegang tot je lokale netwerk? Kies dan Toestaan.';
   $('is-actions').style.display = 'none';
