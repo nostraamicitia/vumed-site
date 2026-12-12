@@ -72,7 +72,7 @@ function run() {
 }
 
 const L = 11.0;
-const DAY = 2.1, D0 = .3, ND = 4;           // 4 dagen: 12 → 16
+const DAY = 2.2, D0 = .3, ND = 4;           // 4 dagen: 12 → 16
 const N0 = 12, LIT0 = 3;                     // ma, di, wo staan al aan
 const card = document.querySelector('.scard'), flame = document.querySelector('.scard .sf');
 const num = document.querySelector('.snum3'), days = [...document.querySelectorAll('.sweek3 .sd')];
@@ -99,9 +99,9 @@ const col = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v,
 
 function setT(t) {
   t = ((t % L) + L) % L;
-  // dag/nacht-wiel: één rondje per dag, daarna rustig terug naar 'dag'
-  const dp = clamp((t - D0) / (DAY * ND)), endRew = io(seg(t, 10.2, 10.95));
-  const ang = (dp * ND) * Math.PI * 2;          // 0 = zon boven
+  // dag/nacht-wiel: draait altijd door (5 dagen per loop, dus naadloos); blijft even hangen als zon of maan bovenaan staat
+  const turn = t / DAY * Math.PI * 2, endRew = io(seg(t, 10.2, 10.95));
+  const ang = turn - .22 * Math.sin(turn * 2);          // 0 = zon boven
   const cx = 540, cy = 650, R = 560;
   $('sun').setAttribute('transform', `translate(${cx + Math.sin(ang) * R} ${cy - Math.cos(ang) * R})`);
   $('moon').setAttribute('transform', `translate(${cx - Math.sin(ang) * R} ${cy + Math.cos(ang) * R})`);

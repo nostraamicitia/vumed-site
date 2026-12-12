@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #fff; }
+  body, .slide * { font-family: Nunito, sans-serif; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #fff; }
+  .abs { position: absolute; }
+  .sl-brand { position: absolute; left: 70px; top: 56px; font-size: 64px; font-weight: 900; color: #1CB0F6; letter-spacing: -2px; }
+  /* post 8, slide 2: je hartslag tijdens je tentamen */
+  .hs-t { position: absolute; left: 0; top: 165px; width: 1080px; text-align: center; font-size: 112px; font-weight: 900; letter-spacing: -4px; line-height: 1.04; color: #1C1C1E; white-space: nowrap; }
+  .hs-h { position: absolute; left: 260px; top: 370px; width: 560px; height: 560px; overflow: visible; }
+  .hs-n { position: absolute; left: 0; top: 515px; width: 1080px; text-align: center; font-size: 190px; font-weight: 900; letter-spacing: -6px; line-height: 1; color: #fff; }
+  .hs-b { position: absolute; left: 0; top: 690px; width: 1080px; text-align: center; font-size: 54px; font-weight: 900; line-height: 1; color: rgba(255,255,255,.85); }
+  .hs-s { position: absolute; left: 540px; top: 905px; transform: translateX(-50%); display: flex; align-items: center; gap: 34px; padding: 22px 30px 22px 44px; background: #fff; border: 6px solid #E5E5E5; border-bottom-width: 16px; border-radius: 64px; font-size: 70px; font-weight: 900; letter-spacing: -2px; line-height: 1; color: #1CB0F6; white-space: nowrap; }
+  .hs-s i { position: relative; width: 150px; height: 84px; border-radius: 42px; background: #58CC02; }
+  .hs-s i u { position: absolute; left: 73px; top: 7px; width: 70px; height: 70px; border-radius: 50%; background: #fff; box-shadow: 0 4px 8px rgba(0,0,0,.2); }
+</style></head><body><div class="slide">
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path class="hs-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#0E85B5" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 17)"/><path class="hs-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#1CB0F6" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="sl-brand">VUmed</div>
+  <b class="hs-t">Je hartslag tijdens<br>je tentamen</b>
+  <svg class="hs-h" viewBox="0 0 64 64" fill="none"><path class="hs-p" d="M32 55C18 45 8 35.5 8 24.5 8 16 14.5 10 22 10c4.3 0 8 2 10 5.2C34 12 37.7 10 42 10c7.5 0 14 6 14 14.5C56 35.5 46 45 32 55Z" fill="#1CB0F6"/><ellipse cx="17.5" cy="15.6" rx="4" ry="2.2" transform="rotate(-32 17.5 15.6)" fill="#fff" opacity=".35"/></svg>
+  <b class="hs-n">62</b><b class="hs-b">bpm</b>
+  <b class="hs-s">VUmed<i><u></u></i></b>
+</div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => clamp((t - a) / (b - a));
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, mix = (a, b, p) => a + (b - a) * p, bump = p => Math.sin(Math.PI * p);
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const col = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], p))).join(',')})`; };
+const L = 7, TAP = 2.5, OFF = 6.35, q = s => document.querySelector(s), slide = q('.slide');
+const heart = q('.hs-h'), hp = q('.hs-p'), num = q('.hs-n'), bpm = q('.hs-b'), sw = q('.hs-s'), tr = sw.querySelector('i'), kn = sw.querySelector('u'), ecg = [...document.querySelectorAll('.hs-e')];
+const calm = t => io(seg(t, TAP + .15, TAP + 1.35)) * (1 - io(seg(t, OFF, L - .05)));
+// hartslagfase: snel in paniek, traag als het rustig is; telt per loop op tot een heel getal
+const N = 700, PH = [0]; for (let i = 0; i < N; i++) PH.push(PH[i] + mix(3.4, 1, calm((i + .5) / N * L)) * L / N);
+const K = Math.round(PH[N]) / PH[N], phase = t => { const x = t / L * N, i = Math.min(N - 1, Math.floor(x)); return mix(PH[i], PH[i + 1], x - i) * K; };
+const mk = c => { const e = document.createElement('div'); e.style.cssText = 'position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;opacity:0;' + c; slide.append(e); return e; };
+const ring = mk('border:8px solid #58CC02'), tap = mk('background:rgba(28,28,30,.22);border:6px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(0,0,0,.2)');
+let TX, TY;
+const Y = 1247, SP = [[190, 1], [365, .72], [540, 1.15], [715, .8], [890, 1]];
+function setT(t) {
+  t = ((t % L) + L) % L;
+  const k = calm(t), pan = 1 - k, ph = phase(t) % 1, b = bump(seg(ph, 0, .3)) + .5 * bump(seg(ph, .34, .62));
+  heart.style.transformOrigin = '50% 52%';
+  const sh = pan * Math.sin(t / L * Math.PI * 2 * 63), g = `translate(${sh * 5}px, 0) rotate(${sh * 1.3}deg) scale(${1 + b * mix(.05, .085, pan)})`;
+  heart.style.transform = g; num.style.transformOrigin = '50% 60%'; num.style.transform = bpm.style.transform = `translate(${sh * 5}px, 0) scale(${1 + b * .04})`;
+  hp.setAttribute('fill', col('#FF4B4B', '#1CB0F6', k));
+  num.textContent = Math.round(mix(184, 62, k) + pan * 3 * Math.sin(t / L * Math.PI * 2 * 4));
+  // schakelaar
+  const on = io(seg(t, TAP + .05, TAP + .3)) * (1 - io(seg(t, OFF - .1, OFF + .15))), pr = bump(seg(t, TAP, TAP + .28));
+  tr.style.background = col('#D6D6DC', '#58CC02', on); kn.style.left = mix(7, 73, on) + 'px'; sw.style.transform = `translateX(-50%) translateY(${pr * 8}px) scale(${1 - pr * .03})`;
+  const m = io(seg(t, TAP - .8, TAP - .04)), rp = seg(t, TAP + .08, TAP + .65);
+  tap.style.left = mix(960, TX, m) + 'px'; tap.style.top = mix(1230, TY, m) + 'px'; tap.style.opacity = seg(t, TAP - .8, TAP - .55) * (1 - seg(t, TAP + .4, TAP + .7)); tap.style.transform = `scale(${1 - pr * .22})`;
+  ring.style.left = TX + 'px'; ring.style.top = TY + 'px'; ring.style.opacity = rp > 0 && rp < 1 ? 1 - rp : 0; ring.style.transform = `scale(${1 + rp * 1.9})`;
+  // lijn: vijf jagende pieken → één rustige slag; de linkerrand blijft gelijk voor de naad met slide 1
+  let d = `M -40 ${Y} L 4 ${Y} q 28 -46.4 56 0`;
+  SP.forEach(([x, a], i) => { const mid = i === 2, amp = mid ? mix(a * (.8 + .3 * b), .85 + .15 * b, k) : a * pan * (.75 + .35 * bump((phase(t) + i * .37) % 1));
+    d += ` L ${x - 60} ${Y} l 20 ${13.5 * amp} l 30 ${-148.5 * amp} l 30 ${180 * amp} l 25 ${-45 * amp}`; });
+  ecg.forEach(p => p.setAttribute('d', d + ` L 1120 ${Y}`));
+}
+document.fonts.load('900 190px Nunito').then(() => document.fonts.ready).then(() => {
+  const r0 = tr.getBoundingClientRect(); TX = r0.x + r0.width * .62; TY = r0.y + r0.height * .75; window.setT = setT; window.LOOP = L;
+  if (!location.search.includes('static')) { const t0 = performance.now(); (function tick() { setT((performance.now() - t0) / 1000); requestAnimationFrame(tick); })(); } else setT(0);
+});
+</script></body></html>
