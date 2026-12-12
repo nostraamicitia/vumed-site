@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #fff; }
+  :root {
+    --blue: #1CB0F6; --blue-d: #0E85B5; --blue-l: #BEE9FF; --blue-xl: #E6F6FE;
+    --green: #58CC02; --green-d: #3D9200; --orange: #FF9600; --orange-d: #C97500;
+    --purple: #B57BF6; --purple-d: #8A54C9; --red: #FF4B4B; --red-d: #C93030;
+    --teal: #16C7B5; --teal-d: #0E9184; --yellow: #FFC800;
+    --ink: #1C1C1E; --ink2: #3C3C43; --muted: #8E8E93;
+    --bg: #EEF1F5; --ui: #fff; --ui-line: #E3E6EB;
+  }
+  body, .slide * { font-family: Nunito, sans-serif; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #fff; }
+  .abs { position: absolute; }
+  .logo-fun { left: 0; top: 150px; width: 3240px; text-align: center; font-size: 860px; font-weight: 900; line-height: 1; letter-spacing: -10px; white-space: nowrap; }
+  .logo-fun span { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); margin: 0 -6px;
+    background: linear-gradient(180deg, #45C6FF 10%, #1CB0F6 70%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 34px 0 #0B8FD0) drop-shadow(0 50px 50px rgba(28,176,246,.28)); }
+  .fl { position: absolute; display: block; filter: drop-shadow(0 14px 0 rgba(0,0,0,.07)) drop-shadow(0 26px 30px rgba(14,133,181,.18)); }
+  .fl svg { width: 100%; height: 100%; display: block; }
+  .logo-fun.foot { top: 2990px; font-size: 760px; }
+  .foot-note { left: 0; top: 4120px; width: 3240px; text-align: center; font-size: 140px; font-weight: 900; color: #fff; letter-spacing: -2px; }
+  .logo-fun.foot { top: 4430px; }
+  .foot-note { top: 5560px; }
+  .logo-fun span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #1CB0F6; filter: drop-shadow(0 30px 0 #0B8FD0); }
+  .sl-brand { position: absolute; left: 70px; top: 56px; font-size: 64px; font-weight: 900; color: #1CB0F6; letter-spacing: -2px; }
+  .sl-body { position: absolute; left: 70px; right: 70px; top: 150px; bottom: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .sl-h { display: block; font-size: 250px; font-weight: 900; letter-spacing: -8px; line-height: 1; white-space: nowrap; }
+  .sl-p { display: block; font-size: 70px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; color: #6B6B70; margin-top: 24px; max-width: 820px; }
+  .sl-mis { display: flex; align-items: center; gap: 32px; width: 100%; background: #fff; border: 6px solid #E5E5E5; border-bottom-width: 16px; border-radius: 48px; padding: 26px 40px; margin-bottom: 26px; text-align: left; }
+  .sl-mis b { display: block; font-size: 58px; white-space: nowrap; font-weight: 900; letter-spacing: -1px; color: var(--ink); margin-bottom: 22px; }
+  .sl-mis > div { flex: 1; }
+  .sl-mi { width: 116px; height: 116px; border-radius: 40px; display: grid; place-items: center; flex-shrink: 0; }
+  .bio { position: absolute; left: 540px; top: 930px; transform: translateX(-50%); display: flex; align-items: center; gap: 24px; height: 128px; padding: 0 50px 4px 20px; border-radius: 64px;
+         background: #FF9600; color: #fff; font-size: 62px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; white-space: nowrap; box-shadow: 0 12px 0 #D97F00; }
+  .bio i { width: 88px; height: 88px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex-shrink: 0; }
+  /* post 1 + 2: nieuwe slides */
+  .z { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; line-height: 1; white-space: nowrap; }
+  .vijf { position: absolute; left: 0; width: 1080px; top: 668px; display: flex; justify-content: center; gap: 30px; }
+  .vijf i { width: 104px; height: 104px; border-radius: 50%; background: #58CC02; box-shadow: 0 10px 0 #3D9200; display: grid; place-items: center; }
+  .bio.blauw { background: #1CB0F6; box-shadow: 0 12px 0 #0E85B5; padding-right: 54px; }
+</style></head><body><div class="slide" id="s2-2"><svg class="abs" style="left:0px;top:0" width="2160" height="1350" viewBox="0 0 2160 1350"><defs><linearGradient id="hg22" gradientUnits="userSpaceOnUse" x1="0" y1="882.6" x2="0" y2="1350"><stop offset="0" stop-color="#45C6FF"/><stop offset=".5" stop-color="#1CB0F6"/><stop offset="1" stop-color="#0E9BE0"/></linearGradient></defs><path d="M0 809.60 C 54.6 791.54 75.4 790.25 130 790.25 C 335.8 790.25 414.2 1140.00 620 1140.00 C 813.2 1140.00 886.8 1070.00 1080 1070.00 C 1306.8 1070.00 1393.2 1140.00 1620 1140.00 C 1846.8 1140.00 1933.2 1080.00 2160 1080.00 V1350 H0Z" fill="#BEE9FF"/><path d="M0 932.44 C 54.6 918.98 75.4 918.02 130 918.02 C 335.8 918.02 414.2 1225.00 620 1225.00 C 813.2 1225.00 886.8 1155.00 1080 1155.00 C 1306.8 1155.00 1393.2 1225.00 1620 1225.00 C 1846.8 1225.00 1933.2 1165.00 2160 1165.00 V1350 H0Z" fill="url(#hg22)"/></svg><div style="position:absolute;left:0;top:0;width:3240px;height:5760px;transform-origin:0 0;transform:scale(0.9375) translate(-2196px,-4320px)"><div class="abs logo-fun foot"><span style="visibility:hidden;--r:-5deg;--y:10px">V</span><span style="visibility:hidden;--r:4deg;--y:-20px">U</span><span style="visibility:hidden;--r:-3deg;--y:30px">m</span><span style="--r:5deg;--y:-10px">e</span><span style="visibility:hidden;--r:-4deg;--y:15px">d</span></div></div><i class="fl" style="left:1005px;top:190px;width:150px;height:150px;transform:rotate(-8deg)"><svg viewBox="0 0 64 64" fill="none"><g transform="rotate(-38 32 32)"><rect x="12" y="20" width="40" height="24" rx="12" fill="#fff" stroke="#DDE3EA" stroke-width="2"/><path d="M32 20h8a12 12 0 0 1 0 24h-8Z" fill="#FF4B4B"/></g></svg></i><div class="sl-brand">VUmed</div><div class="sl-body" style="left:290px;right:40px;top:130px;bottom:430px"><b class="sl-h" style="color:#1C1C1E;font-size:112px;letter-spacing:-4px;line-height:1.08;margin-top:0px">Zo werkt het</b><div style="width:100%;margin-top:40px"><div class="sl-mis" style="margin-bottom:24px;padding:20px 30px;gap:26px;width:100%"><span class="sl-mi" style="background:#1CB0F6;box-shadow:0 10px 0 #0E85B5;color:#fff;font-size:72px;font-weight:900">1</span><div><b style="margin:0;font-size:54px">Kies je vak</b></div></div><div class="sl-mis" style="margin-bottom:24px;padding:20px 30px;gap:26px;width:100%"><span class="sl-mi" style="background:#FF9600;box-shadow:0 10px 0 #C97500;color:#fff;font-size:72px;font-weight:900">2</span><div><b style="margin:0;font-size:54px">Maak oude vragen</b></div></div><div class="sl-mis" style="margin-bottom:24px;padding:20px 30px;gap:26px;width:100%"><span class="sl-mi" style="background:#58CC02;box-shadow:0 10px 0 #3D9200;color:#fff;font-size:72px;font-weight:900">3</span><div><b style="margin:0;font-size:54px">Krijg direct uitleg</b></div></div></div></div></div><div class="slide" id="s2-3"><svg class="abs" style="left:-1080px;top:0" width="2160" height="1350" viewBox="0 0 2160 1350"><defs><linearGradient id="hg23" gradientUnits="userSpaceOnUse" x1="0" y1="882.6" x2="0" y2="1350"><stop offset="0" stop-color="#45C6FF"/><stop offset=".5" stop-color="#1CB0F6"/><stop offset="1" stop-color="#0E9BE0"/></linearGradient></defs><path d="M0 809.60 C 54.6 791.54 75.4 790.25 130 790.25 C 335.8 790.25 414.2 1140.00 620 1140.00 C 813.2 1140.00 886.8 1070.00 1080 1070.00 C 1306.8 1070.00 1393.2 1140.00 1620 1140.00 C 1846.8 1140.00 1933.2 1080.00 2160 1080.00 V1350 H0Z" fill="#BEE9FF"/><path d="M0 932.44 C 54.6 918.98 75.4 918.02 130 918.02 C 335.8 918.02 414.2 1225.00 620 1225.00 C 813.2 1225.00 886.8 1155.00 1080 1155.00 C 1306.8 1155.00 1393.2 1225.00 1620 1225.00 C 1846.8 1225.00 1933.2 1165.00 2160 1165.00 V1350 H0Z" fill="url(#hg23)"/></svg><i class="fl" style="left:-75px;top:190px;width:150px;height:150px;transform:rotate(-8deg)"><svg viewBox="0 0 64 64" fill="none"><g transform="rotate(-38 32 32)"><rect x="12" y="20" width="40" height="24" rx="12" fill="#fff" stroke="#DDE3EA" stroke-width="2"/><path d="M32 20h8a12 12 0 0 1 0 24h-8Z" fill="#FF4B4B"/></g></svg></i><div class="sl-brand">VUmed</div><b class="z" style="top:190px;font-size:170px;letter-spacing:-5px;color:#1C1C1E">Tentamen</b><b class="z zicht" style="top:350px;font-size:170px;letter-spacing:-5px;color:#1C1C1E">in zicht?</b><span class="z" style="top:540px;font-size:70px;font-weight:800;letter-spacing:-1px;color:#6B6B70">Begin met vijf vragen.</span><div class="vijf"><i><svg width="60" height="60" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg width="60" height="60" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg width="60" height="60" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg width="60" height="60" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg width="60" height="60" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><b class="bio" style="top:842px"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#FF9600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 10.500a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7.100 7.100l1.700-1.700"/></svg></i>link in bio</b></div><div class="slide" id="s1-2"><svg class="abs" style="left:0px;top:0" width="2160" height="1350" viewBox="0 0 2160 1350"><defs><linearGradient id="hg12" gradientUnits="userSpaceOnUse" x1="0" y1="882.6" x2="0" y2="1350"><stop offset="0" stop-color="#45C6FF"/><stop offset=".5" stop-color="#1CB0F6"/><stop offset="1" stop-color="#0E9BE0"/></linearGradient></defs><path d="M0 858.03 C 180.6 934.42 249.4 1120.00 430 1120.00 C 703.0 1120.00 807.0 1060.00 1080 1060.00 C 1306.8 1060.00 1393.2 1140.00 1620 1140.00 C 1846.8 1140.00 1933.2 1080.00 2160 1080.00 V1350 H0Z" fill="#BEE9FF"/><path d="M0 996.43 C 180.6 1060.92 249.4 1205.00 430 1205.00 C 703.0 1205.00 807.0 1145.00 1080 1145.00 C 1306.8 1145.00 1393.2 1225.00 1620 1225.00 C 1846.8 1225.00 1933.2 1165.00 2160 1165.00 V1350 H0Z" fill="url(#hg12)"/></svg><i class="fl" style="left:1005px;top:850px;width:150px;height:150px;transform:rotate(-8deg)"><svg viewBox="0 0 64 64" fill="none"><path d="M32 4 58 24 32 60 6 24Z" fill="#59CBFF"/><path d="M32 4 42 24 32 60 22 24Z" fill="#A8E4FF"/><path d="M6 24h52L32 60Z" fill="#1CB0F6" opacity=".55"/></svg></i><div class="sl-brand">VUmed</div><div class="abs" style="left:180px;top:190px;display:flex;align-items:flex-end;gap:40px"><svg class="lap" width="470" height="330" viewBox="0 0 470 330" style="overflow:visible"><rect x="55" y="17" width="360" height="262" rx="34" fill="#7E45CF"/><rect x="55" y="5" width="360" height="262" rx="34" fill="#A266F2"/><rect x="77" y="27" width="316" height="218" rx="18" fill="#fff"/><rect x="105" y="52" width="260" height="28" rx="14" fill="#E5E5EA"/><rect class="bar" x="105" y="52" width="130" height="28" rx="14" fill="#58CC02"/><path class="ck" pathLength="1" d="M188 160l32 32 58-66" stroke="#58CC02" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="274" width="460" height="48" rx="24" fill="#7E45CF"/><rect x="5" y="264" width="460" height="46" rx="23" fill="#A266F2"/></svg><svg class="tel" width="210" height="330" viewBox="0 0 210 330" style="overflow:visible"><rect x="5" y="17" width="200" height="308" rx="42" fill="#0E85B5"/><rect x="5" y="5" width="200" height="306" rx="42" fill="#1CB0F6"/><rect x="23" y="23" width="164" height="270" rx="26" fill="#fff"/><rect x="43" y="52" width="124" height="26" rx="13" fill="#E5E5EA"/><rect class="bar" x="43" y="52" width="124" height="26" rx="13" fill="#58CC02"/><path class="ck" pathLength="1" d="M68 178l28 28 50-58" stroke="#58CC02" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b class="z" style="top:600px;font-size:150px;letter-spacing:-5px;color:#1C1C1E">Oefen overal</b><span class="z" style="top:768px;font-size:60px;font-weight:800;letter-spacing:-1px;line-height:1.18;color:#6B6B70">In de app of op vumed.nl.<br><span class="mee" style="display:inline-block">Je voortgang gaat mee.</span></span></div><div class="slide" id="s1-3"><svg class="abs" style="left:-1080px;top:0" width="2160" height="1350" viewBox="0 0 2160 1350"><defs><linearGradient id="hg13" gradientUnits="userSpaceOnUse" x1="0" y1="882.6" x2="0" y2="1350"><stop offset="0" stop-color="#45C6FF"/><stop offset=".5" stop-color="#1CB0F6"/><stop offset="1" stop-color="#0E9BE0"/></linearGradient></defs><path d="M0 858.03 C 180.6 934.42 249.4 1120.00 430 1120.00 C 703.0 1120.00 807.0 1060.00 1080 1060.00 C 1306.8 1060.00 1393.2 1140.00 1620 1140.00 C 1846.8 1140.00 1933.2 1080.00 2160 1080.00 V1350 H0Z" fill="#BEE9FF"/><path d="M0 996.43 C 180.6 1060.92 249.4 1205.00 430 1205.00 C 703.0 1205.00 807.0 1145.00 1080 1145.00 C 1306.8 1145.00 1393.2 1225.00 1620 1225.00 C 1846.8 1225.00 1933.2 1165.00 2160 1165.00 V1350 H0Z" fill="url(#hg13)"/></svg><i class="fl" style="left:-75px;top:850px;width:150px;height:150px;transform:rotate(-8deg)"><svg viewBox="0 0 64 64" fill="none"><path d="M32 4 58 24 32 60 6 24Z" fill="#59CBFF"/><path d="M32 4 42 24 32 60 22 24Z" fill="#A8E4FF"/><path d="M6 24h52L32 60Z" fill="#1CB0F6" opacity=".55"/></svg></i><div class="sl-brand">VUmed</div><svg class="abs hart" style="left:370px;top:130px;overflow:visible" width="340" height="340" viewBox="0 0 64 64" fill="none"><path d="M32 55C18 45 8 35.5 8 24.5 8 16 14.5 10 22 10c4.3 0 8 2 10 5.2C34 12 37.7 10 42 10c7.5 0 14 6 14 14.5C56 35.5 46 45 32 55Z" fill="#FF4B4B"/><ellipse cx="22.5" cy="21" rx="6" ry="4.6" transform="rotate(-24 22.5 21)" fill="#FF7B93"/></svg><b class="z" style="top:488px;font-size:160px;letter-spacing:-5px;color:#1C1C1E">Volg <span style="color:#1CB0F6">VUmed</span></b><span class="z" style="top:668px;font-size:62px;font-weight:800;letter-spacing:-1px;color:#6B6B70">En haal je volgende tentamen.</span><b class="bio blauw" style="top:800px"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#1CB0F6" stroke-width="3.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span class="vt">Volgen</span></b></div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const out = p => 1 - Math.pow(1 - p, 3);
+const backOut = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const mix = (a, b, p) => a + (b - a) * p, bump = p => Math.sin(Math.PI * p);
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const col = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], p))).join(',')})`; };
+const SC = new URLSearchParams(location.search).get('scene') || '22';
+document.querySelectorAll('.slide').forEach(s => { if (s.id !== `s${SC[0]}-${SC[1]}`) s.remove(); });
+const slide = document.querySelector('.slide'), q = s => slide.querySelector(s), all = s => [...slide.querySelectorAll(s)];
+const L = { 22: 7, 23: 6, 12: 6, 13: 6 }[SC], W = Math.PI * 2 / L;
+// golven: alleen het dal binnen deze slide deint; randen (en dus de naad) staan stil
+const second = SC[1] === '3', waves = [...slide.querySelector('svg').querySelectorAll(':scope > path')].map(p => {
+  const n = p.getAttribute('d').match(/-?[\d.]+/g).map(Number);   // M x y, C×4 (6 getallen), V, H
+  return { p, n };
+});
+function sea(t) {
+  waves.forEach(({ p, n }, w) => {
+    const m = n.slice(), an = [];                                 // ankers op index 0, 6, 12, 18, ...
+    for (let i = 0; i < m.length - 2; i += 6) an.push(i);
+    an.forEach(i => { const x = m[i], lo = second ? 1080 : 0, hi = lo + 1080;
+      if (x <= lo + 200 || x >= hi - 200) return;
+      const dy = 20 * Math.sin(W * t * 2 + w * 1.4), dx = 16 * Math.cos(W * t + w);
+      for (const j of [i - 2, i, i + 2]) if (j > 0) { m[j] += dx; m[j + 1] += dy; } });
+    let d = `M${m[0]} ${m[1]}`, i = 2;
+    for (; i + 5 < m.length; i += 6) d += ` C ${m.slice(i, i + 6).map(v => v.toFixed(2)).join(' ')}`;
+    p.setAttribute('d', d + ` V1350 H0Z`);
+  });
+}
+const mk = css => { const e = document.createElement('div'); e.style.cssText = 'position:absolute;opacity:0;' + css; slide.append(e); return e; };
+const ring = mk('width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid #1CB0F6;z-index:8');
+const tap = mk('width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(28,28,30,.22);border:6px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:9');
+// tikken: lijst van [tijd, x, y, kleur]; vinger komt van `from` en verdwijnt na de laatste
+function finger(t, from, taps) {
+  let [x, y] = from, pr = 0; const t0 = taps[0][0] - .75, tn = taps[taps.length - 1][0];
+  ring.style.opacity = 0;
+  taps.forEach(([T, X, Y, c], i) => { const s = i ? Math.max(taps[i - 1][0] + .35, T - .6) : t0, m = io(seg(t, s, T - .04)); x = mix(x, X, m); y = mix(y, Y, m); pr += bump(seg(t, T, T + .28));
+    const r = seg(t, T + .08, T + .65); if (r > 0 && r < 1) { ring.style.opacity = 1 - r; ring.style.borderColor = c; ring.style.left = X + 'px'; ring.style.top = Y + 'px'; ring.style.transform = `scale(${1 + r * 1.9})`; } });
+  tap.style.left = x + 'px'; tap.style.top = y + 'px'; tap.style.opacity = seg(t, t0, t0 + .25) * (1 - seg(t, tn + .45, tn + .75)); tap.style.transform = `scale(${1 - pr * .22})`;
+}
+const dots = (n, c) => Array.from({ length: n }, (_, i) => { const s = 18 + i % 3 * 7, e = mk(`width:${s}px;height:${s}px;margin:-${s / 2}px 0 0 -${s / 2}px;border-radius:50%;z-index:7;background:${c[i % c.length]}`); return e; });
+const burst = (d, p, x, y, r0, r1) => d.forEach((e, i) => { const a = i / d.length * Math.PI * 2 + .3, r = r0 + out(p) * (r1 + i % 3 * 35); e.style.opacity = p > 0 && p < 1 ? 1 - p : 0; e.style.left = x + Math.cos(a) * r + 'px'; e.style.top = y + Math.sin(a) * r + 'px'; e.style.transform = `scale(${1 - p * .5})`; });
+const SCENES = {
+  22() {
+    const cards = all('.sl-mis'), C = [['#1CB0F6', '#0E85B5', '#EAF7FF'], ['#FF9600', '#C97500', '#FFF4E5'], ['#58CC02', '#3D9200', '#EEFBE3']], T = [1.2, 2.45, 3.7];
+    const IC = ['M3 5c3-1.500 6-1.200 9 1 3-2.200 6-2.500 9-1v14c-3-1.500-6-1.200-9 1-3-2.200-6-2.500-9-1zM12 6v14', 'M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4', 'M9.500 17.500h5M10.500 21h3M12 2.500a6.500 6.500 0 0 0-4 11.600c.900.700 1.500 1.700 1.500 3.400h5c0-1.700.600-2.700 1.500-3.400a6.500 6.500 0 0 0-4-11.600z'];
+    const els = cards.map((c, i) => { const m = c.querySelector('.sl-mi'), n = m.textContent; m.innerHTML = `<span class="nr">${n}</span><svg class="ic" style="position:absolute;opacity:0" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[i]}"/></svg>`;
+      m.style.position = 'relative'; m.style.display = 'grid'; m.style.placeItems = 'center'; return { c, m, nr: m.querySelector('.nr'), ic: m.querySelector('.ic') }; });
+    const pos = els.map(({ c }) => { const r = c.getBoundingClientRect(); return [r.x + r.width - 32, r.y + r.height - 22]; }), h = q('.sl-h'), em = dots(9, C.map(c => c[0])), ir = els[2].m.getBoundingClientRect();
+    h.style.display = 'block';
+    return t => {
+      els.forEach(({ c, m, nr, ic }, i) => {
+        const pr = bump(seg(t, T[i], T[i] + .28)), fl = io(seg(t, T[i] + .1, T[i] + .55)) * (1 - io(seg(t, 6.1 + i * .12, 6.5 + i * .12))), act = seg(t, T[i], T[i] + .2) * (1 - (i < 2 ? seg(t, T[i + 1] - .1, T[i + 1] + .15) : seg(t, 5.1, 5.5)));
+        const w = bump(seg(t, 4.65 + i * .12, 5.1 + i * .12));
+        c.style.background = col('#FFFFFF', C[i][2], act); c.style.borderColor = col('#E5E5E5', C[i][0], act);
+        c.style.transform = `translateY(${pr * 8 - w * 18}px) scale(${1 + act * .025 - pr * .03})`;
+        m.style.transform = `scaleX(${Math.max(.02, Math.abs(1 - 2 * fl))}) scale(${1 + bump(seg(t, T[i] + .3, T[i] + .75)) * .18})`;
+        nr.style.opacity = fl < .5 ? 1 : 0; ic.style.opacity = fl < .5 ? 0 : 1;
+      });
+      finger(t, [1000, 1180], T.map((x, i) => [x, ...pos[i], C[i][0]]));
+      burst(em, seg(t, T[2] + .3, T[2] + 1.1), ir.x + ir.width / 2, ir.y + ir.height / 2, 50, 110);
+    };
+  },
+  23() {
+    const d = all('.vijf i'), ck = d.map(i => i.querySelector('svg')), b = q('.bio'), z = q('.zicht'), em = dots(12, ['#FFC800', '#58CC02', '#1CB0F6', '#FF9600']), T = 1.15, S = i => 1.6 + i * .42;
+    return t => {
+      d.forEach((e, i) => { const k = seg(t, S(i), S(i) + .18) * (1 - io(seg(t, 5.25 + i * .07, 5.6 + i * .07))), p = bump(seg(t, S(i), S(i) + .42)), w = bump(seg(t, 4.05 + i * .08, 4.5 + i * .08));
+        e.style.background = col('#E9E9EE', '#58CC02', k); e.style.boxShadow = `0 10px 0 ${col('#D3D3DA', '#3D9200', k)}`; e.style.transform = `translateY(${-p * 26 - w * 30}px) scale(${1 + p * .16})`;
+        ck[i].style.opacity = k; ck[i].style.transform = `scale(${mix(.3, 1, backOut(seg(t, S(i), S(i) + .35)))})`; });
+      const pr = bump(seg(t, T, T + .28));
+      b.style.transform = `translateX(-50%) translateY(${pr * 9}px) scale(${1 + .02 * Math.sin(W * t) ** 2 - pr * .03})`; b.style.boxShadow = `0 ${12 - 9 * pr}px 0 #D97F00`;
+      z.style.transform = `scale(${1 + .05 * bump(seg(t, 4, 4.5))})`;
+      finger(t, [930, 1200], [[T, 540 + b.offsetWidth * .47, 962, '#FF9600']]);
+      burst(em, seg(t, 3.95, 4.85), 540, 720, 330, 120);
+    };
+  },
+  12() {
+    const lap = q('.lap'), tel = q('.tel'), B = [lap, tel].map(s => s.querySelector('.bar')), K = [lap, tel].map(s => s.querySelector('.ck')), mee = q('.mee');
+    K.forEach(k => k.style.strokeDasharray = '1 2');
+    const tok = mk('width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#58CC02;box-shadow:0 9px 0 #3D9200;display:grid;place-items:center;z-index:7');
+    tok.innerHTML = '<svg width="58" height="58" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const a = lap.getBoundingClientRect(), c = tel.getBoundingClientRect(), em = dots(10, ['#58CC02', '#FFC800', '#1CB0F6']);
+    const draw = (k, p) => { k.style.strokeDashoffset = 1 - p; k.style.opacity = p > .01 ? 1 : 0; };
+    return t => {
+      const bk = 1 - io(seg(t, 5.35, 5.85));
+      B[0].setAttribute('width', mix(28, 130, io(seg(t, .4, 1.1)) * bk)); draw(K[0], out(seg(t, .9, 1.3)) * (1 - seg(t, 5.35, 5.6)));
+      const f = seg(t, 1.6, 2.4), p = io(f), land = bump(seg(t, 2.36, 2.75));
+      tok.style.opacity = f > 0 && f < 1 ? Math.min(1, f * 8) * (1 - seg(f, .93, 1)) : 0;
+      tok.style.left = mix(a.x + 233, c.x + 105, p) + 'px'; tok.style.top = mix(a.y + 160, c.y + 65, p) - bump(p) * 150 + 'px'; tok.style.transform = `scale(${mix(1, .55, p) + bump(f) * .35}) rotate(${p * 360}deg)`;
+      // telefoon gaat verder waar de laptop was: halve balk → vol
+      const got = seg(t, 2.36, 2.5), w = mix(62 * backOut(got), 124, io(seg(t, 2.95, 3.6)));
+      B[1].setAttribute('width', Math.max(.01, w * bk)); B[1].style.opacity = got * (bk > .12 ? 1 : 0);
+      draw(K[1], out(seg(t, 3.45, 3.85)) * (1 - seg(t, 5.35, 5.6)));
+      lap.style.transform = `scale(${1 - .04 * bump(seg(t, 1.5, 1.8))})`;
+      const win = bump(seg(t, 3.6, 4.1)); tel.style.transformOrigin = '50% 100%';
+      tel.style.transform = `translateY(${land * 12 - win * 34}px) rotate(${Math.sin(seg(t, 3.6, 4.3) * Math.PI * 4) * 4 * (1 - seg(t, 3.6, 4.3))}deg)`;
+      mee.style.color = col('#6B6B70', '#58CC02', seg(t, 2.4, 2.7) * (1 - seg(t, 4.9, 5.3))); mee.style.transform = `scale(${1 + .05 * bump(seg(t, 2.4, 2.9))})`;
+      burst(em, seg(t, 3.6, 4.4), c.x + 105, c.y + 165, 120, 90);
+    };
+  },
+  13() {
+    const h = q('.hart'), b = q('.bio'), vt = q('.vt'), ic = b.querySelector('i'), PLUS = ic.innerHTML, CHK = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 7.5"/></svg>';
+    const w0 = b.offsetWidth; vt.textContent = 'Volgend'; const w1 = b.offsetWidth; vt.textContent = 'Volgen'; b.style.overflow = 'hidden'; b.style.justifyContent = 'flex-start';
+    const HC = ['#FF4B4B', '#FF8FA8', '#FF4B4B', '#FFB3C2'], hs = Array.from({ length: 8 }, (_, i) => { const e = mk(`width:${56 + i % 3 * 20}px;height:${56 + i % 3 * 20}px;margin:-30px 0 0 -30px;z-index:6`); e.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 64 64"><path d="M32 55C18 45 8 35.500 8 24.500 8 16 14.500 10 22 10c4.300 0 8 2 10 5.200C34 12 37.700 10 42 10c7.500 0 14 6 14 14.500C56 35.500 46 45 32 55Z" fill="${HC[i % 4]}"/></svg>`; return e; });
+    const T = 1.7; let on = null;
+    return t => {
+      const k = seg(t, T + .12, T + .3) * (1 - seg(t, 5.3, 5.55)), pr = bump(seg(t, T, T + .28)), back = bump(seg(t, 5.25, 5.6));
+      if ((k > .5) !== on) { on = k > .5; vt.textContent = on ? 'Volgend' : 'Volgen'; ic.innerHTML = on ? CHK : PLUS; }
+      b.style.width = mix(w0, w1, io(k)) + 'px'; b.style.background = col('#1CB0F6', '#58CC02', k); ic.style.background = k > .5 ? 'rgba(255,255,255,.28)' : '#fff';
+      b.style.boxShadow = `0 ${12 - 9 * pr}px 0 ${col('#0E85B5', '#3D9200', k)}`;
+      b.style.transform = `translateX(-50%) translateY(${pr * 9}px) scale(${1 - pr * .04 + .07 * bump(seg(t, T + .25, T + .65)) - back * .03})`;
+      // hart: boem-boem, elke 1,5 s; na de tik één grote
+      const c = (t % 1.5) / 1.5, beat = bump(seg(c, .05, .2)) * .07 + bump(seg(c, .24, .42)) * .045, big = bump(seg(t, T + .2, T + .75));
+      h.style.transformOrigin = '50% 55%'; h.style.transform = `scale(${1 + beat + big * .24}) rotate(${Math.sin(W * t * 2) * 2}deg)`;
+      hs.forEach((e, i) => { const p = seg(t, T + .3 + i * .05, T + 1.75 + i * .07), sd = i % 2 ? 1 : -1; e.style.opacity = p > 0 && p < 1 ? Math.min(1, p * 6) * (1 - seg(p, .55, 1)) : 0;
+        e.style.left = 540 + sd * (90 + out(p) * [110, 120, 130, 110, 260, 230, 240, 270][i]) + Math.sin(p * 7 + i) * 14 + 'px'; e.style.top = 350 - out(p) * [40, 20, 190, 170, 110, 250, 250, 100][i] + 'px'; e.style.transform = `rotate(${sd * 14}deg) scale(${.4 + out(p) * .6})`; });
+      finger(t, [930, 1180], [[T, 540 + w0 * .46, 920, '#1CB0F6']]);
+    };
+  },
+};
+document.fonts.load('900 100px Nunito').then(() => document.fonts.ready).then(() => {
+  const sc = SCENES[SC]();
+  const setT = t => { t = ((t % L) + L) % L; sea(t); sc(t); };
+  window.setT = setT; window.LOOP = L;
+  if (!location.search.includes('static')) { const t0 = performance.now(); (function tick() { setT((performance.now() - t0) / 1000); requestAnimationFrame(tick); })(); } else setT(0);
+});
+</script></body></html>

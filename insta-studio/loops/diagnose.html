@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #fff; }
+  body, .slide * { font-family: Nunito, sans-serif; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #fff; }
+  .abs { position: absolute; }
+  .sl-brand { position: absolute; left: 70px; top: 56px; font-size: 64px; font-weight: 900; color: #1CB0F6; letter-spacing: -2px; }
+  /* post 8, slide 2: atis. uk. ctief. → de behandeling */
+  .dx-w { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 222px; font-weight: 900; letter-spacing: -7px; line-height: 1; white-space: nowrap; }
+  .dx-w span { display: inline-block; }
+  .dx-l { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 78px; font-weight: 900; letter-spacing: -2.5px; line-height: 1; white-space: nowrap; }
+</style></head><body><div class="slide">
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><g class="dx-stars"><path transform="translate(120 250) scale(2.2)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC800"/><path transform="translate(910 200) scale(1.8)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#58CC02"/><path transform="translate(880 470) scale(1.5)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#1CB0F6"/><path transform="translate(150 520) scale(1.6)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#B57BF6"/></g></svg>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path class="dx-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#0E85B5" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 17)"/><path class="dx-e" d="M -40 1247 L 4 1247 q 28 -46.4 56 0 L 280 1247 q 30 -25 60 0 L 480 1247 l 20 13.5 l 30 -148.5 l 30 180 l 25 -45 L 650 1247 q 45 -38 90 0 L 1120 1247" fill="none" stroke="#1CB0F6" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="sl-brand">VUmed</div>
+  <b class="dx-w" style="top:176px;color:#58CC02"><span class="mis">Gr</span><span class="rest">atis.</span></b><b class="dx-w" style="top:386px;color:#FF9600"><span class="mis">Le</span><span class="rest">uk.</span></b><b class="dx-w" style="top:596px;color:#A266F2"><span class="mis">Effe</span><span class="rest">ctief.</span></b>
+  <b class="dx-l dx-1" style="top:876px;color:#1C1C1E">Klinkt als een diagnose.</b><b class="dx-l dx-2" style="top:970px;color:#1CB0F6">Is de behandeling.</b>
+</div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const out = p => 1 - Math.pow(1 - p, 3);
+const backOut = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const mix = (a, b, p) => a + (b - a) * p;
+const L = 7, W = Math.PI * 2 / L, LAND = 2.35, OPEN = 2.75, BACK = 6.3;
+const PX = 540, PY = 480;                       // hier landt de pil
+const slide = document.querySelector('.slide'), all = s => [...document.querySelectorAll(s)];
+let words = [];
+function measure() {
+  words = all('.dx-w').map(w => { const m = w.querySelector('.mis'), r = w.querySelector('.rest'); m.style.transform = r.style.transform = 'none';
+    const b = m.getBoundingClientRect(); return { m, r, w: b.width, cx: b.x + b.width / 2, cy: b.y + b.height / 2 }; });
+}
+const [l1, l2] = all('.dx-l'), ecgs = all('.dx-e'), E1 = ecgs[0].getAttribute('d');
+const head = E1.slice(0, E1.indexOf(' L 280')), Y = 1247;
+const ecg = k => `${head} L 280 ${Y} q 30 ${-25 * k} 60 0 L 480 ${Y} l 20 ${13.5 * k} l 30 ${-148.5 * k} l 30 ${180 * k} l 25 ${-45 * k} L 650 ${Y} q 45 ${-38 * k} 90 0 L 1120 ${Y}`;
+const stars = all('.dx-stars path').map(p => ({ p, o: p.getAttribute('transform') }));
+// pil: twee helften
+const pill = document.createElement('div');
+pill.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:5';
+pill.innerHTML = `<svg style="position:absolute;left:-230px;top:-120px;overflow:visible" width="460" height="240" viewBox="-230 -120 460 240">
+  <g class="h1"><path d="M0 -84H-110a84 84 0 0 0 0 168H0Z" fill="#D92F2F" transform="translate(0 16)"/><path d="M0 -84H-110a84 84 0 0 0 0 168H0Z" fill="#FF4B4B"/><path d="M-150 -30q14 -24 44 -24h50" fill="none" stroke="#FF8A8A" stroke-width="16" stroke-linecap="round"/></g>
+  <g class="h2"><path d="M0 -84H110a84 84 0 0 1 0 168H0Z" fill="#CFD6DE" transform="translate(0 16)"/><path d="M0 -84H110a84 84 0 0 1 0 168H0Z" fill="#EEF2F6"/><path d="M30 -54h70" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g></svg>`;
+slide.append(pill);
+const h1 = pill.querySelector('.h1'), h2 = pill.querySelector('.h2');
+const CO = ['#FFC800', '#58CC02', '#A266F2', '#1CB0F6'];
+const em = Array.from({ length: 10 }, (_, i) => { const e = document.createElement('div'), s = 18 + i % 3 * 7; e.style.cssText = `position:absolute;width:${s}px;height:${s}px;margin:-${s / 2}px 0 0 -${s / 2}px;border-radius:50%;opacity:0;z-index:4;background:${CO[i % 4]}`; slide.append(e); return e; });
+function setT(t) {
+  t = ((t % L) + L) % L;
+  const back = io(seg(t, BACK, L - .1)), heal = io(seg(t, OPEN + .1, OPEN + .8)) * (1 - back);
+  const hit = Math.sin(Math.PI * seg(t, LAND, LAND + .3));
+  words.forEach((w, i) => {
+    const s0 = OPEN + i * .16, go = seg(t, s0, s0 + .6), k = io(go), room = backOut(seg(t, s0 + .05, s0 + .6)) * (1 - back);
+    const snap = Math.sin(Math.PI * seg(t, s0 + .52, s0 + .85)), sick = 1 - clamp(room);
+    const hop = Math.sin(Math.PI * seg(t, 4.5 + i * .14, 4.95 + i * .14));
+    // rest van het woord: 'ziek' = scheef en bibberig, daarna rechtop
+    const rot = sick * ([-4, 3.5, -3][i] + 1.1 * Math.sin(W * t * 14 + i * 2)), dy = sick * 6 * Math.sin(W * t * 3 + i) + hit * (12 - i * 2) - hop * 26;
+    w.r.style.transform = `translate(${-w.w / 2 * (1 - room)}px, ${dy}px) rotate(${rot}deg) scale(${1 + snap * .06})`;
+    // ontbrekende letters: uit de pil naar hun plek; aan het eind zakken ze weer weg
+    const x = mix(PX - w.cx, 0, k), y = mix(PY - w.cy, 0, k) - Math.sin(Math.PI * k) * 110;
+    w.m.style.opacity = seg(go, 0, .15) * (1 - seg(back, .1, .7));
+    w.m.style.transform = `translate(${x - back * 40}px, ${y - hop * 26 + back * 70}px) rotate(${(1 - k) * [-200, 160, -140][i] - back * 25}deg) scale(${mix(.25, 1, k) * (1 + snap * .06) * (1 - back * .4)})`;
+    w.m.style.zIndex = 6; w.m.style.position = 'relative';
+  });
+  // pil valt, veert, springt open
+  const f = seg(t, 1.75, LAND), o = out(seg(t, OPEN - .05, OPEN + .6));
+  pill.style.opacity = f > 0 && o < 1 ? 1 - seg(o, .6, 1) : 0;
+  const shake = Math.sin(seg(t, LAND + .2, OPEN) * Math.PI * 5) * 5 * (o > 0 ? 0 : 1);
+  pill.style.transform = `translate(${PX}px, ${mix(-180, PY, f * f)}px) rotate(${mix(-50, -14, out(f)) + shake}deg) scale(${1 + hit * .14}, ${1 - hit * .16})`;
+  h1.setAttribute('transform', `translate(${-o * 330} ${-o * 60 + o * o * 170}) rotate(${-o * 70})`);
+  h2.setAttribute('transform', `translate(${o * 330} ${-o * 60 + o * o * 170}) rotate(${o * 70})`);
+  const ep = seg(t, OPEN, OPEN + .8);
+  em.forEach((e, i) => { const a = i / 10 * Math.PI * 2 + .3, d = 60 + out(ep) * (260 + i % 3 * 60);
+    e.style.opacity = ep > 0 && ep < 1 ? 1 - ep : 0; e.style.left = PX + Math.cos(a) * d * 1.15 + 'px'; e.style.top = PY + Math.sin(a) * d + 'px'; e.style.transform = `scale(${1 - ep * .5})`; });
+  // tekst
+  const two = backOut(seg(t, 3.5, 3.95)) * (1 - back), a2 = seg(t, 3.5, 3.65) * (1 - seg(back, 0, .5));
+  l1.style.transform = `translateY(${(1 - two) * 46}px)`;
+  l2.style.opacity = a2; l2.style.transform = `translateY(${(1 - two) * 30}px) scale(${mix(.8, 1, two)})`;
+  // hartslag: zwak → gezond, met een extra klop
+  const d = ecg(.22 + .78 * heal + .22 * Math.sin(Math.PI * seg(t, 3.1, 3.5)) * heal);
+  ecgs.forEach(p => p.setAttribute('d', d));
+  stars.forEach(({ p, o: q }, i) => p.setAttribute('transform', `${q} translate(12 12) rotate(${t / L * 90}) scale(${(.8 + .2 * Math.sin(W * t * 2 + i * 2)) * mix(.4, 1, heal)}) translate(-12 -12)`));
+}
+document.fonts.load('900 222px Nunito').then(() => document.fonts.ready).then(() => {
+  measure(); window.setT = setT; window.LOOP = L;
+  if (!location.search.includes('static')) { const t0 = performance.now(); (function tick() { setT((performance.now() - t0) / 1000); requestAnimationFrame(tick); })(); } else setT(0);
+});
+</script></body></html>
