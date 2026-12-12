@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #fff; }
+  body, .slide * { font-family: Nunito, sans-serif; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #fff; }
+  .abs { position: absolute; }
+  .sl-brand { position: absolute; left: 70px; top: 56px; font-size: 64px; font-weight: 900; color: #1CB0F6; letter-spacing: -2px; }
+  /* post 4, laatste slide: hoe lang hou jij het vol? */
+  .vol-flame { position: absolute; left: 345px; top: 130px; width: 390px; height: 450px; overflow: visible; }
+  .vol-t { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 146px; font-weight: 900; letter-spacing: -5px; line-height: 1; white-space: nowrap; }
+  .bio { position: absolute; left: 540px; top: 930px; transform: translateX(-50%); display: flex; align-items: center; gap: 24px; height: 128px; padding: 0 50px 4px 20px; border-radius: 64px;
+         background: #FF9600; color: #fff; font-size: 62px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; white-space: nowrap; box-shadow: 0 12px 0 #D97F00; }
+  .bio i { width: 88px; height: 88px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex-shrink: 0; }
+</style></head><body><div class="slide">
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><g class="vol-stars"><path transform="translate(196 300) scale(2.2)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC800"/><path transform="translate(850 230) scale(1.8)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FF9600"/><path transform="translate(836 500) scale(1.5)" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC800"/></g></svg>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path d="M -40 1260 L 280 1260 q 30 -24.75 60 0 L 480 1260 l 20 13.5 l 30 -148.5 l 30 180.0 l 25 -45.0 L 650 1260 q 45 -38.25 90 0 L 1120 1260" fill="none" stroke="#0E85B5" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 15)"/><path d="M -40 1260 L 280 1260 q 30 -24.75 60 0 L 480 1260 l 20 13.5 l 30 -148.5 l 30 180.0 l 25 -45.0 L 650 1260 q 45 -38.25 90 0 L 1120 1260" fill="none" stroke="#1CB0F6" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="sl-brand">VUmed</div>
+  <svg class="vol-flame" viewBox="0 0 120 150" preserveAspectRatio="none"><g><path d="M60 6 C60 6 22 46 22 84 C22 116 39 142 60 142 C81 142 98 116 98 84 C98 72 94 59 88 47 C84 56 78 63 71 66 C74 47 70 20 60 6 Z" fill="#FF9600"/></g><g><path d="M60 142 C48 142 39 129 39 114 C39 98 60 82 60 82 C60 82 81 98 81 114 C81 129 72 142 60 142 Z" fill="#FFC800"/></g><g><path d="M60 142 C54 142 49 135 49 127 C49 118 60 110 60 110 C60 110 71 118 71 127 C71 135 66 142 60 142 Z" fill="#FFF4D6"/></g></svg>
+  <b class="vol-t" style="top:584px;color:#1C1C1E">Hoe lang hou</b><b class="vol-t vol-j" style="top:722px;color:#FF9600">jij het vol?</b>
+  <b class="bio"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#FF9600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 10.500a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7.100 7.100l1.700-1.700"/></svg></i>link in bio</b>
+</div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const out = p => 1 - Math.pow(1 - p, 3);
+const backOut = p => { const c = 2.2; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const mix = (a, b, p) => a + (b - a) * p;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const col = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], p))).join(',')})`; };
+const L = 6, W = Math.PI * 2 / L;              // alle trillingen: heel aantal keer per loop → naadloos
+const TAP = 3.45, WHOOSH = 3.85, LOW = .36;    // vlam zakt tot LOW, tik, laait op
+const slide = document.querySelector('.slide'), q = s => document.querySelector(s);
+const layers = [...document.querySelectorAll('.vol-flame g')], flame = q('.vol-flame'), bio = q('.bio'), jij = q('.vol-j');
+const stars = [...document.querySelectorAll('.vol-stars path')].map(p => ({ p, o: p.getAttribute('transform') }));
+const dot = (n, css) => Array.from({ length: n }, (_, i) => { const e = document.createElement('div'); e.style.cssText = 'position:absolute;border-radius:50%;opacity:0;' + css(i); slide.insertBefore(e, flame); return e; });
+const C = ['#FFC800', '#FF9600', '#FFE27A'];
+const smoke = dot(3, () => 'width:44px;height:44px;margin:-22px 0 0 -22px;background:#DADADF');
+const fly = dot(5, i => `width:${34 - i * 4}px;height:${34 - i * 4}px;margin:-${17 - i * 2}px 0 0 -${17 - i * 2}px;background:${C[i % 3]}`);
+const em = dot(10, i => `width:${16 + i % 3 * 7}px;height:${16 + i % 3 * 7}px;margin:-12px 0 0 -12px;background:${C[i % 3]}`);
+const ring = document.createElement('div'), tap = document.createElement('div');
+ring.style.cssText = 'position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid #FF9600;opacity:0';
+tap.style.cssText = 'position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(28,28,30,.22);border:6px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0';
+slide.append(ring, tap);
+const BX = 540, BY = 130 + 450 * 142 / 150;    // voet van de vlam
+function setT(t) {
+  t = ((t % L) + L) % L;
+  const down = io(seg(t, .7, 3.1)), up = backOut(seg(t, WHOOSH, WHOOSH + .6));
+  const size = t < WHOOSH ? mix(1, LOW, down) : mix(LOW, 1, up);
+  const weak = clamp((1 - size) / (1 - LOW));
+  // vlam: lagen flakkeren los van elkaar, kleiner = onrustiger
+  layers.forEach((g, i) => {
+    const f = 1 + weak * .8, a = Math.sin(W * t * 7 + i * 1.1), b = Math.sin(W * t * 11 + i * 2.3);
+    const sx = size * (1 - .022 * f * a), sy = size * (1 + .03 * f * a + .016 * f * b), sk = (1.6 + i) * f * Math.sin(W * t * 5 - i * .9);
+    g.setAttribute('transform', `translate(60 142) skewX(${sk}) scale(${sx} ${sy}) translate(-60 -142)`);
+  });
+  // rook zolang hij bijna uit is
+  smoke.forEach((e, i) => {
+    const p = seg(t, 2.35 + i * .38, 3.45 + i * .38);
+    e.style.opacity = p > 0 && p < 1 ? Math.sin(Math.PI * p) * .8 * (1 - seg(t, WHOOSH, WHOOSH + .15)) : 0;
+    e.style.left = BX + Math.sin(p * 5 + i * 2) * 26 + 'px'; e.style.top = BY - 150 - p * 200 + 'px';
+    e.style.transform = `scale(${.45 + p * .9})`;
+  });
+  // vinger tikt, knop drukt in
+  const r = { x: 540 + bio.offsetWidth * .47, y: 1050 }, mv = io(seg(t, 2.65, TAP - .05)), press = Math.sin(Math.PI * seg(t, TAP, TAP + .28));
+  tap.style.left = mix(930, r.x, mv) + 'px'; tap.style.top = mix(1230, r.y, mv) + 'px';
+  tap.style.opacity = seg(t, 2.65, 2.9) * (1 - seg(t, 3.9, 4.2)); tap.style.transform = `scale(${1 - press * .22})`;
+  const rp = seg(t, TAP + .1, TAP + .7);
+  ring.style.left = r.x + 'px'; ring.style.top = r.y + 'px'; ring.style.opacity = rp > 0 && rp < 1 ? 1 - rp : 0; ring.style.transform = `scale(${1 + rp * 2})`;
+  bio.style.transform = `translateX(-50%) translateY(${press * 9}px) scale(${1 + .02 * Math.sin(W * t * 2) ** 2 - press * .03})`;
+  bio.style.boxShadow = `0 ${12 - 9 * press}px 0 #D97F00`;
+  // vonken: van de knop (achter de tekst langs) de vlam in
+  fly.forEach((e, i) => {
+    const p = seg(t, TAP + .12 + i * .035, WHOOSH + .06 + i * .035), k = p * p;
+    e.style.opacity = p > 0 && p < 1 ? 1 : 0; e.style.left = BX + Math.sin(Math.PI * p) * (i - 2) * 60 + 'px'; e.style.top = mix(930, BY - 60, k) + 'px';
+  });
+  const ep = seg(t, WHOOSH + .05, WHOOSH + 1.05);
+  em.forEach((e, i) => {
+    const a = -Math.PI / 2 + (i - 4.5) * .27, d = 120 + out(ep) * (210 + i % 4 * 45);
+    e.style.opacity = ep > 0 && ep < 1 ? 1 - ep : 0; e.style.left = BX + Math.cos(a) * d + 'px'; e.style.top = BY - 170 + Math.sin(a) * d + 'px'; e.style.transform = `scale(${1 - ep * .5})`;
+  });
+  // "jij het vol?" verliest kleur met de vlam mee en springt terug
+  jij.style.color = col('#FF9600', '#B9B4AE', clamp(weak));
+  jij.style.transform = `scale(${1 + .06 * Math.sin(Math.PI * seg(t, WHOOSH + .08, WHOOSH + .5))})`;
+  stars.forEach(({ p, o }, i) => {
+    const k = (.8 + .2 * Math.sin(W * t * 2 + i * 2)) * (1 - .75 * clamp(weak));
+    p.setAttribute('transform', `${o} translate(12 12) rotate(${t / L * 90}) scale(${k}) translate(-12 -12)`);
+  });
+}
+window.setT = setT; window.LOOP = L;
+if (!location.search.includes('static')) { const t0 = performance.now(); (function tick() { setT((performance.now() - t0) / 1000); requestAnimationFrame(tick); })(); } else setT(0);
+</script></body></html>
