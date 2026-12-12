@@ -1,0 +1,41 @@
+<!doctype html><html lang="nl"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ideeën – VUmed Insta-studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font:700 15px/1.5 Nunito,sans-serif;color:#1C1C1E;background:#EEF1F5;padding:24px}
+main{max-width:1040px;margin:auto;display:grid;gap:22px}.k{background:#fff;border:2px solid #E5E5E5;border-bottom-width:5px;border-radius:24px;padding:24px}
+h1{font-size:24px;font-weight:900}h2{font-size:24px;font-weight:900;line-height:1.2}h3{font-size:15px;font-weight:900;color:#0E85B5;margin:18px 0 4px}
+p.s,.m{color:#6B6B70}form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input{flex:1 1 260px;min-width:0;font:700 15px Nunito;padding:12px 16px;border:2px solid #E5E5E5;border-radius:14px}input:focus{outline:0;border-color:#1CB0F6}
+button{font:900 14px Nunito;border:0;border-radius:14px;padding:12px 20px;color:#fff;background:#1CB0F6;box-shadow:0 4px 0 #0E85B5;cursor:pointer}button:active{transform:translateY(3px);box-shadow:0 1px 0 #0E85B5}
+button.l{color:#1C1C1E;background:#fff;border:2px solid #E5E5E5;box-shadow:none;padding:6px 14px}
+.q{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 14px;background:#F5FBFF;border-radius:14px}.q span{flex:1;overflow-wrap:anywhere}
+.i{display:grid;grid-template-columns:300px 1fr;gap:28px}.b{display:grid;gap:10px;align-content:start}.b video,.b img{width:100%;border-radius:18px;border:2px solid #E5E5E5;background:#fff;display:block}
+.t{display:inline-block;font-size:12px;font-weight:900;border-radius:9px;padding:3px 10px;background:#E6F6FE;color:#0E85B5;margin:0 6px 8px 0}
+ul{padding-left:20px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}dt{color:#6B6B70}pre{font:700 14px/1.5 Nunito;white-space:pre-wrap;background:#F5F6F8;border-radius:14px;padding:14px;margin-bottom:8px}a{color:#0E85B5}
+@media(max-width:720px){body{padding:12px}.i{grid-template-columns:1fr}}
+</style></head><body><main>
+<section class="k"><h1>Iets leuks gezien?</h1><p class="s">Plak de link van een reel, TikTok of post. Typ daarna <b>/vumed-post</b> in Claude, dan maak ik er een VUmed-post van.</p>
+<form id="f"><input id="u" type="url" required placeholder="https://www.instagram.com/reel/…" aria-label="Link"><input id="w" placeholder="Wat vind je er goed aan? (mag leeg)" aria-label="Wens"><button>Zet klaar</button></form><div id="q" aria-live="polite"></div></section>
+<div id="l" style="display:grid;gap:22px"></div></main>
+<script>
+// Alles via textContent: bijschriften en titels van anderen zijn onbetrouwbare tekst.
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const post=o=>fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
+const link=(u,t)=>{const a=el('a',t);if(/^https?:/.test(u))a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+function kaart(o){const k=el('article',null,'k i'),b=el('div',null,'b'),r=el('div'),p='ideeen/'+encodeURIComponent(o.map)+'/';
+ (o.bestanden||[]).forEach(f=>{const v=/\.mp4$/i.test(f),e=el(v?'video':'img');e.src=p+encodeURIComponent(f)+(v?'#t=2':'');if(v){e.controls=e.loop=e.muted=e.playsInline=true;e.preload='metadata'}else e.alt='';b.append(e)});
+ [o.status,o.format,o.datum].filter(Boolean).forEach(t=>r.append(el('span',t,'t')));r.append(el('h2',o.titel));
+ if(o.bron&&o.bron.url){const x=el('p','Naar idee van ','m');x.append(link(o.bron.url,o.bron.maker||'deze post'));r.append(x)}
+ if((o.waarom_werkt||[]).length){r.append(el('h3','Waarom het origineel werkt'));const u=el('ul');o.waarom_werkt.forEach(t=>u.append(el('li',t)));r.append(u)}
+ if(o.vertaling)r.append(el('h3','Onze VUmed-versie'),el('p',o.vertaling));
+ const S=Object.entries(o.strategie||{});if(S.length){r.append(el('h3','Strategie'));const d=el('dl');S.forEach(([a,c])=>d.append(el('dt',a),el('dd',c)));r.append(d)}
+ if(o.caption){const c=el('button','Kopieer bijschrift','l');c.onclick=async()=>{await navigator.clipboard.writeText(o.caption);c.textContent='Gekopieerd!';setTimeout(()=>c.textContent='Kopieer bijschrift',1500)};r.append(el('h3','Bijschrift'),el('pre',o.caption),c)}
+ if((o.varianten||[]).length){r.append(el('h3','Andere hooks om te testen'));const u=el('ul');o.varianten.forEach(t=>u.append(el('li',t)));r.append(u)}
+ k.append(b,r);return k}
+function wacht(L){$('q').replaceChildren(...L.map(x=>{const d=el('div',null,'q'),s=el('span');s.append(link(x.url,x.url));if(x.wens)s.append(' · '+x.wens);const w=el('button','Weg','l');w.onclick=async()=>{await post({url:x.url,weg:true});laad()};d.append(s,w);return d}))}
+// Online (vumed.nl) is er geen lokale server: dan data.json lezen en het plakformulier verbergen.
+const ONLINE=!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(ONLINE){const s=$('f').closest('section');s.querySelector('p').textContent='Online kopie van de studio: alleen bekijken. Links plakken kan in de studio op je Mac.';$('f').remove()}
+let vorige='';async function laad(){try{const d=await(await fetch(ONLINE?'data.json':'/api/ideeen',{cache:'no-store'})).json();wacht(d.inbox);const j=JSON.stringify(d.ideeen);if(j!==vorige){vorige=j;$('l').replaceChildren(...d.ideeen.map(kaart))}}catch(e){}}
+if(!ONLINE)$('f').onsubmit=async e=>{e.preventDefault();const r=await post({url:$('u').value,wens:$('w').value});if(r.ok)$('f').reset();laad()};
+laad();if(!ONLINE)setInterval(()=>{if(!document.hidden)laad()},5000);
+</script></body></html>
