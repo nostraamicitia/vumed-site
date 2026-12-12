@@ -657,7 +657,7 @@ document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on',
     console.error(e);
     $('v-design').style.display = 'none'; $('v-design').style.position = ''; $('v-design').style.left = '';
     $('status').textContent = location.protocol === 'file:'
-      ? 'Renderen lukt niet vanuit een los bestand — open via http://localhost:8765/studio.html'
+      ? 'Renderen lukt niet vanuit een los bestand — open via http://localhost:8765/studio_d.html'
       : 'Renderen mislukt: ' + (e.message || e);
     return;
   }
